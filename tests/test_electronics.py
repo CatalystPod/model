@@ -145,10 +145,12 @@ class Control(unittest.TestCase):
     def test_approved_request(self):
         plant, _ = self.drive(*self.RUN)
         lim = {"supply_temperature": {"unit": "Cel", "lo": 20, "hi": 30, "current": 25, "max_step": 1}}
-        good = {"actor": "site_broker", "proposed_by": "agent-1", "approved_by": "person-1", "epoch": 4, "sequence": 8, "issued_s": 100, "expires_s": 160, "setpoint": "supply_temperature", "value": 25.5, "unit": "Cel"}
-        judge = lambda p=plant, now=120, **k: c.judge_request(p, {**good, **k}, now, lim, 7, 4)
+        good = {"actor": "site_broker", "origin": "person", "person_on_site": True, "proposed_by": "agent-1", "approved_by": "person-1", "epoch": 4, "sequence": 8, "issued_s": 100, "expires_s": 160, "setpoint": "supply_temperature", "value": 25.5, "unit": "Cel"}
+        judge = lambda p=plant, now=120, on=True, **k: c.judge_request(p, {**good, **k}, now, lim, 7, 4, on)
         self.assertEqual(judge(), (True, "accepted"))
-        for k, why in [({"actor": "ai_agent"}, "actor_not_authorised"), ({"approved_by": "agent-1"}, "no_independent_approval"), ({"approved_by": None}, "no_independent_approval"),
+        self.assertEqual(c.judge_request(plant, good, 120, lim, 7, 4), (False, "interface_disabled"))  # the default
+        for k, why in [({"on": False}, "interface_disabled"), ({"origin": "service"}, "origin_not_a_named_person"), ({"origin": None}, "origin_not_a_named_person"), ({"person_on_site": False}, "person_not_on_site"), ({"person_on_site": None}, "person_not_on_site"),
+                       ({"actor": "ai_agent"}, "actor_not_authorised"), ({"approved_by": "agent-1"}, "no_independent_approval"), ({"approved_by": None}, "no_independent_approval"),
                        ({"sequence": 7}, "replayed"), ({"epoch": 3}, "approved_for_earlier_state"), ({"epoch": None}, "approved_for_earlier_state"), ({"now": 160}, "expired_or_future"), ({"now": 99}, "expired_or_future"), ({"setpoint": "trip_limit"}, "setpoint_not_writable"),
                        ({"unit": "[degF]"}, "wrong_unit"), ({"value": 31}, "outside_limits"), ({"value": 27}, "step_too_large"), ({"value": float("nan")}, "outside_limits"),
                        ({"p": {**plant, "manual": True}}, "manual_override_active"), ({"p": {**plant, "sensors": "bad"}}, "state_does_not_allow"), ({"p": {**plant, "state": "TRIPPED", "latch": True}}, "state_does_not_allow")]:

@@ -84,7 +84,8 @@ def violations(tab):
     return sorted(out)
 
 
-COOLING_RETURN = {"leak_trip_active": False, "pressure_trip_active": False, "loop_normal": True, "guards_closed": True, "locked_off": False}
+COOLING_RETURN = {"leak_trip_active": False, "pressure_trip_active": False, "loop_normal": True, "guards_closed": True, "locked_off": False,
+                  "work_permit_open": False}
 
 
 def cooling_waits_for(facts):
@@ -101,14 +102,19 @@ def next_epoch(epoch, rec):
     return epoch + (rec["result"] == "transition")
 
 
-def judge_request(plant, req, now_s, limits, last_sequence, epoch):
+def judge_request(plant, req, now_s, limits, last_sequence, epoch, enabled=False):
     """IF-CTRL-01: the controller's own decision on a request the site broker sent.
 
     Returns (accepted, reason). Accepting changes one setpoint inside fixed
     limits. It can never change the controller state, a trip or a latch.
+    The interface is reserved and disabled in the draft architecture, so
+    `enabled` is off unless a reviewed decision turns it on.
     """
     checks = [
+        (enabled is True, "interface_disabled"),
         (req.get("actor") == "site_broker", "actor_not_authorised"),
+        (req.get("origin") == "person", "origin_not_a_named_person"),
+        (req.get("person_on_site") is True, "person_not_on_site"),
         (bool(req.get("approved_by")) and req.get("approved_by") != req.get("proposed_by"), "no_independent_approval"),
         (req.get("epoch") == epoch, "approved_for_earlier_state"),
         (req.get("sequence", -1) > last_sequence, "replayed"),

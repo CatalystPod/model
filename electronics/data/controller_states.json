@@ -166,7 +166,7 @@
    "actors": [
     "site_broker"
    ],
-   "covers": "IF-CTRL-01. Judged by judge_request; may move one setpoint inside fixed limits, never the state"
+   "covers": "IF-CTRL-01, reserved and disabled. If enabled, judged by judge_request; may move one setpoint inside fixed limits, never the state"
   }
  },
  "transitions": [

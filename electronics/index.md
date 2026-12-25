@@ -10,7 +10,7 @@ Status: draft 0.1.0, 2026-12-25. Not reviewed. Planning only.
 | #31 F2 | Three signal chains; ordinary RTDs cannot support a useful heat balance at a 5 K rise | [F2](F2.md) |
 | #32 F3 | A/B update with trial boot; 1,118 simulated power-cut cases | [F3](F3.md) |
 | #33 F4 | Release rules for a board and its fixtures | [F4](F4.md) |
-| #47 F5 | 14 transitions, checked over every reachable state; approved requests judged locally | [F5](F5.md) |
+| #47 F5 | 14 transitions, checked over every reachable state; remote requests disabled | [F5](F5.md) |
 
 ## Run the checks
 
@@ -55,7 +55,7 @@ IDs come from the draft architecture (#6) and are unreviewed there too.
 | Interface | Between | This epic's position | Open |
 |---|---|---|---|
 | IF-DATA-05 | Facility controller to telemetry gateway | Read only. Fields in [F2](F2.md#gateway-mapping) | Point list from the selected controller |
-| IF-CTRL-01 | Site platform to facility controller | Approved requests only; the controller may refuse. [F5](F5.md#approved-requests-if-ctrl-01) | Setpoint limits, #19 message format |
+| IF-CTRL-01 | Site platform to facility controller | Reserved and disabled. If enabled: a named person on site only, and the controller may refuse. [F5](F5.md#approved-requests-if-ctrl-01) | Setpoint limits, #19 message format |
 | IF-SAFE-01 | Emergency switch to power distribution | Hard-wired, opens on loss of signal | Device, response time |
 | IF-SAFE-02 | Leak trip to cooling unit | Hard-wired. Must remove the heat load before stopping a pump | Cause-and-effect matrix, response time |
 | IF-SAFE-05 | Battery trip to UPS | Vendor's certified battery system | Vendor evidence |
