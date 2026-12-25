@@ -1,0 +1,62 @@
+# Compact edge screen: three 8-GPU nodes in a 20 ft high cube
+
+> Status: conceptual research, unreviewed. Not for fabrication, installation, energization or procurement. Input classes and sources are in [the input register](../../calculations/physical/data/inputs.json). Most vendor figures were read as search excerpts and still need checking against the source document.
+
+Supports #11, #17, #22, #28, #48 and #50. This is the study case from the Session 1 draft: 32.4 kW IT, 35.7 kW heat, 40 kW limit. It is **not** one of the larger reference modules in [D1](../../power/D1.md), whose peaks are 94 to 144 kW. Do not mix the two sets of figures.
+
+## Result
+
+- Three nodes in two racks fit on assumed clearances, **with 600 mm racks only**. Racks 800 mm wide leave too little exit passage.
+- The 20 ft high cube dimensions are partly assumed, because no carrier sheet for that box was retrieved.
+- **If all cooling stops while the server fans run, warm air can return to the inlets within about 9 s.** Counting the equipment as thermal mass gives about half a minute, but that is not a safe basis for a trip.
+
+## Space
+
+<!-- table:edge_space -->
+| Rack width, mm | Check | Need, mm | Have, mm | Margin, mm |
+|---|---|---|---|---|
+| 600 | length: rear + rack + front | 3,226.1 | 4275 | 1,048.9 |
+| 600 | side passage for egress | 762 | 1032 | 270 |
+| 600 | shift node sideways into passage | 582.6 | 1032 | 449.4 |
+| 800 | length: rear + rack + front | 3,226.1 | 4275 | 1,048.9 |
+| 800 | side passage for egress | 762 | 632 | -130 |
+| 800 | shift node sideways into passage | 582.6 | 632 | 49.4 |
+<!-- /table -->
+
+Front clearance here follows the node depth (897 mm plus 300 mm handling), because this module has no deep storage unit. The passage is too narrow to turn a node, so a side-shifting lift is needed, as in [C1](C1.md). There is one exit. That needs written agreement from the fire authority or its accepted engineer, or a second exit.
+
+Space for power and cooling is the 1.5 m end zone, a gross 7.5 m3, plus 1049 mm of unused length. The entry path must come out of that space. Whether a real cooling unit and switchboard fit is **not shown**: no equipment has been selected.
+
+## Mass
+
+<!-- table:edge_mass -->
+| Item | Mass, kg | Basis |
+|---|---|---|
+| shell | 2400 | assumption |
+| two racks, three nodes | 764.8 | manufacturer, plus assumed accessories |
+| lining, trays, containment | 1,750.0 | assumption |
+| power and cooling plant, no batteries | 1,750.0 | assumption |
+| **total (range)** | 6,665 (5,015 to 8,965) | calculated |
+<!-- /table -->
+
+The heavier rack holds two nodes and weighs 448 kg, below its 1,021 kg dynamic rating. Permitted floor point load is unknown.
+
+## Total loss of cooling
+
+From 24 C supply air to the 30 C DGX H100/H200 inlet maximum.
+
+<!-- table:edge_loss -->
+| Module heat, kW | One pass of room air, s | Air alone to 30 C, s | Air and 30% of equipment to 30 C, s |
+|---|---|---|---|
+| 30.6 | 10.2 | 5.4 | 32.3 |
+| 35.7 | 8.7 | 4.6 | 27.7 |
+| 40.0 | 7.8 | 4.1 | 24.7 |
+<!-- /table -->
+
+- **One pass** is the time for the servers to draw the whole room volume through once. After that, air already heated by about 11 K is back at the inlets unless containment holds. Less air on the cold side means less time.
+- **Air alone** ignores all equipment mass.
+- **Air and 30% of equipment** is the mixed-room figure used in [E3](../../cooling/E3.md). The share is an assumption and controls the answer.
+
+## What this does not settle
+
+Node choice, real cooling equipment, measured containment leakage, server fan response to rising inlet temperature, and floor capacity.

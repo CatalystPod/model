@@ -4733,5 +4733,103 @@
    ],
    "cop": null
   }
+ },
+ "edge": {
+  "space_600": {
+   "checks": [
+    {
+     "check": "length: rear + rack + front",
+     "need_mm": 3226.1,
+     "have_mm": 4275,
+     "margin_mm": 1048.9,
+     "ok": true
+    },
+    {
+     "check": "side passage for egress",
+     "need_mm": 762,
+     "have_mm": 1032,
+     "margin_mm": 270,
+     "ok": true
+    },
+    {
+     "check": "shift node sideways into passage",
+     "need_mm": 582.6,
+     "have_mm": 1032,
+     "margin_mm": 449.4,
+     "ok": true
+    }
+   ],
+   "end_zone_m3": 7.533,
+   "spare_len_mm": 1048.9
+  },
+  "space_800": {
+   "checks": [
+    {
+     "check": "length: rear + rack + front",
+     "need_mm": 3226.1,
+     "have_mm": 4275,
+     "margin_mm": 1048.9,
+     "ok": true
+    },
+    {
+     "check": "side passage for egress",
+     "need_mm": 762,
+     "have_mm": 632,
+     "margin_mm": -130,
+     "ok": false
+    },
+    {
+     "check": "shift node sideways into passage",
+     "need_mm": 582.6,
+     "have_mm": 632,
+     "margin_mm": 49.4,
+     "ok": true
+    }
+   ],
+   "end_zone_m3": 7.533,
+   "spare_len_mm": 1048.9
+  },
+  "mass": {
+   "parts": {
+    "shell": 2400,
+    "racks": 764.75,
+    "fit_out": 1750,
+    "plant": 1750
+   },
+   "total": 6664.75,
+   "heaviest_rack": 447.6,
+   "it": 764.75,
+   "assumed": 0.525151
+  },
+  "mass_range": [
+   5014.75,
+   8964.75
+  ],
+  "cooling_loss": [
+   {
+    "heat_kw": 30.6,
+    "mixed_s": 32.345842,
+    "air_only_s": 5.354666,
+    "pass_s": 10.173865,
+    "volume_m3": 23.20164,
+    "capacity_kj_k": 164.963794
+   },
+   {
+    "heat_kw": 35.7,
+    "mixed_s": 27.725007,
+    "air_only_s": 4.589713,
+    "pass_s": 8.720455,
+    "volume_m3": 23.20164,
+    "capacity_kj_k": 164.963794
+   },
+   {
+    "heat_kw": 40.0,
+    "mixed_s": 24.744569,
+    "air_only_s": 4.096319,
+    "pass_s": 7.783006,
+    "volume_m3": 23.20164,
+    "capacity_kj_k": 164.963794
+   }
+  ]
  }
 }

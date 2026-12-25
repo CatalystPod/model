@@ -21,6 +21,10 @@ No configuration currently passes all gates.
 - **Normal case: replace a DGX unit.** #11 extraction requirement, C1 path table, C3 passage gauge, then a mock-up with a dummy mass. Evidence stops at the mock-up, which has not been built.
 - **Failure case: obstructed exit.** C1 passage, C3 `egress()` rejection, then the mock-up walk test. A 300 mm obstruction leaves 732 mm and is rejected.
 
+## Compact edge
+
+[EDGE.md](EDGE.md) screens three 8-GPU nodes in a 20 ft high cube.
+
 ## Candidate shared envelopes
 
 [ENVELOPES.md](ENVELOPES.md) publishes the values other sessions need.

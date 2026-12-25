@@ -44,6 +44,8 @@ Machine-readable copy: `calculations/physical/outputs/envelopes.json`. All value
 - **Session 2, workload admission (#2, #25, #54):** admit against peak kW at the rack input. Use average kW only for energy. Accelerator power is synchronous, so apply no diversity to it.
 - **Session 4, electronics and digital twin (#18, #20, #31):** use the meter points M1 to M8 in [D2](../../power/D2.md) and the sensor list in [E3](../../cooling/E3.md).
 
+These are larger reference modules. The compact edge module (32.4 kW IT) is screened separately in [EDGE](EDGE.md). For container layouts, propose a rack width of 600 mm: 800 mm racks leave too little exit passage.
+
 ## Network and power interfaces
 
 | Interface | Candidate | Hold |

@@ -2,7 +2,7 @@
 Usage: python3 run.py [--check]   (--check fails if any committed file is stale)"""
 import json, pathlib, re, sys
 import figures
-from physcalc import cooling as c, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
+from physcalc import cooling as c, edge as ed, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
 from physcalc.inputs import Inputs, manifest, register, sensitivity, sources, weather
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -160,6 +160,13 @@ def compute(i):
         [[f"{k}, {q}"] + [x[q] / 1000 for x in v["months"]] + [sum(x[q] for x in v["months"]) / 1000, f"{sum(x[q] for x in v['months']) / sum(x['source'] for x in v['months']):.0%}", sum(x["hp_kwh"] for x in v["months"]) / 1000 if q == "used" else ""] for k, v in hrr.items() for q in ("source", "demand", "used", "rejected")])
     wb = [a for a in e1 if a["evaporative"] and ((a["case"], a["method"]) in (("cpu", "contained air"), ("gpu_liquid", "direct-to-chip")))]
     T["e4_water"] = table(["Case", "Climate", "Withdrawal, m3/yr", "Consumption, m3/yr", "Discharge, m3/yr"], [[f"{a['case']}, {a['method']}", a["site"], a["withdrawal_l"] / 1000, a["consumption_l"] / 1000, a["discharge_l"] / 1000] for a in wb])
+    # compact edge
+    sp6, sp8, em = ed.space(i), ed.space(i, 800), ed.mass(i); el = [ed.cooling_loss(i, h) for h in (30.6, i("edge.heat_kw"), 40.0)]
+    mlo, mhi = (ed.mass(i.at(**{z: ["edge.fit_kg", "edge.plant_kg", "c20hc.tare"]}))["total"] for z in ("low", "high"))
+    R["edge"] = dict(space_600=sp6, space_800=sp8, mass=em, mass_range=(mlo, mhi), cooling_loss=el)
+    T["edge_space"] = table(["Rack width, mm", "Check", "Need, mm", "Have, mm", "Margin, mm"], [[w, k["check"], k["need_mm"], k["have_mm"], k["margin_mm"]] for w, x in ((600, sp6), (800, sp8)) for k in x["checks"]])
+    T["edge_mass"] = table(["Item", "Mass, kg", "Basis"], [["shell", em["parts"]["shell"], "assumption"], ["two racks, three nodes", em["parts"]["racks"], "manufacturer, plus assumed accessories"], ["lining, trays, containment", float(em["parts"]["fit_out"]), "assumption"], ["power and cooling plant, no batteries", float(em["parts"]["plant"]), "assumption"], ["**total (range)**", f"{em['total']:,.0f} ({mlo:,.0f} to {mhi:,.0f})", "calculated"]])
+    T["edge_loss"] = table(["Module heat, kW", "One pass of room air, s", "Air alone to 30 C, s", "Air and 30% of equipment to 30 C, s"], [[x["heat_kw"], x["pass_s"], x["air_only_s"], x["mixed_s"]] for x in el])
     # envelopes
     T["env"], R["envelopes"] = envelopes(i, mods, unc, e1, sv, pw, R)
     return T, R, (dry, cg["dry"])

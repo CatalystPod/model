@@ -86,7 +86,7 @@
    ],
    "components": [
     "CMP-UPS",
-    "CMP-SAFETY-TRIP"
+    "CMP-BATTERY-TRIP"
    ],
    "evidence": "power/D3.md",
    "status": "draft",

@@ -62,7 +62,7 @@
    ],
    "components": [
     "CMP-AIR-COOLING",
-    "CMP-SAFETY-TRIP"
+    "CMP-THERMAL-LIMITER"
    ],
    "evidence": "cooling/E3.md",
    "status": "draft",

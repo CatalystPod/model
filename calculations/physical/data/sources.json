@@ -202,5 +202,11 @@
   "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
   "status": "document",
   "note": "Points 41.98,-87.92 and 33.45,-111.98. Annual daily mean 3.8441 and 5.8015 kWh/m2, times 365."
+ },
+ "S35": {
+  "title": "Session 1 draft compact edge module (#6, #48)",
+  "url": "",
+  "status": "draft",
+  "note": "Three 8-GPU nodes, 32.4 kW IT, 35.7 kW heat, 40 kW limit. Relayed between sessions, unreviewed."
  }
 }

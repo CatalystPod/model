@@ -1366,5 +1366,32 @@
   "cls": "measured",
   "source": "S34",
   "note": "Satellite-derived, cross-check only"
+ },
+ "edge.heat_kw": {
+  "base": 35.7,
+  "low": 30.6,
+  "high": 40,
+  "unit": "kW",
+  "cls": "assumption",
+  "source": "S35",
+  "note": "Module heat from the Session 1 draft (32.4 kW IT). Low is three nodes at 10.2 kW. High is the 40 kW module limit."
+ },
+ "edge.fit_kg": {
+  "base": 1750,
+  "low": 1000,
+  "high": 3000,
+  "unit": "kg",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Half the 40 ft fit-out assumption"
+ },
+ "edge.plant_kg": {
+  "base": 1750,
+  "low": 1000,
+  "high": 2500,
+  "unit": "kg",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Cooling and power plant without batteries, which sit outside the IT volume"
  }
 }

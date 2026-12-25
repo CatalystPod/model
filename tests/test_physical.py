@@ -1,7 +1,7 @@
 import hashlib, gzip, json, math, pathlib, sys, unittest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "calculations/physical"))
-from physcalc import cooling as c, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
+from physcalc import edge as ed, cooling as c, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
 from physcalc.inputs import CLASSES, ROOT, Inputs, manifest, register, sources, weather
 import run
 
@@ -169,6 +169,13 @@ class Microgrid(unittest.TestCase):
         r = m.simulate(I, self.load, [0.0] * 8760, gen_kw=400, fuel_h=24, outage=self.o); self.assertAlmostEqual(r["unmet_crit"], 48 * 54)
     def test_unapproved_modes_denied(self):
         self.assertFalse(m.permission(request=["island"])["allowed"]); self.assertFalse(m.permission(island_approved=True, request=["island", "export"])["allowed"])
+
+class Edge(unittest.TestCase):
+    def test_600_fits_800_blocks_egress(self):
+        self.assertTrue(all(k["ok"] for k in ed.space(I)["checks"])); bad = [k["check"] for k in ed.space(I, 800)["checks"] if not k["ok"]]; self.assertIn("side passage for egress", bad)
+    def test_bounds_are_ordered(self):
+        x = ed.cooling_loss(I, 35.7); self.assertLess(x["air_only_s"], x["mixed_s"]); self.assertLess(x["pass_s"], x["mixed_s"]); self.assertAlmostEqual(x["mixed_s"], x["capacity_kj_k"] * 6 / 35.7)
+    def test_three_nodes(self): self.assertEqual(sum(r["dgxh200"] for r in ed.RACKS), 3); self.assertAlmostEqual(ed.mass(I)["parts"]["racks"], 2 * (I("rack.mass") + I("rack.acc_mass")) + 3 * I("dgxh200.mass"))
 
 class Reuse(unittest.TestCase):
     def test_monthly_use_bounded_by_source_and_demand(self):
