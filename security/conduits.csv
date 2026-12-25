@@ -1,0 +1,23 @@
+id,from_zone,to_zone,roles,actions,authentication,protection,max_session_minutes,works_without_wan,scope,evidence
+C01,Z0,Z2,protection-device,status,Hardwired contact,Galvanic or relay separation; no return signal,0,yes,same-site,Wiring drawing; test that no Z2 action changes Z0
+C02,Z1,Z2,site-controller,telemetry;alarm,Device certificate,Mutual TLS or OPC UA sign-and-encrypt,0,yes,same-site,Configuration export; certificate list; packet capture in test
+C03,Z2,Z1,local-pic;local-operator,request-setpoint;request-trip,Person credential plus local presence,"Broker checks limits, plant state, sequence and expiry; controller checks again",60,yes,same-site,Denied and allowed command log; limit test
+C04,Z6,Z1,controls-engineer,read-logic;load-logic,"Person credential, hardware token, open permit",Attended; port enabled by local PIC; signed project; comparison after load,240,yes,same-site,Permit; port log; signed comparison report
+C05,Z7,Z3,platform-operator,read-health;power-cycle;update-firmware,Person credential through the broker,"Encrypted session, recorded; one device group per approval",60,no,same-site,Session record; approval; firmware measurement
+C06,Z3,Z5,hardware-collector,telemetry,Service certificate,One way: the collector in Z3 pushes health data; Z5 cannot open a session,0,yes,same-site,Firewall rule export; test that Z5 cannot connect to Z3
+C07,Z4,Z5,tenant,submit-job;read-own-telemetry,Tenant identity,Tenant isolation; quota,0,yes,own-tenant,Isolation test record
+C08,Z2,Z7,site-gateway,telemetry;alarm,Device certificate,Outbound only; buffered; signed time and sequence,0,no,same-site,Firewall rule export; buffer test
+C09,Z7,Z8,site-gateway,telemetry;alarm,Device certificate,Outbound only; mutual TLS,0,no,same-site,Firewall rule export; certificate list
+C10,Z8,Z7,fleet-operator;fleet-service,request-setpoint;request-load-reduction;offer-update;read-telemetry,Person credential or service certificate,"Signed request with site, sequence and expiry; waits for local acceptance",60,no,named-site,Signed request log; wrong-site and replay tests
+C11,Z7,Z2,site-gateway,forward-request,Device certificate,Request only; local broker decides,0,no,same-site,Broker decision log
+C12,Z9,Z7,supplier-engineer,read-diagnostics;offer-update,"Named person credential, strong second factor, sponsor approval",Time window per task; recorded; sponsor watches,120,no,named-site,"Approval, session record, account closure"
+C13,Z7,Z5,update-service,deliver-signed-image,Service certificate,"Signature, version and revocation checked again at destination",0,no,same-site,Signature and rollback test
+C14,Z10,Z2,security-panel,alarm,Hardwired contact or device certificate,One way,0,yes,same-site,Alarm test with the network off
+C15,Z2,Z11,vault-custodian,write-backup,Two custodians present,"Encrypted, removable, disconnected after use",120,yes,same-site,Custody log; restore test
+C16,Z11,Z2,vault-custodian,restore,Two custodians present,Integrity check before connection,240,yes,same-site,Restore record; hash check
+C17,Z2,Z1,emergency-user,request-trip;read-telemetry,"Sealed offline credential, two people","Unique per site; single use; no reset, load or bypass right",30,yes,same-site,Seal log; use review; replacement record
+C18,Z2,Z1,local-broker,request-load-reduction;request-trip,Device certificate,Broker passes on an accepted remote request; protective direction only; controller checks limits again,0,yes,same-site,Broker decision log; test that a setpoint or restart is refused
+C19,Z8,Z7,remote-operator,request-trip;request-load-reduction;read-telemetry,"Person credential, hardware token","Signed request with site, sequence and expiry; rate limit across sites",60,no,named-site,Signed request log; mass-request test
+C20,Z2,Z3,platform-technician,read-health;power-cycle;replace-credential,Person credential plus local presence,Local console through the broker; one device group per approval,60,yes,same-site,Session record; approval
+C21,Z11,Z6,vault-custodian,restore,Two custodians present,Integrity check before the workstation connects to anything,240,yes,same-site,Restore record; hash check
+C22,Z2,Z5,site-gateway,telemetry,Device certificate,One way out of supervision; Z5 cannot open a session back,0,yes,same-site,Firewall rule export; test that Z5 cannot connect to Z2
