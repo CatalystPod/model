@@ -87,6 +87,27 @@ Fan pressure, fan efficiency and pump share are all assumptions. Server fans are
 - If no lithium-ion battery is allowed, another ride-through source is needed, or IT load must drop at the outage. This links to the battery hold in [D3](../../power/D3.md).
 - A liquid-cooled variant needs the same protection for the coolant distribution unit pumps.
 
+## Stored water and battery in the layout
+
+<!-- table:edge_add -->
+| Item | Value |
+|---|---|
+| Plant space after a 762 mm exit path, m3 | 8.4 |
+| Stored water, L | 271 |
+| Tank installed volume, m3 | 0.54 |
+| Space left for all power and cooling plant, m3 | 7.9 |
+| Tank and water mass, kg | 383 |
+| Module mass with full tank, kg | 7,048 |
+| Battery-backed load, kW | 38.6 |
+| Energy for 180 s, kWh | 1.9 |
+| Battery cabinets of the D3 class, including one spare | 2 |
+<!-- /table -->
+
+- **The water tank fits by volume and adds little mass.** Tank shape, floor load, leak containment and pipework are not designed. Tank factors are assumptions.
+- **The battery is not placed inside.** The draft hazard work holds lithium-ion batteries out of the IT volume, so it needs a separate vented compartment outside this box. Cabinet dimensions and mass were not retrieved, so that compartment's size and mass are **unknown** and are not in the totals above.
+- Two cabinets of that class far exceed the energy needed. A smaller product would suit this module better.
+- Whether the power and cooling plant fits in the space left is still **not shown**.
+
 ## What this does not settle
 
 Node choice, real cooling equipment, measured containment leakage, server fan response to rising inlet temperature, and floor capacity.

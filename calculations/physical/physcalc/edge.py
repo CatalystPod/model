@@ -1,5 +1,5 @@
 """Compact edge screen: three 8-GPU nodes in two racks in a 20 ft high cube (Session 1 study case)."""
-from . import geometry as g, loads as l, transient as t, cooling as c
+from . import geometry as g, loads as l, transient as t, cooling as c, storage as st
 ENC, RACKS, UNIT = "c20hc", ({"dgxh200": 2}, {"dgxh200": 1}), "dgxh200"
 
 def space(i, rack_w=None):
@@ -33,3 +33,14 @@ def ride_cases(i):
     q, s = i("edge.heat_kw"), i("gen.start_s") + i("gen.xfer_s")
     return [dict(case=n, seconds=x, kwh=cooling_supply(i)["total"] * x / 3600, buffer_l=t.buffer_l(i, q, x, 6))
             for n, x in (("generator starts first time", s), ("one refused start or transfer", s + i("gen.retry_s")), ("no generator, orderly IT shutdown on battery", i("shut.s")))]
+
+def additions(i, seconds=180):
+    """Stored water inside the box, and battery count for a compartment outside the IT volume."""
+    e, s = g.envelope(i, ENC), space(i)
+    litres = t.buffer_l(i, i("edge.heat_kw"), seconds, 6)
+    plant_len = i("clr.end") + s["spare_len_mm"]
+    free = plant_len * (e["wid"] - i("clr.egress")) * e["hgt"] / 1e9
+    tank = litres * i("edge.tank_gross") / 1000
+    load = 32.4 + cooling_supply(i)["total"] + 3.0
+    return dict(litres=litres, tank_m3=tank, tank_kg=litres * (i("liq.rho") / 1000 + i("edge.tank_kg_l")), plant_free_m3=free, left_m3=free - tank,
+                load_kw=load, kwh=load * seconds / 3600, cabinets=st.cabinets_for(i, load, seconds / 60))

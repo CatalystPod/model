@@ -172,6 +172,8 @@ def compute(i):
     cs, clo, chi = ed.cooling_supply(i), ed.cooling_supply(i.at(**keys[0])), ed.cooling_supply(i.at(**keys[1])); rc = ed.ride_cases(i); R["edge"].update(cooling_supply=cs, cooling_supply_range=(clo["total"], chi["total"]), ride=rc)
     T["edge_supply"] = table(["Load that must stay powered", "Base, kW", "Range, kW"], [[n, f(cs[q], 1), f"{clo[q]:.1f} to {chi[q]:.1f}"] for n, q in (("room fans", "fans"), ("coolant pumps", "pumps"), ("**total**", "total"))])
     T["edge_ride"] = table(["Case", "Seconds", "Fan and pump energy, kWh", "Stored cooling at 6 K rise, L"], [[r["case"], f(r["seconds"], 0), f(r["kwh"], 2), f(r["buffer_l"], 0)] for r in rc])
+    ad = ed.additions(i); R["edge"]["additions"] = ad
+    T["edge_add"] = table(["Item", "Value"], [["Plant space after a 762 mm exit path, m3", ad["plant_free_m3"]], ["Stored water, L", f(ad["litres"], 0)], ["Tank installed volume, m3", f(ad["tank_m3"], 2)], ["Space left for all power and cooling plant, m3", ad["left_m3"]], ["Tank and water mass, kg", f(ad["tank_kg"], 0)], ["Module mass with full tank, kg", f(em["total"] + ad["tank_kg"], 0)], ["Battery-backed load, kW", ad["load_kw"]], ["Energy for 180 s, kWh", ad["kwh"]], ["Battery cabinets of the D3 class, including one spare", ad["cabinets"]]])
     T["edge_loss"] = table(["Module heat, kW", "One pass of room air, s", "Air alone to 30 C, s", "**Airflow-limited to 30 C, s**", "Instant absorption to 30 C (best case), s"], [[x["heat_kw"], x["pass_s"], x["air_only_s"], x["airflow_s"], x["mixed_s"]] for x in el])
     # envelopes
     T["env"], R["envelopes"] = envelopes(i, mods, unc, e1, sv, pw, R)

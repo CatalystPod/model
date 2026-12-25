@@ -1393,5 +1393,23 @@
   "cls": "assumption",
   "source": "ASM",
   "note": "Cooling and power plant without batteries, which sit outside the IT volume"
+ },
+ "edge.tank_gross": {
+  "base": 2.0,
+  "low": 1.5,
+  "high": 3.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Installed volume of the stored-water tank over its water volume: shell, insulation, pipework and access"
+ },
+ "edge.tank_kg_l": {
+  "base": 0.4,
+  "low": 0.2,
+  "high": 0.8,
+  "unit": "kg/L",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Empty tank, stand and pipework mass per litre stored"
  }
 }
