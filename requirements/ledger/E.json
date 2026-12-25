@@ -1,0 +1,119 @@
+{
+ "epic": "E",
+ "status": "draft, unreviewed",
+ "requirements": [
+  {
+   "id": "REQ-E1-001",
+   "revision": 1,
+   "statement": "The room cooling system shall reject the residual air load of the liquid-cooled case.",
+   "metric": "room heat capacity",
+   "operator": ">=",
+   "threshold": 32.2,
+   "unit": "kW",
+   "conditions": "design peak",
+   "method": "test",
+   "verification": "VER-E1-001",
+   "interfaces": [
+    "IF-AIR-01"
+   ],
+   "components": [
+    "CMP-AIR-COOLING"
+   ],
+   "evidence": "cooling/E1.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-E2-001",
+   "revision": 1,
+   "statement": "The technology loop shall deliver the design flow.",
+   "metric": "flow per 115 kW rack",
+   "operator": ">=",
+   "threshold": 145.3,
+   "unit": "L/min",
+   "conditions": "12 K rise, 25% propylene glycol",
+   "method": "test",
+   "verification": "VER-E2-001",
+   "interfaces": [
+    "IF-FLUID-01"
+   ],
+   "components": [
+    "CMP-CDU"
+   ],
+   "evidence": "cooling/E2.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-E3-001",
+   "revision": 1,
+   "statement": "The rack inlet temperature shall stay within the allowable limit.",
+   "metric": "hottest rack inlet",
+   "operator": "<=",
+   "threshold": 30,
+   "unit": "C",
+   "conditions": "DGX H200, less total sensor error",
+   "method": "test",
+   "verification": "VER-E3-001",
+   "interfaces": [
+    "IF-AIR-01"
+   ],
+   "components": [
+    "CMP-AIR-COOLING",
+    "CMP-SAFETY-TRIP"
+   ],
+   "evidence": "cooling/E3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-E3-002",
+   "revision": 1,
+   "statement": "Fans, pumps and thermal controls shall stay powered through source transfer.",
+   "metric": "interruption",
+   "operator": "<=",
+   "threshold": 0,
+   "unit": "s",
+   "conditions": "utility loss with generator start",
+   "method": "test",
+   "verification": "VER-E3-002",
+   "interfaces": [
+    "IF-ELEC-02",
+    "IF-AIR-01"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-AIR-COOLING"
+   ],
+   "evidence": "cooling/E3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-E4-001",
+   "revision": 1,
+   "statement": "The heat rejection system shall carry the full load with no heat offtake.",
+   "metric": "rejection at zero offtake",
+   "operator": ">=",
+   "threshold": 100,
+   "unit": "%",
+   "conditions": "design peak",
+   "method": "test",
+   "verification": "VER-E4-001",
+   "interfaces": [
+    "IF-FLUID-02"
+   ],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "evidence": "cooling/E4.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  }
+ ]
+}

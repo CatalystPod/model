@@ -1,0 +1,54 @@
+{
+ "epic": "D",
+ "status": "draft, unreviewed",
+ "risks": [
+  {
+   "id": "RSK-D-001",
+   "statement": "Overcurrent protection may not clear faults on battery or generator.",
+   "consequence": "Fault persists, fire or shock",
+   "treatment": "Protection study in all modes",
+   "owner_role": "Engineer of record",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 15
+  },
+  {
+   "id": "RSK-D-002",
+   "statement": "Accelerator load steps are undocumented.",
+   "consequence": "UPS or generator instability",
+   "treatment": "OEM traces and test",
+   "owner_role": "Power electronics engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 12
+  },
+  {
+   "id": "RSK-D-003",
+   "statement": "Battery discharge curve and power ceiling conflict.",
+   "consequence": "Load dropped at outage",
+   "treatment": "Supplier confirmation",
+   "owner_role": "Battery supplier",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 14
+  },
+  {
+   "id": "RSK-D-004",
+   "statement": "Lithium-ion battery shares a volume with IT.",
+   "consequence": "Gas and fire hazard",
+   "treatment": "Separate vented compartment or no lithium-ion",
+   "owner_role": "Fire engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 14
+  }
+ ]
+}

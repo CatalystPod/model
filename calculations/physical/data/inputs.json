@@ -524,11 +524,11 @@
  "dgxh200.max_w": {
   "base": 10200,
   "low": 10200,
-  "high": 10200,
+  "high": 11300,
   "unit": "W",
   "cls": "manufacturer",
   "source": "S05",
-  "note": ""
+  "note": "Published electrical maximum. High case is the published heat output, 38,557 BTU/h, which exceeds it. OEM must reconcile."
  },
  "dgxh200.typ_w": {
   "base": 7650,
@@ -1312,5 +1312,23 @@
   "cls": "physical",
   "source": "PHY",
   "note": "Direct combustion only"
+ },
+ "dgxh200.heat_w": {
+  "base": 11300,
+  "low": 10200,
+  "high": 11300,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": "38,557 BTU/h. Used as the upper heat bound."
+ },
+ "hist.w_per_u": {
+  "base": 150,
+  "low": 150,
+  "high": 150,
+  "unit": "W/U",
+  "cls": "assumption",
+  "source": "S31",
+  "note": "Historic claim, not evidence of load."
  }
 }

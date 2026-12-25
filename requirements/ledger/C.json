@@ -1,0 +1,162 @@
+{
+ "epic": "C",
+ "status": "draft, unreviewed",
+ "requirements": [
+  {
+   "id": "REQ-C1-001",
+   "revision": 1,
+   "statement": "The front service clearance shall allow the deepest unit to be withdrawn.",
+   "metric": "front clear depth",
+   "operator": ">=",
+   "threshold": 1275,
+   "unit": "mm",
+   "conditions": "C1 layout B, 40 ft high cube",
+   "method": "inspection",
+   "verification": "VER-C1-001",
+   "interfaces": [
+    "IF-MECH-03"
+   ],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-SERVER"
+   ],
+   "evidence": "hardware/mechanical/C1.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C1-002",
+   "revision": 1,
+   "statement": "The exit passage shall stay clear from the far bay to the door.",
+   "metric": "clear width",
+   "operator": ">=",
+   "threshold": 762,
+   "unit": "mm",
+   "conditions": "C1 layout B, 40 ft high cube",
+   "method": "demonstration",
+   "verification": "VER-C1-002",
+   "interfaces": [
+    "IF-MECH-02"
+   ],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "evidence": "hardware/mechanical/C1.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C1-003",
+   "revision": 1,
+   "statement": "The heaviest unit shall have a demonstrated extraction path.",
+   "metric": "failed path steps",
+   "operator": "=",
+   "threshold": 0,
+   "unit": "steps",
+   "conditions": "C1 layout B, 40 ft high cube, side-shifting lift",
+   "method": "demonstration",
+   "verification": "VER-C1-003",
+   "interfaces": [
+    "IF-MECH-03"
+   ],
+   "components": [
+    "CMP-SERVER"
+   ],
+   "evidence": "hardware/mechanical/C1.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C2-001",
+   "revision": 1,
+   "statement": "The gross mass shall stay within the approved container maximum.",
+   "metric": "gross mass",
+   "operator": "<=",
+   "threshold": 30480,
+   "unit": "kg",
+   "conditions": "dry transport state",
+   "method": "test",
+   "verification": "VER-C2-001",
+   "interfaces": [
+    "IF-MECH-01"
+   ],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "evidence": "hardware/mechanical/C2.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C2-002",
+   "revision": 1,
+   "statement": "The loaded rack mass shall stay within the lower published dynamic rating when moved.",
+   "metric": "rack mass",
+   "operator": "<=",
+   "threshold": 1021,
+   "unit": "kg",
+   "conditions": "rack rolled or transported",
+   "method": "inspection",
+   "verification": "VER-C2-002",
+   "interfaces": [
+    "IF-MECH-02"
+   ],
+   "components": [
+    "CMP-RACK"
+   ],
+   "evidence": "hardware/mechanical/C2.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C3-001",
+   "revision": 1,
+   "statement": "The rack bay gap shall remain above its minimum at worst-case tolerance.",
+   "metric": "gap",
+   "operator": ">=",
+   "threshold": 10,
+   "unit": "mm",
+   "conditions": "worst-case stack",
+   "method": "inspection",
+   "verification": "VER-C3-001",
+   "interfaces": [
+    "IF-MECH-02"
+   ],
+   "components": [
+    "CMP-RACK"
+   ],
+   "evidence": "hardware/mechanical/C3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-C3-002",
+   "revision": 1,
+   "statement": "A mismatched fluid port shall not mate.",
+   "metric": "accepted mismatches",
+   "operator": "=",
+   "threshold": 0,
+   "unit": "count",
+   "conditions": "keyed dummy ports",
+   "method": "demonstration",
+   "verification": "VER-C3-002",
+   "interfaces": [
+    "IF-FLUID-01"
+   ],
+   "components": [
+    "CMP-CDU",
+    "CMP-RACK"
+   ],
+   "evidence": "hardware/mechanical/C3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  }
+ ]
+}

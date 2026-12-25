@@ -27,7 +27,7 @@
   "title": "NVIDIA DGX H100/H200 User Guide (issue ref W03)",
   "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
   "status": "excerpt",
-  "note": ""
+  "note": "Lists 10.2 kW maximum and 38,557 BTU/h (11.3 kW) heat output. The two conflict."
  },
  "S06": {
   "title": "NVIDIA DGX B200 User Guide",
@@ -178,5 +178,11 @@
   "url": "",
   "status": "assumption",
   "note": "Must be replaced or ratified by a qualified reviewer."
+ },
+ "S31": {
+  "title": "Session 1 draft reconciliation of the historic capacity claim (#1)",
+  "url": "",
+  "status": "draft",
+  "note": "6.3 kW per 42U rack, 138.6 kW per 22 racks, 831.6 kW per six units. Relayed between sessions, unreviewed."
  }
 }

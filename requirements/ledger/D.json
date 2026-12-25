@@ -1,0 +1,141 @@
+{
+ "epic": "D",
+ "status": "draft, unreviewed",
+ "requirements": [
+  {
+   "id": "REQ-D1-001",
+   "revision": 1,
+   "statement": "The rack input power shall not exceed the admitted peak envelope.",
+   "metric": "coincident IT peak",
+   "operator": "<=",
+   "threshold": 93.8,
+   "unit": "kW",
+   "conditions": "air-cooled GPU case, meter M7",
+   "method": "test",
+   "verification": "VER-D1-001",
+   "interfaces": [
+    "IF-ELEC-05"
+   ],
+   "components": [
+    "CMP-RACK-PDU"
+   ],
+   "evidence": "power/D1.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-D2-001",
+   "revision": 1,
+   "statement": "Either path of a dual-path topology shall carry the whole IT load.",
+   "metric": "IT load served after one path loss",
+   "operator": ">=",
+   "threshold": 100,
+   "unit": "%",
+   "conditions": "topology C or D",
+   "method": "test",
+   "verification": "VER-D2-001",
+   "interfaces": [
+    "IF-ELEC-01",
+    "IF-ELEC-04"
+   ],
+   "components": [
+    "CMP-POWER-DIST"
+   ],
+   "evidence": "power/D2.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-D3-001",
+   "revision": 1,
+   "statement": "The battery shall carry critical load for the shorter window at end of life with one string unavailable.",
+   "metric": "runtime",
+   "operator": ">=",
+   "threshold": 5,
+   "unit": "min",
+   "conditions": "80% state of health, one string out",
+   "method": "test",
+   "verification": "VER-D3-001",
+   "interfaces": [
+    "IF-ELEC-02"
+   ],
+   "components": [
+    "CMP-UPS"
+   ],
+   "evidence": "power/D3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-D3-002",
+   "revision": 1,
+   "statement": "Controls and protection shall stay powered after compute is shed.",
+   "metric": "control reserve",
+   "operator": ">=",
+   "threshold": 30,
+   "unit": "min",
+   "conditions": "generator unavailable",
+   "method": "test",
+   "verification": "VER-D3-002",
+   "interfaces": [
+    "IF-ELEC-02",
+    "IF-ELEC-03"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-SAFETY-TRIP"
+   ],
+   "evidence": "power/D3.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-D4-001",
+   "revision": 1,
+   "statement": "Every source mode shall have a proven fault-clearing path before release.",
+   "metric": "unproven modes",
+   "operator": "=",
+   "threshold": 0,
+   "unit": "modes",
+   "conditions": "utility, bypass, generator, battery",
+   "method": "analysis",
+   "verification": "VER-D4-001",
+   "interfaces": [
+    "IF-SAFE-04"
+   ],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "evidence": "power/D4.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  },
+  {
+   "id": "REQ-D5-001",
+   "revision": 1,
+   "statement": "The site shall not export or island without recorded approval.",
+   "metric": "unapproved events",
+   "operator": "=",
+   "threshold": 0,
+   "unit": "events",
+   "conditions": "any operating state",
+   "method": "demonstration",
+   "verification": "VER-D5-001",
+   "interfaces": [
+    "IF-ELEC-01"
+   ],
+   "components": [
+    "CMP-POWER-ENTRY"
+   ],
+   "evidence": "power/D5.md",
+   "status": "draft",
+   "threshold_basis": "assumption or calculated, unreviewed",
+   "reviewer": null
+  }
+ ]
+}

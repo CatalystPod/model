@@ -1,0 +1,54 @@
+{
+ "epic": "E",
+ "status": "draft, unreviewed",
+ "risks": [
+  {
+   "id": "RSK-E-001",
+   "statement": "Air-cooled inlets can reach limits before cooling restarts.",
+   "consequence": "Equipment damage or trip",
+   "treatment": "Protected fans, stored cooling, independent trip",
+   "owner_role": "Thermal engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 17
+  },
+  {
+   "id": "RSK-E-002",
+   "statement": "OEM coolant approval is missing.",
+   "consequence": "Warranty loss, corrosion",
+   "treatment": "Written OEM approval",
+   "owner_role": "Thermal engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 30
+  },
+  {
+   "id": "RSK-E-003",
+   "statement": "A leak is detected too slowly.",
+   "consequence": "Tray overflow near live parts",
+   "treatment": "Detection time test and tray sizing",
+   "owner_role": "Mechanical engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 30
+  },
+  {
+   "id": "RSK-E-004",
+   "statement": "Published DGX H200 heat and power conflict.",
+   "consequence": "Undersized cooling",
+   "treatment": "Carry the higher value, ask the OEM",
+   "owner_role": "Thermal engineer",
+   "owner_name": null,
+   "likelihood": "not rated",
+   "severity": "not rated",
+   "status": "open",
+   "issue": 16
+  }
+ ]
+}

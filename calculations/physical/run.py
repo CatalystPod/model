@@ -62,7 +62,7 @@ def compute(i):
     T["d1_modules"] = table(["Case", "Racks", "Connected, kW", "Coincident peak, kW (range)", "Peak, kVA", "Average, kW (range)", "Annual IT energy, MWh", "Highest rack, kW", "Step or transient bound, kW"],
         [[k, v["racks"], v["connected_kw"], f"{v['peak_kw']:.1f} ({unc[k]['peak_kw'][0]:.0f} to {unc[k]['peak_kw'][1]:.0f})", v["peak_kva"], f"{v['avg_kw']:.1f} ({unc[k]['avg_kw'][0]:.0f} to {unc[k]['avg_kw'][1]:.0f})", v["annual_kwh"] / 1000, float(v["max_rack_kw"]), v["transient_kw"]] for k, v in mods.items()])
     R["historic"] = dict(full=l.historic(), derated=l.historic(reserve_u=i("rack.reserve_u")), feasible=l.historic(racks=8, reserve_u=i("rack.reserve_u")))
-    T["d1_historic"] = table(["Arithmetic", "Total U", "kW at 100 W/U", "kW at 250 W/U", "kW at 500 W/U"], [[n, a, *[a * w / 1000 for w in (100, 250, 500)]] for n, a in (("22 racks x 42U", R["historic"]["full"]["total_u"]), ("22 racks x 38U (4U reserve)", R["historic"]["derated"]["total_u"]), ("8 racks x 38U (C1 layout B)", R["historic"]["feasible"]["total_u"]))])
+    T["d1_historic"] = table(["Arithmetic", "Total U", "kW at the historic 150 W/U", "kW at 250 W/U", "kW at 500 W/U"], [[n, a, *[a * w / 1000 for w in (float(i("hist.w_per_u")), 250.0, 500.0)]] for n, a in (("22 racks x 42U", R["historic"]["full"]["total_u"]), ("Six units of 22 racks x 42U", 6 * R["historic"]["full"]["total_u"]), ("22 racks x 38U (4U reserve)", R["historic"]["derated"]["total_u"]), ("8 racks x 38U (C1 layout B)", R["historic"]["feasible"]["total_u"]))])
     R["psu"] = l.psu_double_count(i)
     # D2, D4
     it = mods["gpu_air"]["peak_kw"]; R["budgets"] = [p.budget(i, a, it, state=z) for a in p.TOPOLOGIES for z in p.STATES]
@@ -178,7 +178,7 @@ def envelopes(i, mods, unc, e1, sv, pw, R):
         sp = [b["site_peak_kw"] for b in R["boundaries"] if b["case"] == k]
         add(f"ENV-SITE-PEAK-{T}", max(sp), min(sp), None, "kW at utility meter, dry rejection, Phoenix base, Chicago low", "calculated", "#13", "supplier curves; excludes battery recharge")
         add(f"ENV-PUE-{T}", (min(ok) + max(ok)) / 2, min(ok), max(ok), "annual ratio, screened-in methods, constant peak load", "calculated", "#16", "supplier curves and part-load data")
-    for b in R["boundaries"][1::2]: add(f"ENV-HEAT-SINK-{b['case'].upper().replace('_', '-')}", b["final_sink"], None, None, "kW rejected", "calculated", "#16", "supplier curves")
+    for b in R["boundaries"][1::2]: add(f"ENV-HEAT-SINK-{b['case'].upper().replace('_', '-')}", b["final_sink"], None, b["final_sink"] * (1 + (8 * (i("dgxh200.heat_w") - i("dgxh200.max_w")) / 1000 / mods["gpu_air"]["peak_kw"] if b["case"] == "gpu_air" else 0)) if b["case"] == "gpu_air" else None, "kW rejected", "calculated", "#16", "supplier curves")
     add("ENV-LIQUID-SUPPLY", i("w.d2c"), 32, 45, "C at rack", "rack vendor excerpt", "#30", "OEM coolant and temperature approval"); add("ENV-LIQUID-FLOW-ACCEL", i("gb200.flow_lpm"), 120, 130, "L/min per rack", "rack vendor excerpt", "#30", "OEM confirmation")
     add("ENV-AIR-INLET", i("sup.air"), 18, 27, "C", "secondary source", "#16", "ASHRAE primary text"); add("ENV-AC-SUPPLY", i("elec.v"), 380, 415, "V three phase", "assumption", "#13", "site jurisdiction")
     return table(["ID", "Base", "Low", "High", "Unit and boundary", "Basis", "Issue", "Hold"], [[e["id"], *[("" if e[q] is None else f(float(e[q]), 2 if "PUE" in e["id"] else 1)) for q in ("base", "low", "high")], e["unit"], e["basis"], e["issue"], e["hold"]] for e in E]), E

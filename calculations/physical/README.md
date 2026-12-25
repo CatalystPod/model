@@ -1,11 +1,11 @@
 # Physical engineering calculations
 
-Reproducible desk calculations behind `hardware/mechanical/`, `power/` and `cooling/`. Python 3.10 or later, standard library only, no network needed.
+Reproducible desk calculations behind `hardware/mechanical/`, `power/` and `cooling/`. Python 3.10 or later, standard library only, no network needed. Run from the repository root.
 
 ```bash
-python3 run.py            # recompute outputs, figures and document tables
-python3 run.py --check    # fail if any committed result is stale
-python3 -m unittest discover -s tests
+python3 calculations/physical/run.py            # recompute outputs, figures and document tables
+python3 calculations/physical/run.py --check    # fail if any committed result is stale
+python3 -m unittest tests/test_physical.py
 ```
 
 | Path | Contents |

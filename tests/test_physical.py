@@ -1,5 +1,6 @@
-import copy, hashlib, gzip, math, pathlib, sys, unittest
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import hashlib, gzip, json, math, pathlib, sys, unittest
+REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "calculations/physical"))
 from physcalc import cooling as c, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
 from physcalc.inputs import CLASSES, ROOT, Inputs, manifest, register, sources, weather
 import run
@@ -83,7 +84,7 @@ class Loads(unittest.TestCase):
         a, b = l.module(I, "gpu_air"), l.module(Inputs({"load.diversity": 0.5}), "gpu_air"); self.assertGreaterEqual(b["peak_kw"], a["accel_kw"]); self.assertEqual(a["accel_kw"], 81.6)
     def test_redundant_psu_is_not_load(self): self.assertAlmostEqual(l.psu_double_count(I)["overstatement"], 19.8 / 10.2)
     def test_historic_arithmetic(self):
-        self.assertEqual(l.historic()["total_u"], 924); self.assertEqual(l.historic(reserve_u=4)["total_u"], 836); self.assertIsNone(l.historic()["kw"])
+        self.assertEqual(l.historic()["total_u"], 924); self.assertEqual(l.historic(reserve_u=4)["total_u"], 836); self.assertAlmostEqual(l.historic(w_per_u=150)["kw"], 138.6); self.assertAlmostEqual(6 * l.historic(w_per_u=150)["kw"], 831.6)
     def test_schedules_respect_space_mass_and_rack_count(self):
         for k, v in l.CASES.items():
             for r in [v["schedule"], *v["extra"]]:
@@ -175,6 +176,18 @@ class Reuse(unittest.TestCase):
     def test_zero_offtake_rejects_everything(self):
         for x in hr.hourly_reuse(weather("chicago"), 86, 0, 18, 0, 45, 35)["months"]: self.assertAlmostEqual(x["rejected"], x["source"])
     def test_price_threshold(self): self.assertAlmostEqual(hr.price_threshold(1000, 200, 0.1, 80), 0.1); self.assertEqual(hr.price_threshold(0, 0, 1, 1), float("inf"))
+
+class Ledgers(unittest.TestCase):
+    def test_requirements_are_measurable_unique_and_unreviewed(self):
+        seen = set()
+        for e in "CDE":
+            for r in json.loads((REPO / f"requirements/ledger/{e}.json").read_text())["requirements"]:
+                self.assertNotIn(r["id"], seen); seen.add(r["id"]); self.assertIn(" shall ", r["statement"]); self.assertIn(r["method"], ("analysis", "inspection", "demonstration", "test"))
+                self.assertIsNone(r["reviewer"]); self.assertEqual(r["status"], "draft"); self.assertTrue((REPO / r["evidence"]).exists()); self.assertIsNotNone(r["threshold"])
+    def test_thresholds_match_calculations(self):
+        q = {r["id"]: r["threshold"] for e in "CDE" for r in json.loads((REPO / f"requirements/ledger/{e}.json").read_text())["requirements"]}
+        self.assertAlmostEqual(q["REQ-C1-001"], g.front_need(I), delta=1); self.assertAlmostEqual(q["REQ-D1-001"], l.module(I, "gpu_air")["peak_kw"], delta=0.1)
+        v = l.module(I, "gpu_liquid"); self.assertAlmostEqual(q["REQ-E1-001"], c.split(I, "direct-to-chip", v["heat_kw"], 132)["air_kw"], delta=0.1); self.assertAlmostEqual(q["REQ-E2-001"], c.flow_lpm(I, 115, 12), delta=0.1)
 
 class Published(unittest.TestCase):
     def test_committed_outputs_and_documents_are_current(self): self.assertEqual(run.main(check=True), 0)

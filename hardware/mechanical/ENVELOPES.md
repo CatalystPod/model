@@ -21,7 +21,7 @@ Machine-readable copy: `calculations/physical/outputs/envelopes.json`. All value
 | ENV-IT-AVG-CPU | 72.9 | 37.3 | 97.8 | kW at rack input | calculated | #12 | workload from #2 |
 | ENV-SITE-PEAK-CPU | 155.0 | 147.1 |  | kW at utility meter, dry rejection, Phoenix base, Chicago low | calculated | #13 | supplier curves; excludes battery recharge |
 | ENV-PUE-CPU | 1.27 | 1.13 | 1.42 | annual ratio, screened-in methods, constant peak load | calculated | #16 | supplier curves and part-load data |
-| ENV-IT-PEAK-GPU-AIR | 93.8 | 91.7 | 99.8 | kW at rack input | calculated | #12 | workload from #2 and measured traces |
+| ENV-IT-PEAK-GPU-AIR | 93.8 | 91.7 | 108.6 | kW at rack input | calculated | #12 | workload from #2 and measured traces |
 | ENV-IT-AVG-GPU-AIR | 70.6 | 46.5 | 90.4 | kW at rack input | calculated | #12 | workload from #2 |
 | ENV-SITE-PEAK-GPU-AIR | 144.0 | 136.7 |  | kW at utility meter, dry rejection, Phoenix base, Chicago low | calculated | #13 | supplier curves; excludes battery recharge |
 | ENV-PUE-GPU-AIR | 1.27 | 1.13 | 1.42 | annual ratio, screened-in methods, constant peak load | calculated | #16 | supplier curves and part-load data |
@@ -30,7 +30,7 @@ Machine-readable copy: `calculations/physical/outputs/envelopes.json`. All value
 | ENV-SITE-PEAK-GPU-LIQUID | 201.5 | 186.2 |  | kW at utility meter, dry rejection, Phoenix base, Chicago low | calculated | #13 | supplier curves; excludes battery recharge |
 | ENV-PUE-GPU-LIQUID | 1.18 | 1.15 | 1.21 | annual ratio, screened-in methods, constant peak load | calculated | #16 | supplier curves and part-load data |
 | ENV-HEAT-SINK-CPU | 150.2 |  |  | kW rejected | calculated | #16 | supplier curves |
-| ENV-HEAT-SINK-GPU-AIR | 139.5 |  |  | kW rejected | calculated | #16 | supplier curves |
+| ENV-HEAT-SINK-GPU-AIR | 139.5 |  | 152.6 | kW rejected | calculated | #16 | supplier curves |
 | ENV-HEAT-SINK-GPU-LIQUID | 195.2 |  |  | kW rejected | calculated | #16 | supplier curves |
 | ENV-LIQUID-SUPPLY | 40.0 | 32.0 | 45.0 | C at rack | rack vendor excerpt | #30 | OEM coolant and temperature approval |
 | ENV-LIQUID-FLOW-ACCEL | 130.0 | 120.0 | 130.0 | L/min per rack | rack vendor excerpt | #30 | OEM confirmation |
