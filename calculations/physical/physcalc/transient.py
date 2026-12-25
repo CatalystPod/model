@@ -20,6 +20,10 @@ def hot_inlet(i, supply, recirc=None):
     inlet = supply + r * i("air.dt") / (1 - r)
     return dict(inlet=inlet, exhaust=exhaust, room_mean=(inlet + exhaust) / 2)
 
+def max_recirc(i, supply, limit):
+    """Recirculated share at which the hottest inlet reaches the limit with cooling still running."""
+    return (limit - supply) / (limit - supply + i("air.dt"))
+
 def altitude_limit(base, elev_m): return base - max(0.0, elev_m - 900) / 300
 
 def buffer_l(i, kw, seconds, dt): return kw * seconds / (i("liq.rho") / 1000 * i("liq.cp") / 1000 * dt)

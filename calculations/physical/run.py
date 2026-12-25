@@ -160,6 +160,10 @@ def compute(i):
         [[f"{k}, {q}"] + [x[q] / 1000 for x in v["months"]] + [sum(x[q] for x in v["months"]) / 1000, f"{sum(x[q] for x in v['months']) / sum(x['source'] for x in v['months']):.0%}", sum(x["hp_kwh"] for x in v["months"]) / 1000 if q == "used" else ""] for k, v in hrr.items() for q in ("source", "demand", "used", "rejected")])
     wb = [a for a in e1 if a["evaporative"] and ((a["case"], a["method"]) in (("cpu", "contained air"), ("gpu_liquid", "direct-to-chip")))]
     T["e4_water"] = table(["Case", "Climate", "Withdrawal, m3/yr", "Consumption, m3/yr", "Discharge, m3/yr"], [[f"{a['case']}, {a['method']}", a["site"], a["withdrawal_l"] / 1000, a["consumption_l"] / 1000, a["discharge_l"] / 1000] for a in wb])
+    hot = [(x, t.hot_inlet(i, i("sup.air"), x)["inlet"]) for x in (0.0, 0.05, 0.15, 0.5)]; span = i("lim.allow") - i("sup.air")
+    left = [(x, h, max(0.0, i("lim.allow") - h) / span) for x, h in hot]; edge_s = ed.cooling_loss(i, i("edge.heat_kw"))["mixed_s"]
+    R["hot_start"] = dict(rows=left, max_recirc_allow=t.max_recirc(i, i("sup.air"), i("lim.allow")), max_recirc_recommended=t.max_recirc(i, i("sup.air"), i("lim.air")))
+    T["e3_hotstart"] = table(["Hot-air recirculation", "Hottest inlet at the start, C"] + [f"{r[0]}, s to 30 C" for r in tr] + ["compact edge, s to 30 C"], [[f"{x:.0%}", h] + [f(r[3] * q, 0) for r in tr] + [f(edge_s * q, 0)] for x, h, q in left])
     # compact edge
     sp6, sp8, em = ed.space(i), ed.space(i, 800), ed.mass(i); el = [ed.cooling_loss(i, h) for h in (30.6, i("edge.heat_kw"), 40.0)]
     mlo, mhi = (ed.mass(i.at(**{z: ["edge.fit_kg", "edge.plant_kg", "c20hc.tare"]}))["total"] for z in ("low", "high"))

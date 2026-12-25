@@ -150,6 +150,8 @@ class Transient(unittest.TestCase):
     def test_unknown_margin_fails(self):
         self.assertTrue(t.review(None, 60).startswith("fail")); self.assertTrue(t.review(30, None).startswith("fail")); self.assertTrue(t.review(30, 60).startswith("fail")); self.assertEqual(t.review(90, 60), "pass")
     def test_recirculation_heats_inlet(self): self.assertGreater(t.hot_inlet(I, 24, 0.5)["inlet"], 30)
+    def test_recirculation_limit_is_consistent(self):
+        r = t.max_recirc(I, 24, 30); self.assertAlmostEqual(t.hot_inlet(I, 24, r)["inlet"], 30)
     def test_altitude(self): self.assertEqual(t.altitude_limit(35, 1500), 33); self.assertEqual(t.altitude_limit(35, 100), 35)
     def test_four_failures_fully_defined(self): self.assertEqual(len(t.FAILURES), 4); self.assertTrue(all(all(x.values()) for x in t.FAILURES))
 
