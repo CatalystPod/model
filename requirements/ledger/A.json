@@ -1,0 +1,517 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-A1-001",
+   "rev": 1,
+   "title": "Capacity claims name their boundary",
+   "statement": "Every published capacity figure shall name its measurement boundary, load condition and evidence class.",
+   "rationale": "The 138.6, 600 and 831.6 kW figures cannot be compared because their boundaries differ or are unknown.",
+   "sources": [
+    "CLM-005",
+    "CLM-006",
+    "ISSUE-1"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "systems engineering",
+   "issue": 1,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER",
+    "CMP-POWER-DIST"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "figures lacking a boundary",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All package documents at a release tag"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A2-001",
+   "rev": 1,
+   "title": "Accepted output rate",
+   "statement": "The service shall deliver at least the contracted share of offered jobs inside the quality and latency rules.",
+   "rationale": "Installed accelerators do not show delivered service.",
+   "sources": [
+    "ISSUE-2"
+   ],
+   "source_class": "assumption",
+   "author": "session-1",
+   "owner_role": "product",
+   "issue": 2,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER",
+    "CMP-NETWORK",
+    "CMP-STORAGE"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "accepted share of offered jobs",
+    "operator": ">=",
+    "threshold": 0.97,
+    "unit": "ratio",
+    "conditions": "30 consecutive days, WL-01 or WL-04 card, buyer test set"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A2-002",
+   "rev": 1,
+   "title": "Demand floor before a pilot",
+   "statement": "The programme shall hold evidence of mean daily demand at or above the workload card threshold before a pilot is approved.",
+   "rationale": "A lightly loaded module costs several times the managed price.",
+   "sources": [
+    "ISSUE-2",
+    "ISSUE-4"
+   ],
+   "source_class": "derived",
+   "author": "session-1",
+   "owner_role": "product",
+   "issue": 2,
+   "status": "held",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "evidenced demand / card threshold",
+    "operator": ">=",
+    "threshold": 1.0,
+    "unit": "ratio",
+    "conditions": "Buyer trace or signed volume"
+   },
+   "method": "inspection",
+   "hold_reason": "No buyer evidence exists"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A2-003",
+   "rev": 1,
+   "title": "Service through WAN loss",
+   "statement": "The site shall continue the local inference service during a complete WAN outage.",
+   "rationale": "This is the main benefit managed compute cannot match.",
+   "sources": [
+    "W01",
+    "ISSUE-2",
+    "ISSUE-6"
+   ],
+   "source_class": "assumption",
+   "author": "session-1",
+   "owner_role": "platform",
+   "issue": 2,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [
+    "REQ-A2-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-CARRIER-LINK",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "continuous local service",
+    "operator": ">=",
+    "threshold": 24,
+    "unit": "h",
+    "conditions": "Both carriers disconnected at peak load"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A4-001",
+   "rev": 1,
+   "title": "Safety actions have an independent local owner",
+   "statement": "Each safety action shall be performed by an on-site means that needs no network, fleet service or general-purpose software.",
+   "rationale": "Communications and control can fail together.",
+   "sources": [
+    "W01",
+    "W30",
+    "ISSUE-6"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "functional safety",
+   "issue": 6,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [],
+   "hazards": ["HZ-25", "HZ-26", "HZ-31"],
+   "components": [
+    "CMP-FIRE-PANEL",
+    "CMP-PROTECTIVE-DEVICE",
+    "CMP-EMERGENCY-SWITCH",
+    "CMP-BATTERY-TRIP",
+    "CMP-LEAK-TRIP",
+    "CMP-THERMAL-LIMITER",
+    "CMP-RELIEF-DEVICE",
+    "CMP-GAS-DETECT",
+    "CMP-SOURCE-INTERLOCK",
+    "CMP-LOCAL-ALARM",
+    "CMP-EGRESS"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "safety actions with a network or software dependency",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Interface registry at the reviewed revision, then proof test"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A4-002",
+   "rev": 1,
+   "title": "No unqualified substitution",
+   "statement": "A part shall be fitted only where it is qualified for that environment, interface and interface revision.",
+   "rationale": "A coolant connector that mates may still be wrong for the fluid or pressure.",
+   "sources": [
+    "ISSUE-6"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "systems engineering",
+   "issue": 6,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [
+    "REQ-A4-001@1"
+   ],
+   "hazards": ["HZ-05", "HZ-14", "HZ-24"],
+   "components": [
+    "CMP-CDU",
+    "CMP-SERVER",
+    "CMP-RACK-PDU"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "unqualified substitutions accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Receiving and replacement checks"
+   },
+   "method": "demonstration"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A4-003",
+   "rev": 1,
+   "title": "Site owns actual state",
+   "statement": "The site platform shall remain the only writer of actual site state, including during a partition.",
+   "rationale": "Two writers can repeat or reverse an action.",
+   "sources": [
+    "ISSUE-6",
+    "ISSUE-9"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "platform",
+   "issue": 6,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [
+    "REQ-A2-003@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "actual-state writes accepted from the fleet",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "24 h partition followed by reconciliation"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A4-004",
+   "rev": 1,
+   "title": "No shared trip path",
+   "statement": "Leak isolation, heat-load removal, battery isolation and emergency switching shall share no sensor, logic, supply or final element unless a safety review names and accepts the shared part.",
+   "rationale": "One shared trip would remove four barriers, and leak isolation itself creates the demand for heat-load removal.",
+   "sources": [
+    "ISSUE-5",
+    "ISSUE-6"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "functional safety",
+   "issue": 6,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [
+    "REQ-A4-001@1"
+   ],
+   "hazards": ["HZ-08", "HZ-14", "HZ-17", "HZ-25", "HZ-26"],
+   "components": [
+    "CMP-EMERGENCY-SWITCH",
+    "CMP-BATTERY-TRIP",
+    "CMP-LEAK-TRIP",
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "unreviewed shared parts between the four paths",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Design drawings at the reviewed revision"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A5-001",
+   "rev": 1,
+   "title": "Owned cost against the best alternative",
+   "statement": "An owned module shall cost no more per accepted job than the best eligible alternative, unless a documented site need rules that alternative out.",
+   "rationale": "At base assumptions colocation is cheaper in every case modelled.",
+   "sources": [
+    "ISSUE-4",
+    "P02",
+    "P03"
+   ],
+   "source_class": "derived",
+   "author": "session-1",
+   "owner_role": "finance",
+   "issue": 4,
+   "status": "held",
+   "safety": false,
+   "depends_on": [
+    "REQ-A2-002@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "owned / best eligible unit cost",
+    "operator": "<=",
+    "threshold": 1.0,
+    "unit": "ratio",
+    "conditions": "Written quotes dated within 90 days"
+   },
+   "method": "analysis",
+   "hold_reason": "Quotes and demand evidence missing"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A6-001",
+   "rev": 1,
+   "title": "Agents cannot approve",
+   "statement": "The programme shall reject any approval, release, command or merge made by an agent.",
+   "rationale": "Assistants may draft evidence but do not hold authority.",
+   "sources": [
+    "W31",
+    "ISSUE-45"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "assurance",
+   "issue": 45,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ADVISOR"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "agent approvals counted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Ledger validation and access traces"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A1-001",
+   "rev": 1,
+   "title": "Boundary inspection",
+   "verifies": [
+    "REQ-A1-001@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "Release tag, not yet cut",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A2-001",
+   "rev": 1,
+   "title": "30-day accepted output trial",
+   "verifies": [
+    "REQ-A2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "edge-3, pilot site",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A2-002",
+   "rev": 1,
+   "title": "24 h WAN-loss exercise",
+   "verifies": [
+    "REQ-A2-003@1",
+    "REQ-A4-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "edge-3, pilot site",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A2-003",
+   "rev": 1,
+   "title": "Demand evidence inspection",
+   "verifies": [
+    "REQ-A2-002@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "Buyer evidence pack",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A4-001",
+   "rev": 1,
+   "title": "Registry check, then proof test",
+   "verifies": [
+    "REQ-A4-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "edge-3",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A4-002",
+   "rev": 1,
+   "title": "Wrong-part receiving trial",
+   "verifies": [
+    "REQ-A4-002@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "edge-3 mock-up",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A5-001",
+   "rev": 1,
+   "title": "Cost comparison on quotes",
+   "verifies": [
+    "REQ-A5-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "none",
+   "configuration": "economics/assumptions.json, quoted revision",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A6-001",
+   "rev": 1,
+   "title": "Approval rejection traces",
+   "verifies": [
+    "REQ-A6-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Repository tools",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A4-004",
+   "rev": 1,
+   "title": "Trip path independence inspection",
+   "verifies": [
+    "REQ-A4-004@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "edge-3",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  }
+ ]
+}

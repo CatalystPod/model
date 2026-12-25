@@ -1,0 +1,910 @@
+{
+ "schema_version": "1.0",
+ "rev": 2,
+ "status": "proposed",
+ "note": "A null in must_match is a value the owning issue has not yet supplied. It blocks substitution and release.",
+ "interfaces": [
+  {
+   "id": "IF-MECH-01",
+   "rev": 1,
+   "name": "Module on foundation",
+   "provider": "CMP-SITE-WORKS",
+   "consumer": "CMP-ENCLOSURE",
+   "medium": "mechanical load",
+   "states": [
+    "unloaded",
+    "set and restrained",
+    "lifting"
+   ],
+   "owner_role": "civil engineer",
+   "issue": 28,
+   "failure_response": "Stop work; do not lift or occupy",
+   "compatibility": "Reaction loads and anchor pattern agree with the surveyed foundation",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "anchor_pattern": null
+   }
+  },
+  {
+   "id": "IF-MECH-02",
+   "rev": 1,
+   "name": "Rack restraint in enclosure",
+   "provider": "CMP-ENCLOSURE",
+   "consumer": "CMP-RACK",
+   "medium": "mechanical load",
+   "states": [
+    "transport restrained",
+    "service",
+    "rack withdrawn"
+   ],
+   "owner_role": "mechanical engineer",
+   "issue": 29,
+   "failure_response": "Do not transport or withdraw the rack",
+   "compatibility": "Rack width, depth, mass and restraint pattern fall within the released envelope. #11 proposes 600 mm width for the 20 ft high cube; unset until reviewed",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "rack_width_mm": null,
+    "restraint_pattern": null
+   }
+  },
+  {
+   "id": "IF-MECH-03",
+   "rev": 1,
+   "name": "Equipment in rack",
+   "provider": "CMP-RACK",
+   "consumer": "CMP-SERVER",
+   "medium": "mechanical load",
+   "states": [
+    "installed",
+    "on rails",
+    "removed"
+   ],
+   "owner_role": "mechanical engineer",
+   "issue": 11,
+   "failure_response": "Stop replacement and restore restraint",
+   "compatibility": "EIA-310 19 in mounting; depth, mass and rail type checked per model",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "mounting": "EIA-310-19in"
+   }
+  },
+  {
+   "id": "IF-ELEC-01",
+   "rev": 1,
+   "name": "Site supply to module",
+   "provider": "CMP-POWER-ENTRY",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "electrical supply",
+   "states": [
+    "de-energized and isolated",
+    "normal",
+    "one feed lost",
+    "bypass"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 13,
+   "failure_response": "Self-acting protection opens; local isolation",
+   "compatibility": "Voltage, frequency, phases, earthing system and fault level all match a signed study",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "voltage_v": null,
+    "frequency_hz": null,
+    "earthing_system": null
+   }
+  },
+  {
+   "id": "IF-ELEC-02",
+   "rev": 1,
+   "name": "Protected supply",
+   "provider": "CMP-UPS",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "electrical supply",
+   "states": [
+    "normal",
+    "on battery",
+    "bypass",
+    "battery isolated"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Transfer or shed load on local logic",
+   "compatibility": "Voltage, frequency and short-circuit contribution match the protection study",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "voltage_v": null
+   }
+  },
+  {
+   "id": "IF-ELEC-03",
+   "rev": 1,
+   "name": "Standby supply",
+   "provider": "CMP-STANDBY",
+   "consumer": "CMP-UPS",
+   "medium": "electrical supply",
+   "states": [
+    "off",
+    "starting",
+    "carrying load",
+    "cooldown"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Remain on battery, then ordered shutdown",
+   "compatibility": "Transfer scheme and rating match the approved load schedule",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "voltage_v": null
+   }
+  },
+  {
+   "id": "IF-ELEC-04",
+   "rev": 1,
+   "name": "Branch circuit to rack",
+   "provider": "CMP-POWER-DIST",
+   "consumer": "CMP-RACK-PDU",
+   "medium": "electrical supply",
+   "states": [
+    "isolated",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 13,
+   "failure_response": "Branch protection opens; the other feed carries only its rated load",
+   "compatibility": "Connector, voltage, phase and continuous rating match",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "connector": null,
+    "voltage_v": null
+   }
+  },
+  {
+   "id": "IF-ELEC-05",
+   "rev": 1,
+   "name": "Rack PDU to server",
+   "provider": "CMP-RACK-PDU",
+   "consumer": "CMP-SERVER",
+   "medium": "electrical supply",
+   "states": [
+    "off",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "electrical engineer",
+   "issue": 12,
+   "failure_response": "Server rides through on the other cord or stops",
+   "compatibility": "Cord set, voltage and per-outlet rating match",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "outlet_type": null
+   }
+  },
+  {
+   "id": "IF-ELEC-06",
+   "rev": 1,
+   "name": "Uninterrupted supply to cooling fans and pumps",
+   "provider": "CMP-POWER-DIST",
+   "consumer": "CMP-AIR-COOLING",
+   "medium": "electrical supply",
+   "states": [
+    "isolated",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Losing this supply removes the IT load (SA-07), even while the utility still feeds it; the limiter de-energizes to trip and does not depend on this supply to act",
+   "compatibility": "Battery-backed through generator start and transfer, and separate from the supply to controls unless a safety review accepts sharing; proposed, unreviewed: 3.2 kW (1.4 to 7.9) and 180 s for the compact edge. Moving air does not remove heat: without stored cooling for the same time, IT load must drop at once",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "cooling_load_kw": null,
+    "ride_through_s": null,
+    "stored_cooling_l": null
+   }
+  },
+  {
+   "id": "IF-ELEC-07",
+   "rev": 1,
+   "name": "Uninterrupted supply to coolant distribution pumps",
+   "provider": "CMP-POWER-DIST",
+   "consumer": "CMP-CDU",
+   "medium": "electrical supply",
+   "states": [
+    "isolated",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Losing this supply removes the IT load (SA-07), even while the utility still feeds it; the limiter de-energizes to trip and does not depend on this supply to act",
+   "compatibility": "As IF-ELEC-06, for liquid-cooled variants. Pump load, ride-through and stored cooling are open",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "cooling_load_kw": null,
+    "ride_through_s": null,
+    "stored_cooling_l": null
+   }
+  },
+  {
+   "id": "IF-FLUID-01",
+   "rev": 1,
+   "name": "Technology loop to server",
+   "provider": "CMP-CDU",
+   "consumer": "CMP-SERVER",
+   "medium": "fluid",
+   "states": [
+    "dry",
+    "filled and isolated",
+    "circulating",
+    "leak detected"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "failure_response": "Local leak trip closes isolation; server throttles or stops",
+   "compatibility": "Coupling, fluid, wetted materials, pressure and temperature match OEM approval",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "coupling": null,
+    "fluid": null,
+    "max_pressure_kpa": null
+   }
+  },
+  {
+   "id": "IF-FLUID-02",
+   "rev": 1,
+   "name": "Facility loop to CDU",
+   "provider": "CMP-HEAT-REJECT",
+   "consumer": "CMP-CDU",
+   "medium": "fluid",
+   "states": [
+    "dry",
+    "filled and isolated",
+    "circulating",
+    "degraded"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "failure_response": "CDU isolates; local shedding of heat load",
+   "compatibility": "Coupling, fluid, filtration, pressure and flow range match",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "coupling": null,
+    "fluid": null,
+    "max_pressure_kpa": null
+   }
+  },
+  {
+   "id": "IF-AIR-01",
+   "rev": 1,
+   "name": "Room air path",
+   "provider": "CMP-AIR-COOLING",
+   "consumer": "CMP-SERVER",
+   "medium": "air",
+   "states": [
+    "normal",
+    "one unit lost",
+    "no cooling"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 16,
+   "failure_response": "Local temperature trip sheds IT load",
+   "compatibility": "Airflow direction front to back; inlet range within the server limit",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "airflow": "front-to-back"
+   }
+  },
+  {
+   "id": "IF-AIR-02",
+   "rev": 1,
+   "name": "Air heat to final sink",
+   "provider": "CMP-AIR-COOLING",
+   "consumer": "CMP-HEAT-REJECT",
+   "medium": "fluid or refrigerant",
+   "states": [
+    "normal",
+    "one unit lost",
+    "economizer"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 16,
+   "failure_response": "Local reduction of heat load",
+   "compatibility": "Capacity stated at the site design ambient, not at nominal",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-01",
+   "rev": 1,
+   "name": "Tenant network",
+   "provider": "CMP-NETWORK",
+   "consumer": "CMP-SERVER",
+   "medium": "data",
+   "states": [
+    "normal",
+    "one path lost",
+    "isolated"
+   ],
+   "owner_role": "network engineer",
+   "issue": 46,
+   "failure_response": "Reject new work beyond the remaining path capacity",
+   "compatibility": "Port speed, optics and address plan",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-02",
+   "rev": 1,
+   "name": "Management network",
+   "provider": "CMP-MGMT-NET",
+   "consumer": "CMP-SITE-PLATFORM",
+   "medium": "data",
+   "states": [
+    "normal",
+    "isolated"
+   ],
+   "owner_role": "OT security engineer",
+   "issue": 8,
+   "failure_response": "Site platform keeps local state; no tenant route is opened",
+   "compatibility": "No shared switch or credential with the tenant network",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-03",
+   "rev": 1,
+   "name": "WAN handoff",
+   "provider": "CMP-CARRIER-LINK",
+   "consumer": "CMP-NETWORK",
+   "medium": "data",
+   "states": [
+    "both carriers",
+    "one carrier",
+    "none"
+   ],
+   "owner_role": "network engineer",
+   "issue": 46,
+   "failure_response": "Local service continues; outbound records queue",
+   "compatibility": "Demarcation, optics and routing agreed with the carrier",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-04",
+   "rev": 1,
+   "name": "Telemetry intake",
+   "provider": "CMP-TELEMETRY-GW",
+   "consumer": "CMP-SITE-PLATFORM",
+   "medium": "data",
+   "states": [
+    "live",
+    "buffering",
+    "gap declared"
+   ],
+   "owner_role": "OT integration engineer",
+   "issue": 24,
+   "failure_response": "Mark values stale; never substitute the last good value",
+   "compatibility": "Point list revision, units and timestamps",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-05",
+   "rev": 1,
+   "name": "Controller status",
+   "provider": "CMP-FACILITY-CTRL",
+   "consumer": "CMP-TELEMETRY-GW",
+   "medium": "data",
+   "states": [
+    "read only"
+   ],
+   "owner_role": "controls engineer",
+   "issue": 31,
+   "failure_response": "Controller continues without the gateway",
+   "compatibility": "Read-only point map; no write path exists",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-06",
+   "rev": 2,
+   "name": "Site to fleet synchronization",
+   "provider": "CMP-SITE-PLATFORM",
+   "consumer": "CMP-FLEET",
+   "medium": "data",
+   "states": [
+    "synchronized",
+    "partitioned",
+    "reconciling",
+    "conflict quarantined"
+   ],
+   "owner_role": "platform engineer",
+   "issue": 9,
+   "failure_response": "Site remains owner of actual state. Unexpired desired state may arrive after reconnection; the site refuses it if expired, stale, conflicting or meant for a replaced device. Commands and actions are never queued or replayed",
+   "compatibility": "Schema version, site epoch and sequence",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-DATA-07",
+   "rev": 1,
+   "name": "Evidence to advisor",
+   "provider": "CMP-FLEET",
+   "consumer": "CMP-ADVISOR",
+   "medium": "data",
+   "states": [
+    "read only",
+    "unavailable"
+   ],
+   "owner_role": "automation lead",
+   "issue": 19,
+   "failure_response": "No effect on site operation",
+   "compatibility": "Read scope and dataset revision; output is a proposal",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-CTRL-01",
+   "rev": 2,
+   "name": "Controller set points (reserved, disabled)",
+   "provider": "CMP-SITE-PLATFORM",
+   "consumer": "CMP-FACILITY-CTRL",
+   "medium": "control request",
+   "states": [
+    "disabled"
+   ],
+   "owner_role": "controls engineer",
+   "issue": 47,
+   "failure_response": "No path exists, so the controller is unaffected",
+   "compatibility": "Carries nothing. A set-point request ends as a record; a person acts at the plant interface. Enabling it needs a reviewed decision in #6, #8 and #47",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ]
+  },
+  {
+   "id": "IF-SAFE-01",
+   "rev": 2,
+   "name": "Emergency switching to supply, by load group",
+   "provider": "CMP-EMERGENCY-SWITCH",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Independent of controller, gateway and network. Gas ventilation, detection and required cooling stay on",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  },
+  {
+   "id": "IF-SAFE-02",
+   "rev": 2,
+   "name": "Leak trip to coolant isolation",
+   "provider": "CMP-LEAK-TRIP",
+   "consumer": "CMP-CDU",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Independent of controller, gateway and network. Heat load removed first by its own means; no section closed off without relief",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  },
+  {
+   "id": "IF-SAFE-03",
+   "rev": 2,
+   "name": "Fire panel to shutdown",
+   "provider": "CMP-FIRE-PANEL",
+   "consumer": "CMP-EMERGENCY-SWITCH",
+   "medium": "hardwired safety",
+   "states": [
+    "normal",
+    "alarm",
+    "fault",
+    "isolated under permit"
+   ],
+   "owner_role": "fire protection engineer",
+   "issue": 5,
+   "failure_response": "Panel acts locally and alarms on site",
+   "compatibility": "Listed panel output; cause and effect approved by the authority",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  },
+  {
+   "id": "IF-SAFE-04",
+   "rev": 1,
+   "name": "Overcurrent interruption",
+   "provider": "CMP-PROTECTIVE-DEVICE",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "self-acting",
+   "states": [
+    "closed",
+    "operated",
+    "under maintenance"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 15,
+   "failure_response": "Device operates without any signal",
+   "compatibility": "Setting equals the approved coordination study",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "setting_revision": null
+   }
+  },
+  {
+   "id": "IF-SAFE-05",
+   "rev": 2,
+   "name": "Battery trip to isolation",
+   "provider": "CMP-BATTERY-TRIP",
+   "consumer": "CMP-UPS",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 14,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Independent path near the cells. Cells stay energized; not fire protection",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  },
+  {
+   "id": "IF-SAFE-06",
+   "rev": 2,
+   "name": "Overpressure relief",
+   "provider": "CMP-RELIEF-DEVICE",
+   "consumer": "CMP-CDU",
+   "medium": "self-acting",
+   "states": [
+    "closed",
+    "operated",
+    "under maintenance"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "failure_response": "Device operates without any signal",
+   "compatibility": "Relief setting and discharge route equal the approved pressure study",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "setting_revision": null
+   }
+  },
+  {
+   "id": "IF-SAFE-07",
+   "rev": 1,
+   "name": "Thermal limiter to IT supply",
+   "provider": "CMP-THERMAL-LIMITER",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Shares no sensor, logic, supply or final element with the leak trip or controller",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  }
+ ],
+ "safety_actions": [
+  {
+   "id": "SA-01",
+   "action": "Interrupt fault current",
+   "local_owner": "CMP-PROTECTIVE-DEVICE",
+   "manual_means": "Local isolator with lockout",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    15
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-02",
+   "action": "Remove supply on emergency stop or trip",
+   "local_owner": "CMP-EMERGENCY-SWITCH",
+   "manual_means": "Emergency stop at each exit",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    47
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Divided by load. It is switching, not isolation"
+  },
+  {
+   "id": "SA-03",
+   "action": "Detect fire, warn occupants and start suppression",
+   "local_owner": "CMP-FIRE-PANEL",
+   "manual_means": "Manual call point and abort station",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    7
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Open conflict between suppression agent and battery gas"
+  },
+  {
+   "id": "SA-04",
+   "action": "Isolate battery on thermal or gas fault",
+   "local_owner": "CMP-BATTERY-TRIP",
+   "manual_means": "Local battery disconnect",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    14
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Does not stop thermal runaway; no fire-protection credit"
+  },
+  {
+   "id": "SA-05",
+   "action": "Isolate coolant on leak or overpressure",
+   "local_owner": "CMP-LEAK-TRIP",
+   "manual_means": "Manual isolation valves",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    30
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Creates demand for SA-07; must not trap pressure"
+  },
+  {
+   "id": "SA-06",
+   "action": "Relieve excess pressure",
+   "local_owner": "CMP-RELIEF-DEVICE",
+   "manual_means": "Manual vent under permit",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    30
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-07",
+   "action": "Remove heat load on loss of cooling",
+   "limit": "Covers heat from IT equipment only; no credit against a battery cell that heats itself",
+   "local_owner": "CMP-THERMAL-LIMITER",
+   "manual_means": "Manual rack disconnect",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    17
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-08",
+   "action": "Detect gas and start ventilation",
+   "local_owner": "CMP-GAS-DETECT",
+   "manual_means": "Manual ventilation start",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    14
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-09",
+   "action": "Lock off agent release while people are inside",
+   "local_owner": "CMP-FIRE-PANEL",
+   "manual_means": "Lock-off device at the entrance",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "shares_owner_because": "Lock-off inhibits the release function of the same fire panel"
+  },
+  {
+   "id": "SA-10",
+   "action": "Prevent connection of a second source",
+   "local_owner": "CMP-SOURCE-INTERLOCK",
+   "manual_means": "Lockable transfer point",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    13
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-11",
+   "action": "Allow exit without power or badge",
+   "local_owner": "CMP-EGRESS",
+   "manual_means": "Passive release hardware",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-12",
+   "action": "Raise a local alarm on lost or stale safety readings",
+   "local_owner": "CMP-LOCAL-ALARM",
+   "manual_means": "Local inspection round",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    31
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  }
+ ]
+}

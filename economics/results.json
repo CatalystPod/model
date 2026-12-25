@@ -1,0 +1,354 @@
+{
+ "cases": {
+  "edge-3": {
+   "owned | 20% | industrial": 3.792,
+   "owned | 20% | commercial": 3.828,
+   "owned | 50% | industrial": 1.524,
+   "owned | 50% | commercial": 1.543,
+   "owned | 80% | industrial": 0.957,
+   "owned | 80% | commercial": 0.972,
+   "colocation | 20% | industrial": 2.609,
+   "colocation | 20% | commercial": 2.65,
+   "colocation | 50% | industrial": 1.052,
+   "colocation | 50% | commercial": 1.073,
+   "colocation | 80% | industrial": 0.663,
+   "colocation | 80% | commercial": 0.679,
+   "managed | 20% | industrial": 0.988,
+   "managed | 20% | commercial": 0.988,
+   "managed | 50% | industrial": 0.88,
+   "managed | 50% | commercial": 0.88,
+   "managed | 80% | industrial": 0.853,
+   "managed | 80% | commercial": 0.853
+  },
+  "20ft-6": {
+   "owned | 20% | industrial": 2.436,
+   "owned | 20% | commercial": 2.466,
+   "owned | 50% | industrial": 0.982,
+   "owned | 50% | commercial": 0.998,
+   "owned | 80% | industrial": 0.618,
+   "owned | 80% | commercial": 0.631,
+   "colocation | 20% | industrial": 1.894,
+   "colocation | 20% | commercial": 1.928,
+   "colocation | 50% | industrial": 0.766,
+   "colocation | 50% | commercial": 0.784,
+   "colocation | 80% | industrial": 0.484,
+   "colocation | 80% | commercial": 0.498,
+   "managed | 20% | industrial": 0.88,
+   "managed | 20% | commercial": 0.88,
+   "managed | 50% | industrial": 0.837,
+   "managed | 50% | commercial": 0.837,
+   "managed | 80% | industrial": 0.826,
+   "managed | 80% | commercial": 0.826
+  },
+  "40ft-12": {
+   "owned | 20% | industrial": 1.908,
+   "owned | 20% | commercial": 1.937,
+   "owned | 50% | industrial": 0.771,
+   "owned | 50% | commercial": 0.786,
+   "owned | 80% | industrial": 0.486,
+   "owned | 80% | commercial": 0.499,
+   "colocation | 20% | industrial": 1.634,
+   "colocation | 20% | commercial": 1.666,
+   "colocation | 50% | industrial": 0.662,
+   "colocation | 50% | commercial": 0.679,
+   "colocation | 80% | industrial": 0.419,
+   "colocation | 80% | commercial": 0.433,
+   "managed | 20% | industrial": 0.841,
+   "managed | 20% | commercial": 0.841,
+   "managed | 50% | industrial": 0.821,
+   "managed | 50% | commercial": 0.821,
+   "managed | 80% | industrial": 0.816,
+   "managed | 80% | commercial": 0.816
+  },
+  "pb-12": {
+   "owned | 20% | industrial": 1.968,
+   "owned | 20% | commercial": 1.997,
+   "owned | 50% | industrial": 0.795,
+   "owned | 50% | commercial": 0.81,
+   "owned | 80% | industrial": 0.501,
+   "owned | 80% | commercial": 0.514,
+   "colocation | 20% | industrial": 1.634,
+   "colocation | 20% | commercial": 1.666,
+   "colocation | 50% | industrial": 0.662,
+   "colocation | 50% | commercial": 0.679,
+   "colocation | 80% | industrial": 0.419,
+   "colocation | 80% | commercial": 0.433,
+   "managed | 20% | industrial": 0.841,
+   "managed | 20% | commercial": 0.841,
+   "managed | 50% | industrial": 0.821,
+   "managed | 50% | commercial": 0.821,
+   "managed | 80% | industrial": 0.816,
+   "managed | 80% | commercial": 0.816
+  }
+ },
+ "break_even": {
+  "edge-3": {
+   "owned vs managed | industrial": 0.9049,
+   "owned vs managed | commercial": 0.9203,
+   "colocation vs managed | industrial": 0.6083,
+   "colocation vs managed | commercial": 0.6227,
+   "owned vs colocation | industrial": null,
+   "owned vs colocation | commercial": null
+  },
+  "20ft-6": {
+   "owned vs managed | industrial": 0.5912,
+   "owned vs managed | commercial": 0.6023,
+   "colocation vs managed | industrial": 0.4554,
+   "colocation vs managed | commercial": 0.4666,
+   "owned vs colocation | industrial": null,
+   "owned vs colocation | commercial": null
+  },
+  "40ft-12": {
+   "owned vs managed | industrial": 0.4684,
+   "owned vs managed | commercial": 0.4779,
+   "colocation vs managed | industrial": 0.3998,
+   "colocation vs managed | commercial": 0.4098,
+   "owned vs colocation | industrial": null,
+   "owned vs colocation | commercial": null
+  },
+  "pb-12": {
+   "owned vs managed | industrial": 0.4835,
+   "owned vs managed | commercial": 0.4931,
+   "colocation vs managed | industrial": 0.3998,
+   "colocation vs managed | commercial": 0.4098,
+   "owned vs colocation | industrial": null,
+   "owned vs colocation | commercial": null
+  }
+ },
+ "colocation_rate_at_parity_usd_kw_month": {
+  "edge-3": 815,
+  "20ft-6": 569,
+  "40ft-12": 423,
+  "pb-12": 463
+ },
+ "workload_demand_floors_edge": {
+  "WL-01": {
+   "utilization": 0.104,
+   "owned": 7.33,
+   "colocation": 5.06,
+   "managed": 1.15
+  },
+  "WL-04": {
+   "utilization": 0.452,
+   "owned": 1.71,
+   "colocation": 1.19,
+   "managed": 0.89
+  }
+ },
+ "owned_with_shared_desk_50pct": {
+  "edge-3": {
+   "1": 5.7,
+   "5": 2.38,
+   "20": 1.75,
+   "100": 1.58
+  },
+  "20ft-6": {
+   "1": 2.66,
+   "5": 1.33,
+   "20": 1.08,
+   "100": 1.01
+  }
+ },
+ "zero_demand": {
+  "owned": "undefined: no accepted jobs",
+  "colocation": "undefined: no accepted jobs",
+  "managed": "undefined: no accepted jobs"
+ },
+ "sensitivity_edge_50pct_commercial": [
+  {
+   "input": "field_derate",
+   "at_low": 1.547,
+   "at_high": 0.387,
+   "sign_changes": false
+  },
+  {
+   "input": "managed_gpu_hour",
+   "at_low": 0.949,
+   "at_high": 0.053,
+   "sign_changes": false
+  },
+  {
+   "input": "managed_packing",
+   "at_low": 0.214,
+   "at_high": 0.842,
+   "sign_changes": false
+  },
+  {
+   "input": "owned_fte",
+   "at_low": 0.518,
+   "at_high": 1.115,
+   "sign_changes": false
+  },
+  {
+   "input": "managed_price_trend",
+   "at_low": 1.017,
+   "at_high": 0.475,
+   "sign_changes": false
+  },
+  {
+   "input": "node_price",
+   "at_low": 0.489,
+   "at_high": 0.963,
+   "sign_changes": false
+  },
+  {
+   "input": "module_cost_per_kw",
+   "at_low": 0.508,
+   "at_high": 0.953,
+   "sign_changes": false
+  },
+  {
+   "input": "discount_rate",
+   "at_low": 0.552,
+   "at_high": 0.822,
+   "sign_changes": false
+  },
+  {
+   "input": "site_works",
+   "at_low": 0.595,
+   "at_high": 0.802,
+   "sign_changes": false
+  },
+  {
+   "input": "connectivity_per_year",
+   "at_low": 0.618,
+   "at_high": 0.778,
+   "sign_changes": false
+  },
+  {
+   "input": "it_support_rate",
+   "at_low": 0.621,
+   "at_high": 0.767,
+   "sign_changes": false
+  },
+  {
+   "input": "managed_fte",
+   "at_low": 0.699,
+   "at_high": 0.555,
+   "sign_changes": false
+  },
+  {
+   "input": "fte_cost",
+   "at_low": 0.593,
+   "at_high": 0.733,
+   "sign_changes": false
+  },
+  {
+   "input": "managed_extras_rate",
+   "at_low": 0.7,
+   "at_high": 0.573,
+   "sign_changes": false
+  },
+  {
+   "input": "accepted_fraction",
+   "at_low": 0.757,
+   "at_high": 0.65,
+   "sign_changes": false
+  },
+  {
+   "input": "network_storage_per_node",
+   "at_low": 0.634,
+   "at_high": 0.721,
+   "sign_changes": false
+  },
+  {
+   "input": "it_residual",
+   "at_low": 0.697,
+   "at_high": 0.612,
+   "sign_changes": false
+  },
+  {
+   "input": "engineering_rate",
+   "at_low": 0.637,
+   "at_high": 0.718,
+   "sign_changes": false
+  },
+  {
+   "input": "facility_maintenance_rate",
+   "at_low": 0.637,
+   "at_high": 0.714,
+   "sign_changes": false
+  },
+  {
+   "input": "facility_residual",
+   "at_low": 0.674,
+   "at_high": 0.642,
+   "sign_changes": false
+  },
+  {
+   "input": "owned_availability",
+   "at_low": 0.687,
+   "at_high": 0.657,
+   "sign_changes": false
+  },
+  {
+   "input": "owned_pue",
+   "at_low": 0.657,
+   "at_high": 0.673,
+   "sign_changes": false
+  },
+  {
+   "input": "node_idle_fraction",
+   "at_low": 0.659,
+   "at_high": 0.67,
+   "sign_changes": false
+  },
+  {
+   "input": "node_full_fraction",
+   "at_low": 0.66,
+   "at_high": 0.668,
+   "sign_changes": false
+  },
+  {
+   "input": "auxiliary_it_kw_per_node",
+   "at_low": 0.661,
+   "at_high": 0.667,
+   "sign_changes": false
+  },
+  {
+   "input": "colo_rate",
+   "at_low": 0.663,
+   "at_high": 0.663,
+   "sign_changes": false
+  },
+  {
+   "input": "colo_pue",
+   "at_low": 0.663,
+   "at_high": 0.663,
+   "sign_changes": false
+  },
+  {
+   "input": "colo_fte",
+   "at_low": 0.663,
+   "at_high": 0.663,
+   "sign_changes": false
+  },
+  {
+   "input": "added_module_share",
+   "at_low": 0.663,
+   "at_high": 0.663,
+   "sign_changes": false
+  }
+ ],
+ "owned_edge_upfront_usd": {
+  "it_equipment": 975000,
+  "module": 800000,
+  "site_works": 250000,
+  "engineering_and_contingency": 157500
+ },
+ "owned_edge_year5plus1_usd": {
+  "electricity": 25539,
+  "it_support_and_spares": 48750,
+  "maintenance": 32000,
+  "insurance": 10650,
+  "land": 12000,
+  "connectivity": 36000,
+  "staff": 127500
+ },
+ "peak_limited_mean_utilization": {
+  "peak/mean 1.2": 0.583,
+  "peak/mean 2": 0.35,
+  "peak/mean 3": 0.233,
+  "peak/mean 5": 0.14
+ }
+}

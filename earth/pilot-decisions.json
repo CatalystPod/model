@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "synthetic": true,
+ "note": "Invented inputs that exercise each outcome. No pilot exists.",
+ "limits": {
+  "min_days": 365,
+  "stop_demand_share": 0.4,
+  "min_demand_share": 0.8,
+  "max_cost_ratio": 1.0,
+  "min_accepted": 0.97,
+  "min_mtbf_h": 4300,
+  "max_maintenance_h": 24,
+  "max_energy_error": 0.1,
+  "max_warranty": 0.03,
+  "min_yield": 0.9
+ },
+ "cases": [
+  {
+   "name": "Missing water meter",
+   "expected": "hold",
+   "data": {
+    "observation_days": 420,
+    "demand_share_of_plan": 0.9,
+    "accepted_job_share": 0.98,
+    "mtbf_lower_bound_h": 4378,
+    "maintenance_h_per_month": 16,
+    "metered_energy_kwh": 250000,
+    "energy_model_error": 0.04,
+    "metered_water_l": null,
+    "unit_cost_ratio": 0.95,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.02,
+    "build_yield": 0.95,
+    "open_safety_events": 0,
+    "second_site_evidence": true,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Successful single demonstration",
+   "expected": "hold",
+   "data": {
+    "observation_days": 420,
+    "demand_share_of_plan": 0.9,
+    "accepted_job_share": 0.98,
+    "mtbf_lower_bound_h": 4378,
+    "maintenance_h_per_month": 16,
+    "metered_energy_kwh": 250000,
+    "energy_model_error": 0.04,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 0.95,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.02,
+    "build_yield": 0.95,
+    "open_safety_events": 0,
+    "second_site_evidence": false,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Frequent outages",
+   "expected": "redesign",
+   "data": {
+    "observation_days": 420,
+    "demand_share_of_plan": 0.9,
+    "accepted_job_share": 0.98,
+    "mtbf_lower_bound_h": 1894,
+    "maintenance_h_per_month": 40,
+    "metered_energy_kwh": 250000,
+    "energy_model_error": 0.04,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 0.95,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.02,
+    "build_yield": 0.95,
+    "open_safety_events": 0,
+    "second_site_evidence": false,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Dearer than colocation, no local need",
+   "expected": "stop",
+   "data": {
+    "observation_days": 420,
+    "demand_share_of_plan": 0.9,
+    "accepted_job_share": 0.98,
+    "mtbf_lower_bound_h": 4378,
+    "maintenance_h_per_month": 16,
+    "metered_energy_kwh": 250000,
+    "energy_model_error": 0.04,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 1.4,
+    "unmet_site_need": false,
+    "warranty_cost_share": 0.02,
+    "build_yield": 0.95,
+    "open_safety_events": 0,
+    "second_site_evidence": false,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Local need met at five times the outsourced cost",
+   "expected": "hold",
+   "data": {
+    "observation_days": 450,
+    "demand_share_of_plan": 0.95,
+    "accepted_job_share": 0.985,
+    "mtbf_lower_bound_h": 4600,
+    "maintenance_h_per_month": 14,
+    "metered_energy_kwh": 270000,
+    "energy_model_error": 0.03,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 5.0,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.015,
+    "build_yield": 0.96,
+    "open_safety_events": 0,
+    "second_site_evidence": true,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Two sites, all limits met",
+   "expected": "scale",
+   "data": {
+    "observation_days": 450,
+    "demand_share_of_plan": 0.95,
+    "accepted_job_share": 0.985,
+    "mtbf_lower_bound_h": 4600,
+    "maintenance_h_per_month": 14,
+    "metered_energy_kwh": 270000,
+    "energy_model_error": 0.03,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 0.93,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.015,
+    "build_yield": 0.96,
+    "open_safety_events": 0,
+    "second_site_evidence": true,
+    "independent_review": true
+   }
+  }
+ ]
+}

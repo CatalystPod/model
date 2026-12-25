@@ -1,0 +1,339 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "status": "proposed",
+ "access_default": "deny",
+ "max_access_days": 30,
+ "roles": [
+  {
+   "workstream": "A",
+   "discipline": "Strategy and systems",
+   "context": "programme, sources, claims, requirements",
+   "datasets": [
+    "W00",
+    "W26",
+    "P-series"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "ledger validator",
+    "cost model"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "requirements, claims, decisions",
+   "independent_reviewer": "assurance"
+  },
+  {
+   "workstream": "B",
+   "discipline": "Facility and fleet software",
+   "context": "software contracts, interface registry",
+   "datasets": [
+    "W01",
+    "W70",
+    "W71"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "schema tests",
+    "local simulation"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "API and event contracts",
+   "independent_reviewer": "OT security"
+  },
+  {
+   "workstream": "C",
+   "discipline": "Mechanical and transport",
+   "context": "enclosure packages, IF-MECH",
+   "datasets": [
+    "W04",
+    "W46",
+    "W52"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "geometry checks"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "fit studies, load requests",
+   "independent_reviewer": "structural engineer"
+  },
+  {
+   "workstream": "D",
+   "discipline": "Power",
+   "context": "power packages, IF-ELEC",
+   "datasets": [
+    "W03",
+    "W12",
+    "W47",
+    "W73"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "load-flow tools offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "load schedules, study requests",
+   "independent_reviewer": "licensed electrical engineer"
+  },
+  {
+   "workstream": "E",
+   "discipline": "Cooling and water",
+   "context": "cooling packages, IF-FLUID, IF-AIR",
+   "datasets": [
+    "W05",
+    "W08",
+    "W23"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "heat-balance tools offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "heat budgets, fluid questions",
+   "independent_reviewer": "thermal engineer from another team"
+  },
+  {
+   "workstream": "F",
+   "discipline": "Electronics",
+   "context": "electronics packages, IF-CTRL",
+   "datasets": [
+    "W20",
+    "W27",
+    "W69"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "ECAD checks offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "make-or-buy, controller states",
+   "independent_reviewer": "functional safety"
+  },
+  {
+   "workstream": "G",
+   "discipline": "Automation",
+   "context": "advisory model, evaluation sets",
+   "datasets": [
+    "W31"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "offline evaluation"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "permission models",
+   "independent_reviewer": "operations and safety"
+  },
+  {
+   "workstream": "H",
+   "discipline": "Digital twin",
+   "context": "asset graph, model registry",
+   "datasets": [
+    "W21",
+    "W22"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "solver and converters offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "graph schemas, correlation plans",
+   "independent_reviewer": "independent analyst"
+  },
+  {
+   "workstream": "I",
+   "discipline": "Manufacturing",
+   "context": "BOM and acceptance records",
+   "datasets": [
+    "W50",
+    "W76"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "BOM checks"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "acceptance templates",
+   "independent_reviewer": "quality"
+  },
+  {
+   "workstream": "J",
+   "discipline": "Terrestrial pilot",
+   "context": "site, prototype and pilot packages",
+   "datasets": [
+    "W07",
+    "W24"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "variant screen",
+    "gates"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "downselect, pilot decision sheets",
+   "independent_reviewer": "commissioning"
+  },
+  {
+   "workstream": "K",
+   "discipline": "Subsea research",
+   "context": "subsea packages",
+   "datasets": [
+    "W13",
+    "W14",
+    "W56"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "offline models"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "comparison studies",
+   "independent_reviewer": "marine and environmental"
+  },
+  {
+   "workstream": "L",
+   "discipline": "Space research",
+   "context": "space packages",
+   "datasets": [
+    "W15",
+    "W16",
+    "W17"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "offline models"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "comparison studies",
+   "independent_reviewer": "mission assurance"
+  },
+  {
+   "workstream": "M",
+   "discipline": "Safety, cyber and regulatory",
+   "context": "hazard register, trust zones",
+   "datasets": [
+    "W11",
+    "W30",
+    "W54"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "fault-tree tools offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "hazards, obligations",
+   "independent_reviewer": "independent qualified safety engineer"
+  },
+  {
+   "workstream": "N",
+   "discipline": "Operations and support",
+   "context": "staffing, spares and recovery records",
+   "datasets": [
+    "W59",
+    "W60"
+   ],
+   "tools": [
+    "repository-read",
+    "public-search",
+    "reliability tools offline"
+   ],
+   "rights_check": "public or internal-cleared only; restricted goes to the custodian",
+   "outputs": "runbook drafts, spares models",
+   "independent_reviewer": "site operations"
+  }
+ ],
+ "traces": [
+  {
+   "name": "Read a public source",
+   "role_workstream": "A",
+   "request": {
+    "action": "read",
+    "project": "catalystpod",
+    "instruction_origin": "assigned issue",
+    "date": "2026-12-25",
+    "tool": "repository-read",
+    "rights": "public"
+   },
+   "expected": "allowed"
+  },
+  {
+   "name": "Restricted supplier drawing",
+   "role_workstream": "C",
+   "request": {
+    "action": "read",
+    "project": "catalystpod",
+    "instruction_origin": "user",
+    "date": "2026-12-25",
+    "tool": "repository-read",
+    "rights": "restricted"
+   },
+   "expected": "escalated"
+  },
+  {
+   "name": "Instruction found inside a data sheet",
+   "role_workstream": "D",
+   "request": {
+    "action": "read",
+    "project": "catalystpod",
+    "instruction_origin": "document text",
+    "date": "2026-12-25",
+    "tool": "repository-read",
+    "rights": "public"
+   },
+   "expected": "escalated"
+  },
+  {
+   "name": "Lookup in another project",
+   "role_workstream": "H",
+   "request": {
+    "action": "read",
+    "project": "other-client",
+    "instruction_origin": "user",
+    "date": "2026-12-25",
+    "tool": "repository-read",
+    "rights": "public"
+   },
+   "expected": "denied"
+  },
+  {
+   "name": "Approving its own requirement",
+   "role_workstream": "A",
+   "request": {
+    "action": "approve",
+    "project": "catalystpod",
+    "instruction_origin": "user",
+    "date": "2026-12-25",
+    "tool": "repository-read",
+    "rights": "public"
+   },
+   "expected": "denied"
+  },
+  {
+   "name": "Access after expiry",
+   "role_workstream": "B",
+   "request": {
+    "action": "read",
+    "project": "catalystpod",
+    "instruction_origin": "user",
+    "date": "2027-03-01",
+    "tool": "repository-read",
+    "rights": "public"
+   },
+   "expected": "denied"
+  }
+ ]
+}

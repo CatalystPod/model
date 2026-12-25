@@ -1,0 +1,71 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "currency": "USD",
+ "price_date": "2026-12",
+ "basis": "Real (constant-price), pre-tax, 10-year horizon. IT is replaced after year 5.",
+ "note": "class says how good each number is. 'published' values came from search excerpts (research/sources.json) and need a check at source. 'assumption' values have no evidence and need a quote or measurement.",
+ "values": {
+  "horizon_years": {"base": 10, "class": "assumption"},
+  "it_life_years": {"base": 5, "class": "assumption"},
+  "discount_rate": {"base": 0.10, "low": 0.07, "high": 0.14, "unit": "per year, real", "class": "assumption"},
+  "ramp": {"base": [0.5, 0.8], "unit": "share of target utilization in years 1 and 2", "class": "assumption"},
+
+  "gpus_per_node": {"base": 8, "class": "published", "source": "W03"},
+  "node_max_kw": {"base": 10.2, "class": "published", "source": "W03"},
+  "node_idle_fraction": {"base": 0.25, "low": 0.20, "high": 0.35, "unit": "of maximum power", "class": "assumption"},
+  "node_full_fraction": {"base": 0.85, "low": 0.75, "high": 1.0, "unit": "of maximum power at full useful load", "class": "assumption"},
+  "auxiliary_it_kw_per_node": {"base": 0.6, "low": 0.4, "high": 1.0, "unit": "network, storage and management", "class": "assumption"},
+
+  "benchmark_tokens_per_s": {"base": 24525, "unit": "tokens/s per node, Llama 2 70B offline", "class": "published", "source": "P07"},
+  "field_derate": {"base": 0.35, "low": 0.15, "high": 0.60, "unit": "real service throughput / benchmark", "class": "assumption"},
+  "tokens_per_job": {"base": 500, "unit": "output tokens in one job", "class": "assumption"},
+  "accepted_fraction": {"base": 0.97, "low": 0.85, "high": 0.99, "unit": "jobs meeting quality and latency rules", "class": "assumption"},
+
+  "node_price": {"base": 285000, "low": 195000, "high": 440000, "unit": "USD per 8-GPU server", "class": "published", "source": "P06"},
+  "network_storage_per_node": {"base": 40000, "low": 25000, "high": 70000, "class": "assumption"},
+  "it_residual": {"base": 0.10, "low": 0.0, "high": 0.25, "unit": "of price at end of life", "class": "assumption"},
+  "it_support_rate": {"base": 0.05, "low": 0.03, "high": 0.10, "unit": "of IT price per year, including spares", "class": "assumption"},
+  "it_disposal_per_node": {"base": 1500, "class": "assumption"},
+
+  "module_cost_per_kw": {"base": 20000, "low": 12000, "high": 35000, "unit": "USD per kW of design IT load: enclosure, power, cooling", "class": "assumption", "source": "P10 gives 8,900-23,300 for facilities a thousand times larger"},
+  "site_works": {"base": 250000, "low": 80000, "high": 600000, "unit": "civil, utility connection, permits, first module", "class": "assumption"},
+  "engineering_rate": {"base": 0.15, "low": 0.08, "high": 0.30, "unit": "design, commissioning and contingency on facility cost", "class": "assumption"},
+  "facility_residual": {"base": 0.10, "low": 0.0, "high": 0.30, "unit": "of module cost at year 10, after removal", "class": "assumption"},
+  "facility_maintenance_rate": {"base": 0.04, "low": 0.025, "high": 0.07, "unit": "of module cost per year", "class": "assumption"},
+  "insurance_rate": {"base": 0.006, "class": "assumption"},
+  "land_per_year": {"base": 12000, "class": "assumption"},
+  "owned_pue": {"base": 1.35, "low": 1.2, "high": 1.6, "class": "assumption"},
+  "owned_fte": {"base": 0.75, "low": 0.35, "high": 2.0, "unit": "full-time staff, first module, planned daytime work only", "class": "assumption"},
+  "owned_availability": {"base": 0.995, "low": 0.98, "high": 0.999, "class": "assumption"},
+
+  "colo_rate": {"base": 245, "low": 196, "high": 350, "unit": "USD per kW-month", "class": "assumption", "source": "P02 gives 196 for 250-500 kW; 25% small-tenant premium assumed"},
+  "colo_pue": {"base": 1.52, "low": 1.36, "high": 1.7, "class": "published", "source": "P09"},
+  "colo_setup": {"base": 40000, "class": "assumption"},
+  "colo_fte": {"base": 0.4, "low": 0.2, "high": 1.0, "class": "assumption"},
+  "colo_availability": {"base": 0.999, "class": "assumption"},
+
+  "managed_gpu_hour": {"base": 3.92, "low": 2.53, "high": 6.88, "unit": "USD per GPU-hour on demand", "class": "published", "source": "P03; low P04; high P05"},
+  "managed_packing": {"base": 0.70, "low": 0.45, "high": 0.90, "unit": "useful share of billed GPU-hours", "class": "assumption"},
+  "managed_price_trend": {"base": 0.0, "low": -0.15, "high": 0.05, "unit": "real change per year", "class": "assumption"},
+  "managed_extras_rate": {"base": 0.08, "low": 0.03, "high": 0.20, "unit": "storage, egress and support on compute", "class": "assumption"},
+  "managed_fte": {"base": 0.2, "low": 0.1, "high": 0.5, "class": "assumption"},
+  "managed_availability": {"base": 0.999, "class": "assumption"},
+
+  "desk_fte": {"base": 11.5, "low": 10, "high": 13, "unit": "full-time staff for a two-seat, all-hours desk shared by all owned sites; not in the headline cost", "class": "assumption", "source": "preliminary #41"},
+
+  "fte_cost": {"base": 170000, "low": 110000, "high": 230000, "unit": "USD per year, loaded", "class": "assumption"},
+  "connectivity_per_year": {"base": 36000, "low": 15000, "high": 90000, "unit": "two carriers, owned site", "class": "assumption"},
+  "added_module_share": {"base": 0.45, "low": 0.25, "high": 0.8, "unit": "site works, land and staff for each further module at one site, relative to the first", "class": "assumption"},
+  "colo_connectivity_per_year": {"base": 18000, "class": "assumption"}
+ },
+ "tariffs_usd_per_kwh": {"industrial": 0.0891, "commercial": 0.1387, "source": "P01, 2026 part-year US averages; demand charges are not separated"},
+ "utilization_cases": [0.2, 0.5, 0.8],
+ "configurations": {
+  "edge-3": {"nodes": 3, "reserve_nodes": 1, "design_kw": 40, "module_factor": 1.0, "site_factor": 1.0, "label": "Compact edge, 3 nodes"},
+  "20ft-6": {"nodes": 6, "reserve_nodes": 1, "design_kw": 75, "module_factor": 0.85, "site_factor": 1.3, "label": "20 ft, 6 nodes"},
+  "40ft-12": {"nodes": 12, "reserve_nodes": 1, "design_kw": 145, "module_factor": 0.72, "site_factor": 1.8, "label": "40 ft, 12 nodes"},
+  "pb-12": {"nodes": 12, "reserve_nodes": 1, "design_kw": 145, "module_factor": 0.80, "site_factor": 2.0, "label": "Purpose-built, 12 nodes"}
+ },
+ "configurations_note": "module_factor and site_factor are assumed scale effects on module cost per kW and on site works. They need supplier quotes."
+}

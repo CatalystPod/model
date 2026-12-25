@@ -1,0 +1,322 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-J1-001",
+   "rev": 1,
+   "title": "Internal node withdrawal",
+   "statement": "The enclosure shall let two people withdraw and replace the deepest server without opening the weather envelope.",
+   "rationale": "A module that opens to the weather for routine repair loses its maintenance case.",
+   "sources": [
+    "W03",
+    "W04",
+    "W46",
+    "ISSUE-22"
+   ],
+   "source_class": "derived",
+   "author": "session-1",
+   "owner_role": "mechanical",
+   "issue": 22,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-RACK",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "clear depth in front of the rack",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "conditions": "897 mm chassis plus 300 mm handling, calculated in #11 and rounded up; 1,275 mm if a 975 mm storage node is used"
+   },
+   "method": "demonstration"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-J1-002",
+   "rev": 1,
+   "title": "Screening IT load",
+   "statement": "The first configuration shall support a coincident IT load within the released module budget.",
+   "rationale": "Sets one load for structure, power, cooling and software.",
+   "sources": [
+    "W03",
+    "ISSUE-12",
+    "ISSUE-22"
+   ],
+   "source_class": "derived",
+   "author": "session-1",
+   "owner_role": "systems engineering",
+   "issue": 22,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [
+    "REQ-A1-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER",
+    "CMP-POWER-DIST",
+    "CMP-AIR-COOLING"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "coincident IT load",
+    "operator": "<=",
+    "threshold": 40,
+    "unit": "kW",
+    "conditions": "Three 8-GPU nodes and auxiliaries at published maximum"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-J2-001",
+   "rev": 1,
+   "title": "Site release evidence",
+   "statement": "A site shall be released only when every blocking item has accepted evidence and an independent review.",
+   "rationale": "Ground, access, fault level or fire access can rule out a site with ample power and fibre.",
+   "sources": [
+    "ISSUE-40",
+    "W24"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "site design",
+   "issue": 40,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [],
+   "hazards": ["HZ-01", "HZ-07", "HZ-11", "HZ-22", "HZ-30"],
+   "components": [
+    "CMP-SITE-WORKS",
+    "CMP-POWER-ENTRY"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "blocking items without accepted evidence",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Eight items in tools/gates.py"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-J3-001",
+   "rev": 1,
+   "title": "Loss of cooling response",
+   "statement": "The module shall remove IT load before inlet air reaches the server limit when all cooling is lost.",
+   "rationale": "Dense air-cooled nodes heat a small room quickly.",
+   "sources": [
+    "W03",
+    "ISSUE-17",
+    "ISSUE-50"
+   ],
+   "source_class": "assumption",
+   "author": "session-1",
+   "owner_role": "thermal and safety",
+   "issue": 50,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [
+    "REQ-A4-001@1",
+    "REQ-J1-002@1"
+   ],
+   "hazards": ["HZ-25"],
+   "components": [
+    "CMP-AIR-COOLING",
+    "CMP-SERVER",
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "peak server inlet temperature",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "degC",
+    "conditions": "Full IT load, all cooling stopped, network disconnected"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-J4-001",
+   "rev": 1,
+   "title": "Reliability confidence before expansion",
+   "statement": "The programme shall show a lower-bound time between service-stopping failures before it expands.",
+   "rationale": "Ninety failure-free days prove only about 938 h at 90% confidence.",
+   "sources": [
+    "ISSUE-51",
+    "ISSUE-42"
+   ],
+   "source_class": "derived",
+   "author": "session-1",
+   "owner_role": "reliability",
+   "issue": 51,
+   "status": "proposed",
+   "safety": false,
+   "depends_on": [
+    "REQ-A2-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "90% lower bound on MTBF",
+    "operator": ">=",
+    "threshold": 4300,
+    "unit": "h",
+    "conditions": "Constant failure rate assumed; fleet hours may be pooled only for one configuration"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-J5-001",
+   "rev": 1,
+   "title": "One configuration for prototype review",
+   "statement": "Every prototype budget shall use the same configuration revision and carry a positive margin in normal, maintenance and single-fault cases.",
+   "rationale": "Separate teams otherwise close budgets on different modules.",
+   "sources": [
+    "ISSUE-48"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "systems engineering",
+   "issue": 48,
+   "status": "held",
+   "safety": false,
+   "depends_on": [
+    "REQ-J1-002@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-POWER-DIST",
+    "CMP-AIR-COOLING"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "budgets failing or unknown",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "earth/prototype-package.json"
+   },
+   "method": "analysis",
+   "hold_reason": "Mass and thermal transient budgets unknown"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J1-001",
+   "rev": 1,
+   "title": "Mock-up withdrawal trial",
+   "verifies": [
+    "REQ-J1-001@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "Full-scale unpowered mock-up",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J1-002",
+   "rev": 1,
+   "title": "Metered IT load at full work",
+   "verifies": [
+    "REQ-J1-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "edge-3, factory",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J2-001",
+   "rev": 1,
+   "title": "Site evidence inspection",
+   "verifies": [
+    "REQ-J2-001@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "Candidate site pack",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J3-001",
+   "rev": 1,
+   "title": "Loss of cooling exercise",
+   "verifies": [
+    "REQ-J3-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "edge-3, factory then site",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J4-001",
+   "rev": 1,
+   "title": "Fleet-hour reliability estimate",
+   "verifies": [
+    "REQ-J4-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Pilot records",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-J5-001",
+   "rev": 1,
+   "title": "Budget gate",
+   "verifies": [
+    "REQ-J5-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "none",
+   "configuration": "earth/prototype-package.json",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  }
+ ]
+}

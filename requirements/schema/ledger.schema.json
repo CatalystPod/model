@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CatalystPod/model/requirements/schema/ledger.schema.json",
+  "title": "CatalystPod requirements ledger",
+  "type": "object",
+  "required": ["schema_version", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "synthetic": {"type": "boolean", "description": "True for example fixtures that describe no real evidence"},
+    "note": {"type": "string"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {"type": {"enum": ["requirement", "verification", "review", "change"]}},
+        "allOf": [
+          {"if": {"properties": {"type": {"const": "requirement"}}}, "then": {"$ref": "#/$defs/requirement"}},
+          {"if": {"properties": {"type": {"const": "verification"}}}, "then": {"$ref": "#/$defs/verification"}},
+          {"if": {"properties": {"type": {"const": "review"}}}, "then": {"$ref": "#/$defs/review"}},
+          {"if": {"properties": {"type": {"const": "change"}}}, "then": {"$ref": "#/$defs/change"}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "ref": {"type": "string", "pattern": "^(REQ|VER)-[A-N][0-9]{0,2}-[0-9]{3}@[1-9][0-9]*$"},
+    "text": {"type": "string", "minLength": 1},
+    "requirement": {
+      "type": "object",
+      "required": ["type", "id", "rev", "title", "statement", "rationale", "sources", "source_class", "author", "owner_role", "issue", "status", "safety", "depends_on", "hazards", "components", "environments", "acceptance", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "requirement"},
+        "id": {"type": "string", "pattern": "^REQ-[A-N][0-9]{0,2}-[0-9]{3}$"},
+        "rev": {"type": "integer", "minimum": 1},
+        "title": {"$ref": "#/$defs/text"},
+        "statement": {"type": "string", "pattern": "\\bshall\\b"},
+        "rationale": {"$ref": "#/$defs/text"},
+        "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^([WDP][0-9]{2,3}|CLM-[0-9]{3}|ISSUE-[0-9]+)$"}},
+        "source_class": {"enum": ["measured", "published", "derived", "assumption", "programme"]},
+        "author": {"$ref": "#/$defs/text"},
+        "owner_role": {"$ref": "#/$defs/text"},
+        "issue": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["draft", "proposed", "accepted", "verified", "held", "superseded", "withdrawn"]},
+        "hold_reason": {"$ref": "#/$defs/text"},
+        "superseded_by": {"type": "string"},
+        "safety": {"type": "boolean"},
+        "specialist_reviews": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Disciplines that must each accept this requirement, in addition to an independent safety role",
+          "items": {"enum": ["electrical protection engineering", "pressure equipment engineering", "structural engineering", "machinery safety", "battery specialist", "ot security"]}
+        },
+        "depends_on": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "hazards": {"type": "array", "items": {"type": "string", "pattern": "^HZ-[0-9]{2}$"}},
+        "components": {"type": "array", "description": "May be empty for a process or software requirement; not for a safety requirement", "items": {"type": "string", "pattern": "^CMP-[A-Z0-9-]+$"}},
+        "environments": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^ENV-[A-Z0-9-]+$"}},
+        "acceptance": {
+          "type": "object",
+          "required": ["metric", "operator", "threshold", "unit", "conditions"],
+          "additionalProperties": false,
+          "properties": {
+            "metric": {"$ref": "#/$defs/text"},
+            "operator": {"enum": ["<=", ">=", "<", ">", "==", "is"]},
+            "threshold": {"type": ["number", "string", "boolean", "null"]},
+            "unit": {"$ref": "#/$defs/text"},
+            "conditions": {"$ref": "#/$defs/text"}
+          }
+        },
+        "method": {"enum": ["analysis", "inspection", "demonstration", "test"]}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["type", "id", "rev", "title", "verifies", "method", "evidence_kind", "configuration", "artifact", "result", "author"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "verification"},
+        "id": {"type": "string", "pattern": "^VER-[A-N][0-9]{0,2}-[0-9]{3}$"},
+        "rev": {"type": "integer", "minimum": 1},
+        "title": {"$ref": "#/$defs/text"},
+        "verifies": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "method": {"enum": ["analysis", "inspection", "demonstration", "test"]},
+        "evidence_kind": {"enum": ["none", "estimate", "model", "record", "physical"]},
+        "configuration": {"$ref": "#/$defs/text"},
+        "artifact": {"type": ["string", "null"]},
+        "result": {"enum": ["planned", "pass", "fail", "inconclusive"]},
+        "author": {"$ref": "#/$defs/text"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["type", "id", "subject", "reviewer", "reviewer_role", "reviewer_kind", "disposition", "date", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "review"},
+        "id": {"type": "string", "pattern": "^REV-[A-N][0-9]{0,2}-[0-9]{3}$"},
+        "subject": {"$ref": "#/$defs/ref"},
+        "reviewer": {"$ref": "#/$defs/text"},
+        "reviewer_role": {"$ref": "#/$defs/text"},
+        "reviewer_kind": {"enum": ["human", "agent"]},
+        "disposition": {"enum": ["accept", "reject", "comment"]},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "basis": {"$ref": "#/$defs/text"}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["type", "id", "subject", "from_rev", "to_rev", "class", "reason", "impacted"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "change"},
+        "id": {"type": "string", "pattern": "^CHG-[A-N][0-9]{0,2}-[0-9]{3}$"},
+        "subject": {"type": "string", "pattern": "^(REQ|VER)-[A-N][0-9]{0,2}-[0-9]{3}$"},
+        "from_rev": {"type": "integer", "minimum": 1},
+        "to_rev": {"type": "integer", "minimum": 2},
+        "class": {"enum": ["editorial", "technical", "safety", "reversal"]},
+        "reason": {"$ref": "#/$defs/text"},
+        "impacted": {"type": "array", "items": {"type": "string", "pattern": "^(REQ|VER)-[A-N][0-9]{0,2}-[0-9]{3}$"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,1592 @@
+{
+ "schema_version": "1.0",
+ "accessed": "2026-12-25",
+ "access_levels": {
+  "read": "The named document was opened and the locator checked",
+  "search-excerpt": "Value came from a search result excerpt or summary; the page itself was not opened",
+  "cited-unread": "Listed on an issue, not opened",
+  "not-accessible": "Exists but this session could not reach it"
+ },
+ "sources": [
+  {
+   "id": "W00",
+   "title": "NASA systems engineering handbook appendices",
+   "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Appendix D: only shall statements, each with a unique identifier and definitive source. Appendix I: analysis, inspection, demonstration, test",
+   "cited_by": [
+    1,
+    3,
+    6,
+    48,
+    64,
+    71
+   ]
+  },
+  {
+   "id": "W01",
+   "title": "Guide to Operational Technology (OT) Security",
+   "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Final, September 2023. A Revision 4 public draft dated September 2026 exists; its status was not confirmed",
+   "cited_by": [
+    6,
+    8,
+    9,
+    19,
+    26,
+    41,
+    43,
+    45,
+    46,
+    50,
+    58,
+    65,
+    70,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "W02",
+   "title": "DMTF Redfish data model",
+   "url": "https://redfish.dmtf.org/schemas/v1/DSP0268_2025.3.pdf#page=1666",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    10,
+    24,
+    25,
+    65
+   ]
+  },
+  {
+   "id": "W03",
+   "title": "NVIDIA DGX H100/H200 User Guide",
+   "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/dgxh100-user-guide.pdf#page=11",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "DGX H100: 10.2 kW maximum, 8U, 130.45 kg, 897 mm deep, 5-30 C inlet, 1105 CFM at 80% fan speed, 38,557 BTU/h",
+   "cited_by": [
+    11,
+    12,
+    22,
+    25,
+    46
+   ]
+  },
+  {
+   "id": "W04",
+   "title": "40' Standard High Cube - Hapag-Lloyd",
+   "url": "https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/40-standard-high-cube.html",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "40 ft high cube inside 12,032 x 2,352 x 2,700 mm; door 2,340 x 2,597 mm. Field labels need checking on the page",
+   "cited_by": [
+    11,
+    66
+   ]
+  },
+  {
+   "id": "W05",
+   "title": "CHAPTER 20. DATA CENTERS AND TELECOMMUNICATION FACILITIES",
+   "url": "https://handbook.ashrae.org/Handbooks/A23/SI/A23_Ch20/a23_ch20_si.aspx",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    16,
+    17,
+    29,
+    30,
+    68
+   ]
+  },
+  {
+   "id": "W06",
+   "title": "ISO/IEC 30134-9 water usage effectiveness",
+   "url": "https://www.iso.org/standard/77692.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    1,
+    24,
+    51,
+    53,
+    68
+   ]
+  },
+  {
+   "id": "W07",
+   "title": "SmartMod Infrastructure | Integrated Solutions",
+   "url": "https://www.vertiv.com/en-emea/products-catalog/facilities-enclosures-and-racks/integrated-solutions/smartmod-infrastructure2/",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "EMEA reference designs of 40-90 kW with 2-13 racks; North American version up to 100 kW and 14 racks. Pages disagree slightly",
+   "cited_by": [
+    2,
+    4,
+    22,
+    51,
+    73
+   ]
+  },
+  {
+   "id": "W08",
+   "title": "Vertiv™ Liebert® XDU 450",
+   "url": "https://www.vertiv.com/495eb5/globalassets/products/thermal-management/high-density-solutions/vertiv-liebert-xdu-coolant-distribution-units/vertiv-liebert-xdu450-cdu-ds-a4-emea-mka4l0ukxduds450-web.pdf#page=1",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    16,
+    30
+   ]
+  },
+  {
+   "id": "W09",
+   "title": "Eaton 93PM UPS",
+   "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/Eaton-93pm-ups-100-500kva-datasheet-ps153023en.pdf#page=2",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    14
+   ]
+  },
+  {
+   "id": "W11",
+   "title": "NFPA 855 Standard Development",
+   "url": "https://www.nfpa.org/codes-and-standards/nfpa/855",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    5,
+    14,
+    44,
+    67
+   ]
+  },
+  {
+   "id": "W12",
+   "title": "IEC 60364-1:2025 | IEC",
+   "url": "https://webstore.iec.ch/en/publication/63699",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    7,
+    13,
+    15,
+    40,
+    67
+   ]
+  },
+  {
+   "id": "W13",
+   "title": "Microsoft Project Natick retrieval report",
+   "url": "https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    55,
+    56,
+    57,
+    74
+   ]
+  },
+  {
+   "id": "W14",
+   "title": "DNV-RP-A203 technology qualification",
+   "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-a203-technology-qualification",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    55,
+    56,
+    57,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "W15",
+   "title": "Small Spacecraft Technology State of the Art Report: Thermal Systems chapter",
+   "url": "https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    61
+   ]
+  },
+  {
+   "id": "W16",
+   "title": "NASA Small Spacecraft Technology State of the Art 2025 report",
+   "url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    59,
+    61,
+    75
+   ]
+  },
+  {
+   "id": "W17",
+   "title": "ECSS radiation hardness assurance",
+   "url": "https://ecss.nl/standard/ecss-q-st-60-15c-rev-1-radiation-hardness-assurance-20-march-2025/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    62
+   ]
+  },
+  {
+   "id": "W18",
+   "title": "ESA space debris mitigation requirements",
+   "url": "https://technology.esa.int/upload/media/DGHKMZ_6542582e18e33.pdf#page=6",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    60,
+    63
+   ]
+  },
+  {
+   "id": "W19",
+   "title": "Security model – OPC Unified Architecture - Part 1: Overview and Concepts",
+   "url": "https://reference.opcfoundation.org/specs/OPC-10000-1/4.4.1",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    8,
+    24,
+    31,
+    47,
+    65,
+    69
+   ]
+  },
+  {
+   "id": "W20",
+   "title": "Platform Firmware Resiliency Guidelines",
+   "url": "https://csrc.nist.gov/pubs/sp/800/193/final",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    10,
+    23,
+    32,
+    33,
+    43,
+    62,
+    69
+   ]
+  },
+  {
+   "id": "W21",
+   "title": "Use Case Scenarios for Digital Twin Implementation Based on ISO 23247",
+   "url": "https://www.nist.gov/publications/use-case-scenarios-digital-twin-implementation-based-iso-23247",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    20,
+    21,
+    37,
+    71
+   ]
+  },
+  {
+   "id": "W22",
+   "title": "Functional Mock-up Interface",
+   "url": "https://fmi-standard.org/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    35,
+    36,
+    37,
+    71
+   ]
+  },
+  {
+   "id": "W23",
+   "title": "Best Practices Guide for Energy-Efficient Data Center Design",
+   "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=37",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    2,
+    4,
+    16,
+    17,
+    50,
+    53,
+    54,
+    68,
+    73
+   ]
+  },
+  {
+   "id": "W24",
+   "title": "ISO/IEC 22237-1 data centre facilities",
+   "url": "https://www.iso.org/standard/78550.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    2,
+    6,
+    7,
+    22,
+    26,
+    28,
+    40,
+    41,
+    42,
+    48,
+    49,
+    50,
+    64,
+    73,
+    77
+   ]
+  },
+  {
+   "id": "W25",
+   "title": "EU 2024/1364 data centre reporting scheme",
+   "url": "https://eur-lex.europa.eu/legal-content/en/ALL/?qid=1773007012865&uri=CELEX%3A32024R1364",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    7
+   ]
+  },
+  {
+   "id": "W26",
+   "title": "ISO/IEC 30134-2 power usage effectiveness",
+   "url": "https://www.iso.org/standard/30134-2",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Edition 2, published 2026-01-16; replaces the 2016 edition and its 2018 amendment. Formula text not seen",
+   "cited_by": [
+    1,
+    4,
+    12,
+    24,
+    51
+   ]
+  },
+  {
+   "id": "W27",
+   "title": "SIMATIC S7-1200 G2 manual",
+   "url": "https://support.industry.siemens.com/cs/attachments/109972011/S71200_G2_system_manual_en-US.pdf#page=332",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    18,
+    31,
+    47,
+    69
+   ]
+  },
+  {
+   "id": "W28",
+   "title": "GVSUPS100KMHS - Galaxy VS UPS 100kW 400V for external batteries, halogen-free, marine cert",
+   "url": "https://www.se.com/fr/fr/product/GVSUPS100KMHS/galaxy-vs-ups-100kw-400v-for-external-batteries-halogenfree-marine-certified/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    14
+   ]
+  },
+  {
+   "id": "W30",
+   "title": "Safety and functional safety",
+   "url": "https://www.iec.ch/functional-safety",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    5,
+    19,
+    47,
+    70,
+    76
+   ]
+  },
+  {
+   "id": "W31",
+   "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    19,
+    34,
+    45,
+    54,
+    70
+   ]
+  },
+  {
+   "id": "W32",
+   "title": "BPVC Section VIII Rules for Construction of Pressure Vessels Division 1 - ASME",
+   "url": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    56
+   ]
+  },
+  {
+   "id": "W33",
+   "title": "Small Satellites Support",
+   "url": "https://www.itu.int/en/ITU-R/space/support/smallsat/Pages/default.aspx",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    59,
+    63
+   ]
+  },
+  {
+   "id": "W34",
+   "title": "NASA GSFC environmental verification standard",
+   "url": "https://standards.nasa.gov/standard/GSFC/GSFC-STD-7000",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    60,
+    63,
+    75
+   ]
+  },
+  {
+   "id": "W36",
+   "title": "KiCad command-line interface",
+   "url": "https://docs.kicad.org/8.0/liv/cli/cli.pdf#page=16",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    33,
+    35
+   ]
+  },
+  {
+   "id": "W37",
+   "title": "FreeCAD | Licensing",
+   "url": "https://www.freecad.org/dev/academy/topics/license/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    35
+   ]
+  },
+  {
+   "id": "W38",
+   "title": "OpenFOAM | Free CFD Software | The OpenFOAM Foundation",
+   "url": "https://openfoam.org/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    17,
+    36
+   ]
+  },
+  {
+   "id": "W40",
+   "title": "Introduction — openEMS 0.37.0 documentation",
+   "url": "https://docs.openems.de/en/latest/intro.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    35
+   ]
+  },
+  {
+   "id": "W41",
+   "title": "CALCULIX: A Three-Dimensional Structural Finite Elemente Program",
+   "url": "https://calculix.de/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    36
+   ]
+  },
+  {
+   "id": "W42",
+   "title": "Elmer - Docs CSC",
+   "url": "https://docs.csc.fi/apps/elmer/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    36
+   ]
+  },
+  {
+   "id": "W43",
+   "title": "Using OpenSCAD in a command line environment",
+   "url": "https://files.openscad.org/documentation/manual/Using_OpenSCAD_in_a_command_line_environment.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    35
+   ]
+  },
+  {
+   "id": "W45",
+   "title": "EcoStruxure™ IT Expert | Schneider Electric Schweiz",
+   "url": "https://www.se.com/ch/de/product-range/65972-ecostruxure-it-expert/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "W46",
+   "title": "Vertiv VR3100 rack drawing",
+   "url": "https://www.vertiv.com/4a8570/globalassets/products/facilities-enclosures-and-racks/racks-and-containment/vertiv-vr-rack2/vertiv-vr3100-submittal-drawing.pdf#page=1",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "600 mm wide, 42U, 1360 kg static. Regional pages disagree on depth: 1100 or 1200 mm",
+   "cited_by": [
+    11,
+    28,
+    29,
+    66
+   ]
+  },
+  {
+   "id": "W47",
+   "title": "Dell PowerEdge R760",
+   "url": "https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r760-spec-sheet.pdf#page=1",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "SPECpower idle 251 W in one configuration; a review measured over 600 W idle and about 1 kW maximum in another",
+   "cited_by": [
+    11,
+    12,
+    25
+   ]
+  },
+  {
+   "id": "W48",
+   "title": "MasterPact selection guide",
+   "url": "https://download.se.com/files?p_Doc_Ref=LVPED216026EN_WEB&p_File_name=LVPED216026EN.pdf#page=30",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    13
+   ]
+  },
+  {
+   "id": "W49",
+   "title": "Vertiv EnergyCore Lithium 7",
+   "url": "https://www.vertiv.com/493385/globalassets/shared/energycore-li7-installation-manual-.pdf#page=69",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    14
+   ]
+  },
+  {
+   "id": "W50",
+   "title": "ISO 9001 quality management",
+   "url": "https://www.iso.org/standard/9001?browse=ics",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Not opened here. Another session reports from search extracts that ISO 9001:2026 is published; confirm the edition",
+   "cited_by": [
+    3,
+    21,
+    33,
+    38,
+    39,
+    42,
+    49,
+    51,
+    64,
+    72
+   ]
+  },
+  {
+   "id": "W51",
+   "title": "Microgrid Case Studies: Successful Implementation Resulting in Resilient and Secure Infras",
+   "url": "https://www.energy.gov/sites/default/files/2025-08/femp_summer_camp_t2_s6_slides.pdf#page=6",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    52,
+    54
+   ]
+  },
+  {
+   "id": "W52",
+   "title": "IMO container safety convention",
+   "url": "https://wwwcdn.imo.org/localresources/en/publications/Documents/Flyers/Flyers/IC282E.pdf#page=2",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    28,
+    40,
+    66
+   ]
+  },
+  {
+   "id": "W53",
+   "title": "Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+   "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1.pdf",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Not opened here. Another session reports from search extracts that the current text is SP 800-161 r1-upd1; confirm the edition",
+   "cited_by": [
+    23,
+    38,
+    44,
+    45,
+    72
+   ]
+  },
+  {
+   "id": "W54",
+   "title": "IEC 62443-3-2:2020 | IEC",
+   "url": "https://webstore.iec.ch/en/publication/30727",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    8,
+    76
+   ]
+  },
+  {
+   "id": "W55",
+   "title": "IEC 60204-1:2016+AMD1:2021 CSV | IEC",
+   "url": "https://webstore.iec.ch/en/publication/71256",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    5,
+    39
+   ]
+  },
+  {
+   "id": "W56",
+   "title": "DNV-RP-F401 Electrical power cables in subsea applications",
+   "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-f401-electrical-power-cables-in-subsea-applications/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    58,
+    74
+   ]
+  },
+  {
+   "id": "W57",
+   "title": "11.0 Ground Data Systems and Mission Operations - NASA",
+   "url": "https://www.nasa.gov/smallsat-institute/sst-soa/ground-data-systems-and-mission-operations/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    63
+   ]
+  },
+  {
+   "id": "W58",
+   "title": "Rittal Open Rack V3",
+   "url": "https://www.opencompute.org/marketplace/facilities-physical-infrastructure/rittal-open-rack-v3-orv3/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    18,
+    29
+   ]
+  },
+  {
+   "id": "W59",
+   "title": "ISO/IEC 27001:2022 - Information security management systems",
+   "url": "https://www.iso.org/standard/27001",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    23,
+    43
+   ]
+  },
+  {
+   "id": "W60",
+   "title": "ISO 45001:2018 - Occupational health and safety management systems",
+   "url": "https://www.iso.org/standard/45001",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    41
+   ]
+  },
+  {
+   "id": "W61",
+   "title": "ISO 14001:2026 - Environmental management systems",
+   "url": "https://www.iso.org/standard/14001",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    44,
+    77
+   ]
+  },
+  {
+   "id": "W62",
+   "title": "ISO 50001:2018 - Energy management systems",
+   "url": "https://www.iso.org/standard/69426.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    52
+   ]
+  },
+  {
+   "id": "W64",
+   "title": "Thermal Discharges in NPDES Permits, Overview of Resources and Tools, June 2023",
+   "url": "https://www.epa.gov/system/files/documents/2023-07/Thermal-Discharges-Report.pdf#page=16",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    40,
+    53,
+    57
+   ]
+  },
+  {
+   "id": "W65",
+   "title": "NetBotz NBRK0750",
+   "url": "https://iportal.se.com/Contents/docs/UPS-NBRK0750_DATA%20SHEET.PDF#page=1",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    18,
+    31
+   ]
+  },
+  {
+   "id": "W66",
+   "title": "Φ-sats programme – ESA Φ-lab",
+   "url": "https://philab.esa.int/flagship-programmes/phi-sats-programme/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    59,
+    75
+   ]
+  },
+  {
+   "id": "W67",
+   "title": "About | ns-3",
+   "url": "https://www2.nsnam.org/about/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    46
+   ]
+  },
+  {
+   "id": "W69",
+   "title": "Zephyr documentation",
+   "url": "https://docs.zephyrproject.org/latest/zephyr.pdf#page=1782",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    32
+   ]
+  },
+  {
+   "id": "W70",
+   "title": "Air-Gap Install | K3s",
+   "url": "https://docs.k3s.io/installation/airgap",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    9,
+    27
+   ]
+  },
+  {
+   "id": "W71",
+   "title": "JetStream | NATS Documentation",
+   "url": "https://docs.nats.io/concepts/jetstream",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    9,
+    27
+   ]
+  },
+  {
+   "id": "W72",
+   "title": "6.0 Structures, Materials, and Mechanisms - NASA",
+   "url": "https://www.nasa.gov/smallsat-institute/sst-soa/structures-materials-and-mechanisms/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    60
+   ]
+  },
+  {
+   "id": "W73",
+   "title": "IEC 61439-1:2020 | IEC",
+   "url": "https://webstore.iec.ch/en/publication/32338",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    13,
+    15,
+    18,
+    67
+   ]
+  },
+  {
+   "id": "W74",
+   "title": "NFPA 75 Standard Development",
+   "url": "https://www.nfpa.org/codes-and-standards/7/5/nfpa-75",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    7
+   ]
+  },
+  {
+   "id": "W75",
+   "title": "Power Capping Framework — The Linux Kernel documentation",
+   "url": "https://docs.kernel.org/power/powercap/powercap.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    12
+   ]
+  },
+  {
+   "id": "W76",
+   "title": "Opcenter Execution Discrete",
+   "url": "https://www.siemens.com/de-ch/products/opcenter/execution/discrete/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    21,
+    39,
+    72
+   ]
+  },
+  {
+   "id": "W79",
+   "title": "Smartpod Exo our Immersion Cooling Solution | Submer",
+   "url": "https://submer.com/smartpod/exo/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    16,
+    30
+   ]
+  },
+  {
+   "id": "W80",
+   "title": "Radiation Effects & EEE Parts Selection",
+   "url": "https://nepp.nasa.gov/docs/tasks/053-SmallSat-RHA/NEPP-CP-2023-Campola-SmallSat-LEARN-Forum-Presentation-Radiation-Effects-and-EEE-Parts-Selection-20230015379.pdf#page=45",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    62
+   ]
+  },
+  {
+   "id": "W81",
+   "title": "ISO 31000:2018 - Risk management — Guidelines",
+   "url": "https://www.iso.org/standard/31000",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    3
+   ]
+  },
+  {
+   "id": "W82",
+   "title": "pandapower short-circuit calculation",
+   "url": "https://pandapower.readthedocs.io/en/develop/shortcircuit/run.html",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    15,
+    36
+   ]
+  },
+  {
+   "id": "W83",
+   "title": "Canalis KN | Schneider Electric Ireland",
+   "url": "https://www.se.com/ie/en/product-range/1752-canalis-kn/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    13
+   ]
+  },
+  {
+   "id": "W84",
+   "title": "IEC 60812:2018 | IEC",
+   "url": "https://webstore.iec.ch/en/publication/26359",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    34,
+    42,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "W85",
+   "title": "Topic 6 – Integrated Models and Tools for Microgrid Planning and Designs with Operations",
+   "url": "https://www.energy.gov/sites/default/files/2026-04/Strategic_Plan_6_Integrated_models_and_tools.pdf#page=32",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    52
+   ]
+  },
+  {
+   "id": "W86",
+   "title": "Devices | NetBox Labs Docs",
+   "url": "https://netboxlabs.com/docs/netbox/models/dcim/device/",
+   "kind": "public",
+   "access": "cited-unread",
+   "note": "Listed on issues; not opened. No claim in this repository may rest on it yet",
+   "cited_by": [
+    10,
+    20,
+    27
+   ]
+  },
+  {
+   "id": "P01",
+   "title": "EIA Electric Power Monthly, Table 5.3",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_5_03",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "US average price: 2025 commercial 13.13, industrial 8.37 cents/kWh; 2026 part-year (through August or September) 13.87 and 8.91",
+   "cited_by": []
+  },
+  {
+   "id": "P02",
+   "title": "CBRE North America Data Center Trends H2 2025 and H1 2026",
+   "url": "https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "About $196 per kW-month for 250-500 kW in H2 2025; up 4.3% in H1 2026. Nothing for requirements below 250 kW",
+   "cited_by": []
+  },
+  {
+   "id": "P03",
+   "title": "AIMultiple GPU index, November 2026",
+   "url": "https://aimultiple.com/gpu-index",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "H100 per GPU-hour: $3.26 reserved, $3.92 on-demand median",
+   "cited_by": []
+  },
+  {
+   "id": "P04",
+   "title": "Silicon Data H100 index",
+   "url": "https://www.silicondata.com/products/silicon-index/h100",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Conflicting December 2026 snapshots: $2.53 and $3.19 per GPU-hour",
+   "cited_by": []
+  },
+  {
+   "id": "P05",
+   "title": "AWS EC2 p5.48xlarge price trackers",
+   "url": "https://instances.vantage.sh/aws/ec2/p5.48xlarge",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "$55.04 per hour on-demand in us-east-1 for 8 H100, or $6.88 per GPU-hour",
+   "cited_by": []
+  },
+  {
+   "id": "P06",
+   "title": "IntuitionLabs data centre GPU prices",
+   "url": "https://intuitionlabs.ai/articles/data-center-gpu-prices",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "8-GPU H100 server reported at $250,000-320,000, about $285,000 typical; retail and reseller listings reach $306,672 and $440,620",
+   "cited_by": []
+  },
+  {
+   "id": "P07",
+   "title": "Microsoft write-up of MLPerf Inference v4.1",
+   "url": "https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/-/4399253",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "DGX H100, Llama 2 70B offline: 24,525 tokens/s for 8 GPUs. Secondary citation of an MLPerf result",
+   "cited_by": []
+  },
+  {
+   "id": "P08",
+   "title": "LBNL 2024 United States Data Center Energy Usage Report",
+   "url": "https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Dual-processor server operational draw 600 W in 2023, modelled to 782 W by 2028",
+   "cited_by": []
+  },
+  {
+   "id": "P09",
+   "title": "Uptime Institute Global Data Center Survey 2026",
+   "url": "https://intelligence.uptimeinstitute.com/pdf-download/node/156402",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "Average annual PUE 1.52; capacity-weighted 1.36",
+   "cited_by": []
+  },
+  {
+   "id": "P10",
+   "title": "Cushman & Wakefield 2026 Data Center Development Cost Guide",
+   "url": "https://irei.com/news/cushman-wakefield-releases-2026-data-center-development-cost-guide-citing-21-rise-in-per-mw-construction-costs/",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "$8.9-23.3 million per MW all-in greenfield, excluding chips. Large facilities, not modules. Secondary report",
+   "cited_by": []
+  },
+  {
+   "id": "P11",
+   "title": "DHL container sizes and types",
+   "url": "https://www.dhl.com/gb-en/home/global-forwarding/freight-forwarding-education-center/cargo-container-sizes-and-types.html",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "20 ft inside about 5.867 x 2.350 m; 40 ft high-cube payload listed as 26,330 kg and 26,500 kg on different pages",
+   "cited_by": []
+  },
+  {
+   "id": "P12",
+   "title": "NVIDIA DGX SuperPOD data centre design, DGX H100",
+   "url": "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html",
+   "kind": "public",
+   "access": "search-excerpt",
+   "note": "34,804 BTU/h per node at 10,200 W; at least 157 CFM per kW",
+   "cited_by": []
+  },
+  {
+   "id": "D01",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    30,
+    41,
+    42,
+    43,
+    44,
+    45,
+    52,
+    53,
+    64,
+    67,
+    68,
+    77
+   ]
+  },
+  {
+   "id": "D02",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    16,
+    17,
+    30,
+    45,
+    53,
+    64,
+    68
+   ]
+  },
+  {
+   "id": "D03",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "D04",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    21,
+    22,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    64,
+    72,
+    73,
+    77
+   ]
+  },
+  {
+   "id": "D05",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    55,
+    56,
+    57,
+    58,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "D06",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    18,
+    19,
+    20,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    45,
+    47,
+    54,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    69,
+    70,
+    71,
+    75
+   ]
+  },
+  {
+   "id": "D07",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    19,
+    34,
+    45,
+    54,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    70,
+    75
+   ]
+  },
+  {
+   "id": "D08",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    19,
+    20,
+    34,
+    35,
+    36,
+    37,
+    54,
+    70,
+    71
+   ]
+  },
+  {
+   "id": "D09",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": []
+  },
+  {
+   "id": "D10",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    9,
+    10,
+    24,
+    25,
+    26,
+    27,
+    46,
+    65
+   ]
+  },
+  {
+   "id": "D11",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    9,
+    10,
+    24,
+    25,
+    26,
+    27,
+    46,
+    65
+   ]
+  },
+  {
+   "id": "D12",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    12,
+    13,
+    14,
+    15,
+    20,
+    22,
+    35,
+    36,
+    37,
+    40,
+    48,
+    50,
+    51,
+    52,
+    67,
+    71,
+    73
+   ]
+  },
+  {
+   "id": "D13",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    19,
+    23,
+    24,
+    25,
+    26,
+    27,
+    34,
+    46,
+    54,
+    65,
+    70,
+    76
+   ]
+  },
+  {
+   "id": "D14",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": []
+  },
+  {
+   "id": "D15",
+   "title": "Internal document; title withheld or unknown",
+   "url": null,
+   "kind": "internal",
+   "access": "not-accessible",
+   "note": "Foundation or supporting document. Not available to this session. Disposition: unverified, do not use for sizing",
+   "cited_by": [
+    12,
+    13,
+    14,
+    15,
+    20,
+    35,
+    36,
+    37,
+    52,
+    67,
+    71
+   ]
+  }
+ ]
+}

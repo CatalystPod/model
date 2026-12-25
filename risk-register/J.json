@@ -1,0 +1,91 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "low, medium, high: judgement, not calculated",
+ "risks": [
+  {
+   "id": "RSK-J-001",
+   "title": "Wide module needs special transport",
+   "cause_and_effect": "About 3,624 mm outside exceeds the EU 2.60 m limit and needs a special load",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Route survey; compare split or walk-up designs",
+   "owner_role": "transport",
+   "issue": 28,
+   "status": "open",
+   "reentry_or_close": "Permitted route in writing"
+  },
+  {
+   "id": "RSK-J-002",
+   "title": "Heat rise after cooling loss is too fast",
+   "cause_and_effect": "Preliminary #17, compact edge: 4.6 to 6.4 s from 24 to 30 degC inlet, about 3.7 s at 15% recirculation. Generator start is always too late, so cooling needs uninterrupted power",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Independent trip on loss of flow or airflow, inlet temperature second; battery-backed cooling; transient model",
+   "owner_role": "thermal",
+   "issue": 17,
+   "status": "open",
+   "reentry_or_close": "Correlated transient test"
+  },
+  {
+   "id": "RSK-J-003",
+   "title": "Utility data arrives late",
+   "cause_and_effect": "Fault level and capacity depend on the utility",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Request early; no rating without it",
+   "owner_role": "electrical",
+   "issue": 40,
+   "status": "open",
+   "reentry_or_close": "Utility letter"
+  },
+  {
+   "id": "RSK-J-004",
+   "title": "Pilot too short to prove reliability",
+   "cause_and_effect": "One unit needs about 420 failure-free days for a 4,300 h bound",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Set the window up front or pool identical units",
+   "owner_role": "reliability",
+   "issue": 51,
+   "status": "open",
+   "reentry_or_close": "Bound met"
+  },
+  {
+   "id": "RSK-J-005",
+   "title": "Six modules share one failure",
+   "cause_and_effect": "Common utility, heat rejection or software update",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Separate feeds and staged updates; model common cause",
+   "owner_role": "reliability",
+   "issue": 51,
+   "status": "open",
+   "reentry_or_close": "Common-cause review"
+  },
+  {
+   "id": "RSK-J-006",
+   "title": "Three nodes cannot rebuild three storage replicas",
+   "cause_and_effect": "After one node loss there is no spare node to re-replicate to, so data stays under-protected until repair",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Proposed: separate storage node (power, space and cost not priced). Fallback: maximum repair time plus off-site copy",
+   "owner_role": "platform",
+   "issue": 48,
+   "status": "open",
+   "reentry_or_close": "Storage design decided in #46"
+  },
+  {
+   "id": "RSK-J-007",
+   "title": "Backed-up cooling supply fails while IT keeps running",
+   "cause_and_effect": "One supply feeding cooling and controls is a single point of failure: heat continues, cooling stops, inlet reaches 30 degC in about 5 s",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Separate supplies for cooling and controls; limiter that de-energizes to trip and shares nothing",
+   "owner_role": "functional safety",
+   "issue": 48,
+   "status": "open",
+   "reentry_or_close": "Reviewed fault tree and passed AT-28"
+  }
+ ]
+}
