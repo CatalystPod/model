@@ -301,6 +301,57 @@
   },
   {
    "type": "requirement",
+   "id": "REQ-H1-007",
+   "rev": 1,
+   "title": "Attestation",
+   "statement": "The design shall compare a late attestation with the release on record, allowing for clock error.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Wrong comparison results",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-007",
+   "rev": 1,
+   "title": "Check of attestation",
+   "verifies": [
+    "REQ-H1-007@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
    "id": "REQ-H2-001",
    "rev": 1,
    "title": "Round trip",

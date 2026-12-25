@@ -27,8 +27,8 @@ def device(cls=u.Device):
     return cls(REV, {k: PUB[k] for k in ("rel-1", "rel-2", "recovery")}, PUB["root"], image("1.0.0"), image("0.9.0", counter=99, key="recovery"), {"bootloader": "1.0.0"})
 
 
-def revoke(key, signer="root"):
-    body = {"revoke": True, "key_id": key}
+def revoke(key, signer="root", **more):
+    body = {"revoke": True, "key_id": key, **more}
     return {"body": body, "signature": PRIV[signer].sign(u.canonical(body))}
 
 
@@ -60,6 +60,22 @@ class Rejections(unittest.TestCase):
     def test_revocation_needs_root(self):
         with self.assertRaisesRegex(u.Rejected, "BAD_SIGNATURE"):
             device().revoke(revoke("rel-1", signer="rel-2"))
+
+    def test_retained_image_boots_unless_the_counter_was_raised(self):
+        for counter, want in ((1, ("1.0.0", "confirmed")), (2, ("0.9.0", "recovery"))):
+            with self.subTest(counter=counter):
+                d = device(); d.install(**image("1.1.0", counter=counter)); d.boot(); d.confirm()
+                d.slots["B"]["data"] = b"damaged"
+                d.boot()
+                self.assertEqual((version(d), d.running["mode"]), want)
+
+    def test_replace_by_date_reports_and_never_stops_the_only_image(self):
+        d = device(); d.revoke(revoke("rel-1", replace_by="2027-06-01T00:00:00Z")); d.boot()
+        self.assertFalse(d.overdue("2027-05-31T23:59:59Z"))
+        self.assertTrue(d.overdue("2027-06-01T00:00:00Z"))
+        d.boot(); self.assertEqual((version(d), d.running["mode"]), ("1.0.0", "confirmed"))
+        d.install(**image("1.2.0", key="rel-2")); d.boot(); d.confirm()
+        self.assertFalse(d.overdue("2027-07-01T00:00:00Z"))
 
     def test_revocation_does_not_brick_and_retires_old_image(self):
         d = device(); d.revoke(revoke("rel-1")); d.boot()

@@ -42,7 +42,7 @@ class Device:
         self.versions = versions
         self.recovery = recovery  # write-protected
         self.slots = {"A": {"bundle": factory["bundle"], "data": factory["data"]}, "B": None}
-        self.state = {"active": "A", "pending": None, "counter": factory["bundle"]["body"]["security_counter"], "revoked": [],
+        self.state = {"active": "A", "pending": None, "counter": factory["bundle"]["body"]["security_counter"], "revoked": [], "replace_by": {},
                       "confirmed": ["A"]}  # slots whose image once passed its health checks
         self.log, self.synced = [], 0
         self.running, self.cut_at, self.writes = None, None, 0
@@ -160,8 +160,15 @@ class Device:
         except InvalidSignature:
             raise Rejected("BAD_SIGNATURE")
         if order["body"]["key_id"] not in self.state["revoked"]:
-            self._set(revoked=[*self.state["revoked"], order["body"]["key_id"]])
+            key = order["body"]["key_id"]
+            due = {key: order["body"]["replace_by"]} if order["body"].get("replace_by") else {}
+            self._set(revoked=[*self.state["revoked"], key], replace_by={**self.state["replace_by"], **due})
             self._log("key_revoked", key_id=order["body"]["key_id"])
+
+    def overdue(self, now):
+        """Is the running image signed by a revoked key past its replace-by time? Reports only; never stops a boot."""
+        due = self.running and self.state["replace_by"].get(self.running["bundle"]["body"]["key_id"])
+        return bool(due and now >= due)  # both UTC, ISO 8601, ending in Z
 
     # ---- audit ----
     def sync(self, server, lose_ack=False):

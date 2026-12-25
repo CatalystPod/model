@@ -73,6 +73,25 @@ def from_platform(records, obs):
             "quality": quality, "reason": ", ".join(obs["reasons"]), "source": found[0]["id"], "sequence": (obs["epoch"], obs["seq"]), "calibration_revision": obs["calibration_rev"]}
 
 
+def attestation_state(records, test_id):
+    """Compare a measured firmware digest with what the graph says was running then.
+
+    The device clock may be wrong by clock_error_s, so every release running
+    anywhere in that window is considered. More than one gives "ambiguous".
+    """
+    nodes, edges = g.split(g.current(records))
+    a, at = nodes[test_id]["attestation"], g.t(nodes[test_id]["occurred_at"])
+    err = timedelta(seconds=a["clock_error_s"])
+    units = {e["to"] for e in edges.values() if e["type"] == "performed_on" and e["from"] == test_id}
+    ran = {e["to"] for e in edges.values() if e["type"] == "runs" and e["from"] in units and e.get("slot") == a["slot"]
+           and g.t(e["valid_from"]) <= at + err and g.t(e.get("valid_to", g.FAR)) > at - err}
+    if not ran:
+        return "no_record"
+    if a["digest"] not in {nodes[r]["digest"] for r in ran}:
+        return "mismatch"
+    return "match" if len(ran) == 1 else "ambiguous"
+
+
 def model_state(records, sim_id, as_of):
     """Stale when the modelled revision is no longer what is specified or installed."""
     nodes, edges = g.split(g.current(records))

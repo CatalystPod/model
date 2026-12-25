@@ -39,9 +39,14 @@ pip install -r firmware/requirements.txt && python3 -m unittest discover -s test
 | #17 thermal transient | A fixed fallback setting exists and is safe for a stated time | F5 state FALLBACK |
 | #19 command approval | A proposal reaches a person, never a controller | F5 |
 
-## Two draft load cases disagree
+## Module sizes
 
-The architecture draft uses 32.4 kW IT for a module. The physical engineering draft uses peaks of 94 to 144 kW. #6 and #12 must settle this before F1 ratings mean anything. Neither figure is reviewed.
+Two draft sizes are in use, neither reviewed. Every load figure must name its module.
+
+| Module | IT load | Used here for |
+|---|---|---|
+| Compact edge, three nodes | 32.4 kW, 40 kW limit | Baseline: F1, F2 example, H3 scenarios |
+| Larger reference module | 94 to 144 kW peak | Coolant temperatures in F2, room-air transient in F5 and H3 |
 
 ## Interfaces
 

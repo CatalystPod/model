@@ -82,6 +82,20 @@ class Reconcile(unittest.TestCase):
         next(r for r in rec if r["id"] == "e:mod-1")["to"] = "cp:rev:SYN-GW/B"
         self.assertEqual(rc.model_state(rec, "cp:sim:loop-s2", at)["state"], "model_stale")
 
+    def test_attestation(self):
+        digest = {r["id"]: r["digest"] for r in REC if r["id"].startswith("cp:rel:")}
+        def state(at, rel, err=60, slot="active"):
+            node = {"record": "node", "id": "cp:tst:att-1", "version": 1, "recorded_at": "2027-05-20T00:00:00Z", "kind": "test", "occurred_at": at, "outcome": "inconclusive",
+                    "evidence_class": "observed", "attestation": {"clock_error_s": err, "sequence": 4, "slot": slot, "digest": digest.get(rel, "0" * 64)}}
+            rec = REC + [node, {"record": "edge", "id": "e:att-1", "version": 1, "recorded_at": "2027-05-20T00:00:00Z", "type": "performed_on", "from": "cp:tst:att-1", "to": "cp:ser:u-pcb-1"}]
+            self.assertEqual(g.validate(rec), [])
+            return rc.attestation_state(rec, "cp:tst:att-1")
+        self.assertEqual(state("2027-03-15T02:30:00Z", "cp:rel:agg-fw/1.1.0"), "match")
+        self.assertEqual(state("2027-03-15T02:30:00Z", "cp:rel:agg-fw/1.0.0"), "mismatch")
+        self.assertEqual(state("2027-03-15T02:30:00Z", "cp:rel:agg-fw/1.0.0", err=3600), "ambiguous")
+        self.assertEqual(state("2027-03-15T02:30:00Z", None, err=3600), "mismatch")
+        self.assertEqual(state("2027-03-15T02:30:00Z", "cp:rel:agg-fw/1.1.0", slot="B"), "no_record")
+
     def test_drift(self):
         self.assertEqual(rc.drift([(25.5, 25), (25.6, 25), (25.4, 25)], 0.3)["state"], "drift")
         self.assertEqual(rc.drift([(25.5, 25)], 0.3)["state"], "insufficient_data")

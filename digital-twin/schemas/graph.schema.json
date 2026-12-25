@@ -47,6 +47,11 @@
         "correlation": {"enum": ["uncorrelated", "correlated"]},
         "occurred_at": {"$ref": "#/$defs/time"},
         "outcome": {"enum": ["pass", "fail", "inconclusive"]},
+        "attestation": {
+          "type": "object", "required": ["clock_error_s", "sequence", "slot", "digest"], "additionalProperties": false,
+          "description": "On tst nodes. occurred_at is the device's own time; recorded_at is arrival, which may be weeks later.",
+          "properties": {"clock_error_s": {"type": "number", "minimum": 0}, "sequence": {"type": "integer", "minimum": 0}, "slot": {"type": "string"}, "digest": {"$ref": "#/$defs/sha256"}}
+        },
         "signal": {"type": "string"},
         "unit": {"type": "string"},
         "properties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},

@@ -820,6 +820,112 @@
   },
   {
    "type": "requirement",
+   "id": "REQ-F3-007",
+   "rev": 1,
+   "title": "Retained image",
+   "statement": "The design shall boot a retained, once-confirmed image unless a later release raised the counter.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F3-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Retained images wrongly booted or blocked",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-007",
+   "rev": 1,
+   "title": "Check of retained image",
+   "verifies": [
+    "REQ-F3-007@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-008",
+   "rev": 1,
+   "title": "Replace-by time",
+   "statement": "The design shall report an image past its replace-by time without stopping it.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F3-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Overdue images unreported or stopped",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-008",
+   "rev": 1,
+   "title": "Check of replace-by time",
+   "verifies": [
+    "REQ-F3-008@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
    "id": "REQ-F4-001",
    "rev": 1,
    "title": "Retest after rework",
