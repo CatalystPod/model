@@ -1,0 +1,36 @@
+standard,topic,current_edition_found,note,access,source
+ISO/IEC 22237-1,"Data centre facilities, general",2021,"Parts 2 (2024), 3 (2021), 4 (2021) and 6 (2024) published; parts 5 and 7 are 2018 technical specifications under revision",index,https://www.iso.org/committee/654019/x/catalogue/
+EN 50600-1,"Data centre facilities, general",2026,"Supersedes 2019. Part 2-2 (2019) and 2-3 (2019) have drafts in 2026; 2-1 (2021), 2-4 (2023), 2-5 (2021)",index,https://standards.iteh.ai/catalog/standards/clc/87b840ed-2814-4fec-b6fb-48b224f3ee0a/en-50600-1-2026
+ISO 9001,Quality management,2026,Published 2026-09-16. Certificates to 2015 valid during transition to 2029-09-30,index,https://www.iso.org/standard/9001
+ISO 14001,Environmental management,2026,Published 2026-04-15,index,https://www.iso.org/standard/14001
+ISO 45001,Occupational health and safety,2018 + Amd 1:2024,Revision expected in 2027,index,https://www.iso.org/standard/89698.html
+ISO 50001,Energy management,2018,No revision seen; weak check,index,https://www.iso.org/management-system-standards-list.html
+ISO/IEC 27001,Information security management,2022 + Amd 1:2024,No revision seen,index,https://www.iso.org/standard/27001
+IEC 60364-1,Low-voltage installations,2025 (Ed. 6),National adoption can lag; the national rule is what an inspector uses,index,https://webstore.iec.ch/en/publication/63699
+IEC 60204-1,Electrical equipment of machines,2016 + AMD1:2021,Newer edition not checked,index,https://webstore.iec.ch/en/publication/71256
+IEC 61439-1 and -2,Low-voltage switchgear assemblies,2020,Corrigenda exist for part 1,index,https://webstore.iec.ch/en/publication/32338
+IEC 61936-1,Installations above 1 kV AC,2021,Only if the site takes medium voltage,index,https://webstore.ansi.org/standards/iec/iec61936ed2021
+IEC 62305,Lightning protection,2024,Parts 1 and 3 seen; 2 and 4 by reference,index,https://webstore.iec.ch/en/publication/27136
+IEC 61508,Functional safety,2010 (Ed. 2),Edition 3 expected early 2027. Freeze the edition in the safety plan,secondary,https://61508.org/knowledge/standards-development/
+ISO 13849-1,Safety-related control systems,2023,Machinery route,index,https://www.iso.org/standard/73481.html
+IEC 62061,Machinery functional safety,2021 + AMD1:2024 + AMD2:2026,Alternative machinery route,index,https://webstore.iec.ch/en/publication/112847
+ISO 10218-1 and -2,Industrial robots,2025,"Relevant only if SR-18 is lifted, or for factory robots",index,https://www.iso.org/standard/73933.html
+IEC 62619,Industrial lithium cells and batteries,2022,Cell and battery level,index,https://webstore.iec.ch/en/publication/64073
+IEC 62485-5,Safety of stationary lithium-ion installations,2020 + COR1:2022,Installation level,index,https://webstore.iec.ch/en/publication/29086
+IEC 62933-5-2,Safety of electrochemical storage systems,2025 (Ed. 2),Applies if the battery counts as grid-connected storage,index,https://webstore.iec.ch/en/publication/68297
+NFPA 855,Stationary energy storage,2026,Legal effect only where adopted,index,https://www.nfpa.org/codes-and-standards/nfpa/855
+NFPA 75,Fire protection of IT equipment,2024,Lithium-ion requirements reported as moved to 855,index,https://www.nfpa.org/codes-and-standards/7/5/nfpa-75
+NFPA 70E,Electrical work safety,2027,Current edition,index,https://webstore.ansi.org/standards/nfpa/nfpa70e2027
+NFPA 70B,Electrical maintenance,2026,Current edition,index,https://www.nfpa.org/codes-and-standards/nfpa-70b-standard-development/70b
+NFPA 2001,Clean agent systems,2025,Current edition,index,https://www.nfpa.org/codes-and-standards/nfpa-2001-standard-development/2001
+UL 9540A,Thermal runaway test method,"Ed. 6, 2026-03-13","A test method, not a certificate. Effective date 2027-01-01 from a secondary source",secondary,https://www.shopulstandards.com/ProductDetail.aspx?productId=UL9540A_6_S_20260313
+IEC 62443-2-1,Security programme for asset owners,2024 (Ed. 2),Operator view,index,https://webstore.iec.ch/en/iec-search/result?q=62443
+IEC 62443-3-2,"Risk assessment, zones and conduits",2020,Used for #8,index,https://webstore.iec.ch/en/publication/30727
+IEC 62443-3-3,System security requirements,2013 + COR1:2014,Used for #8,index,https://webstore.iec.ch/en/publication/7033
+IEC 62443-4-1 and -4-2,Secure development; component requirements,2018; 2019,Supplier evidence for #38,index,https://webstore.iec.ch/en/publication/33615
+NIST SP 800-82,OT security guide,"r3, 2023 (final)","r4 initial public draft 2026-09-21, comments closed 2026-11-30. Do not cite the draft as final",index,https://csrc.nist.gov/pubs/sp/800/82/r4/ipd
+NIST SP 800-161,Supply chain risk,"r1-upd1, 2024-11-01",Supersedes the version linked in the issues,index,https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+NIST SP 800-193,Firmware resiliency,2018,Used for #23 and #43,index,https://csrc.nist.gov/pubs/sp/800/193/final
+NIST SP 800-88,Media sanitization,"r2, 2025-09-26",Used for #44; points to other standards for media-specific techniques,index,https://csrc.nist.gov/pubs/sp/800/88/r2/final
+NIST SP 800-61,Incident response,"r3, 2025-04",Used for #23,index,https://csrc.nist.gov/pubs/sp/800/61/r3/final
+IEC 60812,FMEA method,2018,"Used for #5, #39 and #42",index,https://webstore.iec.ch/en/publication/26359
