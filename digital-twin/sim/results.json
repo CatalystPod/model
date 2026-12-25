@@ -1,0 +1,144 @@
+[
+ {
+  "scenario": "S1",
+  "scenario_revision": "0.2.0",
+  "scenario_sha256": "c83311b1978ee242cbec2cd5b19086de2eb4085627d97a5645e9362b29cf49bc",
+  "models": [
+   "cp:rev:SYN-MOD-IT/A",
+   "cp:rev:SYN-MOD-COOL/A"
+  ],
+  "evidence_class": "simulated",
+  "correlation": "uncorrelated",
+  "outputs": {
+   "it_power_W": 32439.30448846976,
+   "coolant_mean_Cel": 25.60655074807829,
+   "coolant_rise_K": 8.07189618819851,
+   "load_voltage_V": 222.43851625732975,
+   "feeder_loss_W": 1143.5207278133257,
+   "source_power_W": 34782.82521628308,
+   "iterations": 6,
+   "energy_residual_relative": 4.1836495850700994e-16
+  },
+  "uncertainty_p2.5_p50_p97.5": {
+   "coolant_mean_Cel": [
+    24.345,
+    25.647,
+    26.915
+   ],
+   "load_voltage_V": [
+    217.282,
+    222.315,
+    227.559
+   ],
+   "feeder_loss_W": [
+    944.834,
+    1145.306,
+    1373.735
+   ]
+  },
+  "checks": {
+   "analytic_relative": {
+    "value": 3.7636560534792807e-14,
+    "limit": [
+     0,
+     1e-08
+    ],
+    "pass": true
+   },
+   "energy_residual_relative": {
+    "value": 4.1836495850700994e-16,
+    "limit": [
+     0,
+     1e-08
+    ],
+    "pass": true
+   }
+  }
+ },
+ {
+  "scenario": "S2",
+  "scenario_revision": "0.2.0",
+  "scenario_sha256": "1f8b9ebedf31c77c5241d1e631822b5f0b9dd34803fe2e00c86927d9396d41d2",
+  "models": [
+   "cp:rev:SYN-MOD-IT/A",
+   "cp:rev:SYN-MOD-COOL/A"
+  ],
+  "evidence_class": "simulated",
+  "correlation": "uncorrelated",
+  "outputs": {
+   "temperature_Cel": 38.129422357235,
+   "battery_drawn_kWh": 5.819779413667997,
+   "exchange_residual_relative": 1.891573595598989e-16,
+   "analytic_Cel": 38.12942224088385,
+   "error_K_by_step": {
+    "lagged": [
+     0.017207191124398946,
+     0.008611092378970397,
+     0.00430742314491539,
+     0.00215418115583077
+    ],
+    "iterated": [
+     7.446481298245544e-06,
+     1.861618898146844e-06,
+     4.6540463216615535e-07,
+     1.1635115271246832e-07
+    ]
+   },
+   "lagged_exchange_residual": 0.00016197376025040437,
+   "steps_s": [
+    60,
+    30,
+    15,
+    7.5
+   ],
+   "time_to_limit_s": 907.8868785481782,
+   "time_to_empty_s": 1220.58016615911
+  },
+  "uncertainty_p2.5_p50_p97.5": {
+   "time_to_limit_s": [
+    796.07,
+    906.745,
+    1031.212
+   ],
+   "time_to_empty_s": [
+    1074.673,
+    1220.026,
+    1376.144
+   ]
+  },
+  "checks": {
+   "temperature_error_K": {
+    "value": 1.1635115271246832e-07,
+    "limit": [
+     0,
+     0.05
+    ],
+    "pass": true
+   },
+   "order_lagged": {
+    "value": 0.9996854770306355,
+    "limit": [
+     0.9,
+     1.1
+    ],
+    "pass": true
+   },
+   "order_iterated": {
+    "value": 2.000000066077759,
+    "limit": [
+     1.9,
+     2.1
+    ],
+    "pass": true
+   },
+   "exchange_residual_relative": {
+    "value": 1.891573595598989e-16,
+    "limit": [
+     0,
+     1e-08
+    ],
+    "pass": true
+   }
+  }
+ }
+]

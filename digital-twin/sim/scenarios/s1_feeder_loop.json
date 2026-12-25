@@ -1,0 +1,19 @@
+{
+  "id": "S1", "revision": "0.2.0", "data_class": "synthetic",
+  "title": "Steady feeder, IT load and liquid loop",
+  "note": "IT load is the draft programme study case (three 8-GPU nodes, 32.4 kW peak), unreviewed. Other inputs are placeholders chosen for easy checking. Replace with reviewed outputs of issues 12, 13 and 16.",
+  "models": ["cp:rev:SYN-MOD-IT/A", "cp:rev:SYN-MOD-COOL/A"],
+  "inputs": {
+    "source_voltage": {"value": 230, "unit": "V", "uncertainty": 5},
+    "loop_resistance": {"value": 0.05, "unit": "Ohm", "uncertainty": 0.005},
+    "it_power_ref": {"value": 32.4, "unit": "kW", "uncertainty": 2},
+    "it_leakage_per_k": {"value": 0.002, "unit": "K-1", "uncertainty": 0.001, "note": "fractional power rise per K above reference"},
+    "reference_temperature": {"value": 25, "unit": "Cel"},
+    "facility_water": {"value": 20, "unit": "Cel", "uncertainty": 1},
+    "coolant_flow": {"value": 60, "unit": "L/min", "uncertainty": 3},
+    "exchanger_ua": {"value": 6000, "unit": "W/K", "uncertainty": 600},
+    "pump_power": {"value": 1.2, "unit": "kW", "uncertainty": 0.1}
+  },
+  "circuit": "single-phase equivalent, unity power factor, constant-power load",
+  "thresholds": {"fixed_on": "2026-12-25", "fixed_point_K": 1e-9, "analytic_relative": 1e-8, "energy_residual_relative": 1e-8, "independent_solver_relative": 1e-3}
+}

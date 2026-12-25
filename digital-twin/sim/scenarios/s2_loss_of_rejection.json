@@ -1,0 +1,17 @@
+{
+  "id": "S2", "revision": "0.2.0", "data_class": "synthetic",
+  "title": "Loss of external heat rejection while on battery",
+  "note": "IT load is the draft programme study case (three 8-GPU nodes, 32.4 kW peak), unreviewed. Other inputs are placeholders. The time to limit is not a CatalystPod ride-through claim.",
+  "models": ["cp:rev:SYN-MOD-IT/A", "cp:rev:SYN-MOD-COOL/A"],
+  "inputs": {
+    "it_power_ref": {"value": 32.4, "unit": "kW", "uncertainty": 2},
+    "it_leakage_per_k": {"value": 0.002, "unit": "K-1", "uncertainty": 0.001},
+    "loop_heat_capacity": {"value": 1.5, "unit": "MJ/K", "uncertainty": 0.15},
+    "initial_temperature": {"value": 25, "unit": "Cel", "uncertainty": 0.5},
+    "limit_temperature": {"value": 45, "unit": "Cel"},
+    "battery_energy_usable": {"value": 12, "unit": "kW.h", "uncertainty": 1.2},
+    "conversion_efficiency": {"value": 0.94, "unit": "1", "uncertainty": 0.01}
+  },
+  "horizon_s": 600, "macro_steps_s": [60, 30, 15, 7.5],
+  "thresholds": {"fixed_on": "2026-12-25", "temperature_error_K": 0.05, "order_lagged": [0.9, 1.1], "order_iterated": [1.9, 2.1], "exchange_residual_relative": 1e-8, "independent_solver_K": 1e-3}
+}

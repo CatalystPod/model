@@ -1,0 +1,51 @@
+{
+ "evidence_class": "simulated",
+ "correlation": "uncorrelated",
+ "S1": {
+  "code": "pandapower 3.5.6",
+  "load_voltage_V": 222.43851625771293,
+  "feeder_loss_W": 1143.5207276974345,
+  "worst_relative_difference": 1.0134593164679018e-10,
+  "limit": 0.001,
+  "pass": true
+ },
+ "S2": {
+  "code": "scipy 1.18.1 Radau",
+  "temperature_Cel": 38.129422240883855,
+  "difference_K": 1.1635114560704096e-07,
+  "limit": 0.001,
+  "pass": true
+ },
+ "battery_model_validity": {
+  "code": "pybamm 26.12.1.0 SPMe, Chen2020 parameters, isothermal, new cell",
+  "discharge": [
+   {
+    "power_W": 2,
+    "energy_Wh": 18.71
+   },
+   {
+    "power_W": 9,
+    "energy_Wh": 17.97
+   },
+   {
+    "power_W": 18,
+    "energy_Wh": 17.1
+   },
+   {
+    "power_W": 27,
+    "energy_Wh": 16.18
+   },
+   {
+    "power_W": 36,
+    "energy_Wh": 11.9
+   }
+  ],
+  "energy_relative_to_lowest_power": [
+   1.0,
+   0.96,
+   0.914,
+   0.865,
+   0.636
+  ]
+ }
+}
