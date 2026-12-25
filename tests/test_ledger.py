@@ -69,6 +69,8 @@ class Ledger(unittest.TestCase):
         self.assertIn("L018", case(lambda r: review(r, "REV-E2-901").update(reviewer_role="non-safety intern"), hw))
         self.assertIn("L022", case(lambda r: r[0].update(hazards=[]), hw))
         self.assertIn("L016", case(lambda r: review(r, "VER-E2-901").update(rev=2), hw))
+        self.assertIn("L002", case(lambda r: review(r, "REQ-E2-901").update(components=[]), hw))
+        self.assertNotIn("L002", case(lambda r: r[0].update(components=[])))
 
     def test_listed_specialist_is_needed_as_well_as_a_safety_role(self):
         doc = ledger.load_json(EX / "hardware-replacement.json")

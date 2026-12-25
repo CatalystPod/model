@@ -55,7 +55,7 @@
         },
         "depends_on": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
         "hazards": {"type": "array", "items": {"type": "string", "pattern": "^HZ-[0-9]{2}$"}},
-        "components": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^CMP-[A-Z0-9-]+$"}},
+        "components": {"type": "array", "description": "May be empty for a process or software requirement; not for a safety requirement", "items": {"type": "string", "pattern": "^CMP-[A-Z0-9-]+$"}},
         "environments": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^ENV-[A-Z0-9-]+$"}},
         "acceptance": {
           "type": "object",

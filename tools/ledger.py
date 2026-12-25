@@ -151,6 +151,8 @@ def check_records(records, context):
                     "error" if r["status"] in DONE else "warning")
             elif haz not in context["hazards"]:
                 add("L002", r["id"], f"unknown hazard {haz}")
+        if r["safety"] and not r["components"]:
+            add("L002", r["id"], "safety requirement names no component")
         if r["safety"] and not r["hazards"]:
             add("L022", r["id"], "safety requirement names no hazard yet (#5)",
                 "error" if r["status"] in DONE else "warning")
