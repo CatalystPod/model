@@ -1,4 +1,4 @@
-import hashlib, gzip, json, math, pathlib, sys, unittest
+import hashlib, gzip, json, math, pathlib, re, sys, unittest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "calculations/physical"))
 from physcalc import edge as ed, cooling as c, geometry as g, heatreuse as hr, loads as l, microgrid as m, power as p, storage as st, structure as s, tolerance as tl, transient as t
@@ -197,14 +197,17 @@ class Reuse(unittest.TestCase):
     def test_price_threshold(self): self.assertAlmostEqual(hr.price_threshold(1000, 200, 0.1, 80), 0.1); self.assertEqual(hr.price_threshold(0, 0, 1, 1), float("inf"))
 
 class Ledgers(unittest.TestCase):
+    def records(self, kind): return [r for e in "CDE" for r in json.loads((REPO / f"requirements/ledger/{e}.json").read_text())["records"] if r["type"] == kind]
     def test_requirements_are_measurable_unique_and_unreviewed(self):
-        seen = set()
-        for e in "CDE":
-            for r in json.loads((REPO / f"requirements/ledger/{e}.json").read_text())["requirements"]:
-                self.assertNotIn(r["id"], seen); seen.add(r["id"]); self.assertIn(" shall ", r["statement"]); self.assertIn(r["method"], ("analysis", "inspection", "demonstration", "test"))
-                self.assertIsNone(r["reviewer"]); self.assertEqual(r["status"], "draft"); self.assertTrue((REPO / r["evidence"]).exists()); self.assertIsNotNone(r["threshold"])
+        reqs, vers = self.records("requirement"), self.records("verification"); ids = [r["id"] for r in reqs + vers]; self.assertEqual(len(ids), len(set(ids)))
+        for r in reqs:
+            self.assertIn(" shall ", r["statement"]); self.assertEqual(r["status"], "draft"); self.assertIsNotNone(r["acceptance"]["threshold"])
+            self.assertTrue((REPO / re.search(r"Evidence: (\S+)\.$", r["rationale"])[1]).exists())
+            if r["safety"]: self.assertTrue(r["hazards"] and r["components"])
+        self.assertEqual({f"{r['id']}@1" for r in reqs}, {x for v in vers for x in v["verifies"]})
+        self.assertTrue(all(v["result"] == "planned" and v["evidence_kind"] == "none" for v in vers)); self.assertFalse(self.records("review"))
     def test_thresholds_match_calculations(self):
-        q = {r["id"]: r["threshold"] for e in "CDE" for r in json.loads((REPO / f"requirements/ledger/{e}.json").read_text())["requirements"]}
+        q = {r["id"]: r["acceptance"]["threshold"] for r in self.records("requirement")}
         self.assertAlmostEqual(q["REQ-C1-001"], g.front_need(I), delta=1); self.assertAlmostEqual(q["REQ-D1-001"], l.module(I, "gpu_air")["peak_kw"], delta=0.1)
         v = l.module(I, "gpu_liquid"); self.assertAlmostEqual(q["REQ-E1-001"], c.split(I, "direct-to-chip", v["heat_kw"], 132)["air_kw"], delta=0.1); self.assertAlmostEqual(q["REQ-E2-001"], c.flow_lpm(I, 115, 12), delta=0.1)
 

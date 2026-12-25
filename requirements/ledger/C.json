@@ -1,162 +1,361 @@
 {
- "epic": "C",
- "status": "draft, unreviewed",
- "requirements": [
+ "schema_version": "1.0",
+ "records": [
   {
+   "type": "requirement",
    "id": "REQ-C1-001",
-   "revision": 1,
+   "rev": 1,
+   "title": "Front service clearance",
    "statement": "The front service clearance shall allow the deepest unit to be withdrawn.",
-   "metric": "front clear depth",
-   "operator": ">=",
-   "threshold": 1275,
-   "unit": "mm",
-   "conditions": "C1 layout B, 40 ft high cube",
-   "method": "inspection",
-   "verification": "VER-C1-001",
-   "interfaces": [
-    "IF-MECH-03"
+   "rationale": "The deepest listed unit is 975 mm and handling adds an assumed 300 mm. Interfaces: IF-MECH-03. Threshold unreviewed. Evidence: hardware/mechanical/C1.md.",
+   "sources": [
+    "ISSUE-11"
    ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 11,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
    "components": [
     "CMP-ENCLOSURE",
     "CMP-SERVER"
    ],
-   "evidence": "hardware/mechanical/C1.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "front clear depth",
+    "operator": ">=",
+    "threshold": 1275,
+    "unit": "mm",
+    "conditions": "C1 layout B, 40 ft high cube"
+   },
+   "method": "inspection"
   },
   {
+   "type": "requirement",
    "id": "REQ-C1-002",
-   "revision": 1,
+   "rev": 1,
+   "title": "Clear exit passage",
    "statement": "The exit passage shall stay clear from the far bay to the door.",
-   "metric": "clear width",
-   "operator": ">=",
-   "threshold": 762,
-   "unit": "mm",
-   "conditions": "C1 layout B, 40 ft high cube",
-   "method": "demonstration",
-   "verification": "VER-C1-002",
-   "interfaces": [
-    "IF-MECH-02"
+   "rationale": "People must be able to leave the far bay. 762 mm is a planning value; the local code governs. Interfaces: IF-MECH-02. Threshold unreviewed. Evidence: hardware/mechanical/C1.md.",
+   "sources": [
+    "ISSUE-11"
+   ],
+   "source_class": "assumption",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 11,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-22"
    ],
    "components": [
     "CMP-ENCLOSURE"
    ],
-   "evidence": "hardware/mechanical/C1.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "clear width",
+    "operator": ">=",
+    "threshold": 762,
+    "unit": "mm",
+    "conditions": "C1 layout B, 40 ft high cube"
+   },
+   "method": "demonstration"
   },
   {
+   "type": "requirement",
    "id": "REQ-C1-003",
-   "revision": 1,
+   "rev": 1,
+   "title": "Heaviest unit extraction path",
    "statement": "The heaviest unit shall have a demonstrated extraction path.",
-   "metric": "failed path steps",
-   "operator": "=",
-   "threshold": 0,
-   "unit": "steps",
-   "conditions": "C1 layout B, 40 ft high cube, side-shifting lift",
-   "method": "demonstration",
-   "verification": "VER-C1-003",
-   "interfaces": [
-    "IF-MECH-03"
+   "rationale": "A unit that cannot be removed cannot be repaired. A turning lift does not fit the passage. Interfaces: IF-MECH-03. Threshold unreviewed. Evidence: hardware/mechanical/C1.md.",
+   "sources": [
+    "ISSUE-11"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 11,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-19",
+    "HZ-24"
    ],
    "components": [
     "CMP-SERVER"
    ],
-   "evidence": "hardware/mechanical/C1.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "failed path steps",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "steps",
+    "conditions": "C1 layout B, 40 ft high cube, side-shifting lift"
+   },
+   "method": "demonstration"
   },
   {
+   "type": "requirement",
    "id": "REQ-C2-001",
-   "revision": 1,
+   "rev": 1,
+   "title": "Gross mass limit",
    "statement": "The gross mass shall stay within the approved container maximum.",
-   "metric": "gross mass",
-   "operator": "<=",
-   "threshold": 30480,
-   "unit": "kg",
-   "conditions": "dry transport state",
-   "method": "test",
-   "verification": "VER-C2-001",
-   "interfaces": [
-    "IF-MECH-01"
+   "rationale": "The approved container maximum bounds transport. The plate of the actual box governs. Interfaces: IF-MECH-01. Threshold unreviewed. Evidence: hardware/mechanical/C2.md.",
+   "sources": [
+    "ISSUE-28"
+   ],
+   "source_class": "published",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 28,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-18"
    ],
    "components": [
     "CMP-ENCLOSURE"
    ],
-   "evidence": "hardware/mechanical/C2.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "gross mass",
+    "operator": "<=",
+    "threshold": 30480,
+    "unit": "kg",
+    "conditions": "dry transport state"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "structural engineering"
+   ]
   },
   {
+   "type": "requirement",
    "id": "REQ-C2-002",
-   "revision": 1,
+   "rev": 1,
+   "title": "Rack mass when moved",
    "statement": "The loaded rack mass shall stay within the lower published dynamic rating when moved.",
-   "metric": "rack mass",
-   "operator": "<=",
-   "threshold": 1021,
-   "unit": "kg",
-   "conditions": "rack rolled or transported",
-   "method": "inspection",
-   "verification": "VER-C2-002",
-   "interfaces": [
-    "IF-MECH-02"
+   "rationale": "The lower of the conflicting published dynamic ratings is used. Interfaces: IF-MECH-02. Threshold unreviewed. Evidence: hardware/mechanical/C2.md.",
+   "sources": [
+    "W46",
+    "ISSUE-28"
+   ],
+   "source_class": "published",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 28,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-19"
    ],
    "components": [
     "CMP-RACK"
    ],
-   "evidence": "hardware/mechanical/C2.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "rack mass",
+    "operator": "<=",
+    "threshold": 1021,
+    "unit": "kg",
+    "conditions": "rack rolled or transported"
+   },
+   "method": "inspection",
+   "specialist_reviews": [
+    "structural engineering"
+   ]
   },
   {
+   "type": "requirement",
    "id": "REQ-C3-001",
-   "revision": 1,
+   "rev": 1,
+   "title": "Rack bay gap at worst-case tolerance",
    "statement": "The rack bay gap shall remain above its minimum at worst-case tolerance.",
-   "metric": "gap",
-   "operator": ">=",
-   "threshold": 10,
-   "unit": "mm",
-   "conditions": "worst-case stack",
-   "method": "inspection",
-   "verification": "VER-C3-001",
-   "interfaces": [
-    "IF-MECH-02"
+   "rationale": "Racks must be replaceable without forcing the bay. Interfaces: IF-MECH-02. Threshold unreviewed. Evidence: hardware/mechanical/C3.md.",
+   "sources": [
+    "ISSUE-29"
    ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 29,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
    "components": [
     "CMP-RACK"
    ],
-   "evidence": "hardware/mechanical/C3.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "gap",
+    "operator": ">=",
+    "threshold": 10,
+    "unit": "mm",
+    "conditions": "worst-case stack"
+   },
+   "method": "inspection"
   },
   {
+   "type": "requirement",
    "id": "REQ-C3-002",
-   "revision": 1,
+   "rev": 1,
+   "title": "Fluid port keying",
    "statement": "A mismatched fluid port shall not mate.",
-   "metric": "accepted mismatches",
-   "operator": "=",
-   "threshold": 0,
-   "unit": "count",
-   "conditions": "keyed dummy ports",
-   "method": "demonstration",
-   "verification": "VER-C3-002",
-   "interfaces": [
-    "IF-FLUID-01"
+   "rationale": "A wrong connection can leak coolant onto live equipment or mix fluids. Interfaces: IF-FLUID-01. Threshold unreviewed. Evidence: hardware/mechanical/C3.md.",
+   "sources": [
+    "ISSUE-29"
+   ],
+   "source_class": "assumption",
+   "author": "session-3",
+   "owner_role": "mechanical",
+   "issue": 29,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-17"
    ],
    "components": [
     "CMP-CDU",
     "CMP-RACK"
    ],
-   "evidence": "hardware/mechanical/C3.md",
-   "status": "draft",
-   "threshold_basis": "assumption or calculated, unreviewed",
-   "reviewer": null
+   "environments": [
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "accepted mismatches",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "keyed dummy ports"
+   },
+   "method": "demonstration"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C1-001",
+   "rev": 1,
+   "title": "Front service clearance check",
+   "verifies": [
+    "REQ-C1-001@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "C1 layout B, 40 ft high cube",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C1-002",
+   "rev": 1,
+   "title": "Clear exit passage check",
+   "verifies": [
+    "REQ-C1-002@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "C1 layout B, 40 ft high cube",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C1-003",
+   "rev": 1,
+   "title": "Heaviest unit extraction path check",
+   "verifies": [
+    "REQ-C1-003@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "C1 layout B, 40 ft high cube, side-shifting lift",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C2-001",
+   "rev": 1,
+   "title": "Gross mass limit check",
+   "verifies": [
+    "REQ-C2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "dry transport state",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C2-002",
+   "rev": 1,
+   "title": "Rack mass when moved check",
+   "verifies": [
+    "REQ-C2-002@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "rack rolled or transported",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C3-001",
+   "rev": 1,
+   "title": "Rack bay gap at worst-case tolerance check",
+   "verifies": [
+    "REQ-C3-001@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "worst-case stack",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-C3-002",
+   "rev": 1,
+   "title": "Fluid port keying check",
+   "verifies": [
+    "REQ-C3-002@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "keyed dummy ports",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
   }
  ]
 }

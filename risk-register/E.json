@@ -1,54 +1,55 @@
 {
- "epic": "E",
- "status": "draft, unreviewed",
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "not rated: needs a qualified owner",
  "risks": [
   {
    "id": "RSK-E-001",
-   "statement": "Air-cooled inlets can reach limits before cooling restarts.",
-   "consequence": "Equipment damage or trip",
-   "treatment": "Protected fans, stored cooling, independent trip",
-   "owner_role": "Thermal engineer",
-   "owner_name": null,
+   "title": "Air-cooled inlets can reach limits before cooling restarts",
+   "cause_and_effect": "Equipment damage or trip",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Protected fans, stored cooling, independent trip",
+   "owner_role": "thermal engineer",
+   "issue": 17,
    "status": "open",
-   "issue": 17
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-E-002",
-   "statement": "OEM coolant approval is missing.",
-   "consequence": "Warranty loss, corrosion",
-   "treatment": "Written OEM approval",
-   "owner_role": "Thermal engineer",
-   "owner_name": null,
+   "title": "OEM coolant approval is missing",
+   "cause_and_effect": "Warranty loss, corrosion",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Written OEM approval",
+   "owner_role": "thermal engineer",
+   "issue": 30,
    "status": "open",
-   "issue": 30
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-E-003",
-   "statement": "A leak is detected too slowly.",
-   "consequence": "Tray overflow near live parts",
-   "treatment": "Detection time test and tray sizing",
-   "owner_role": "Mechanical engineer",
-   "owner_name": null,
+   "title": "A leak is detected too slowly",
+   "cause_and_effect": "Tray overflow near live parts",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Detection time test and tray sizing",
+   "owner_role": "mechanical engineer",
+   "issue": 30,
    "status": "open",
-   "issue": 30
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-E-004",
-   "statement": "Published DGX H200 heat and power conflict.",
-   "consequence": "Undersized cooling",
-   "treatment": "Carry the higher value, ask the OEM",
-   "owner_role": "Thermal engineer",
-   "owner_name": null,
+   "title": "Published DGX H200 heat and power conflict",
+   "cause_and_effect": "Undersized cooling",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Carry the higher value, ask the OEM",
+   "owner_role": "thermal engineer",
+   "issue": 16,
    "status": "open",
-   "issue": 16
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   }
  ]
 }

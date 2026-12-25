@@ -1,54 +1,55 @@
 {
- "epic": "D",
- "status": "draft, unreviewed",
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "not rated: needs a qualified owner",
  "risks": [
   {
    "id": "RSK-D-001",
-   "statement": "Overcurrent protection may not clear faults on battery or generator.",
-   "consequence": "Fault persists, fire or shock",
-   "treatment": "Protection study in all modes",
-   "owner_role": "Engineer of record",
-   "owner_name": null,
+   "title": "Overcurrent protection may not clear faults on battery or generator",
+   "cause_and_effect": "Fault persists, fire or shock",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Protection study in all modes",
+   "owner_role": "engineer of record",
+   "issue": 15,
    "status": "open",
-   "issue": 15
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-D-002",
-   "statement": "Accelerator load steps are undocumented.",
-   "consequence": "UPS or generator instability",
-   "treatment": "OEM traces and test",
-   "owner_role": "Power electronics engineer",
-   "owner_name": null,
+   "title": "Accelerator load steps are undocumented",
+   "cause_and_effect": "UPS or generator instability",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "OEM traces and test",
+   "owner_role": "power electronics engineer",
+   "issue": 12,
    "status": "open",
-   "issue": 12
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-D-003",
-   "statement": "Battery discharge curve and power ceiling conflict.",
-   "consequence": "Load dropped at outage",
-   "treatment": "Supplier confirmation",
-   "owner_role": "Battery supplier",
-   "owner_name": null,
+   "title": "Battery discharge curve and power ceiling conflict",
+   "cause_and_effect": "Load dropped at outage",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Supplier confirmation",
+   "owner_role": "battery supplier",
+   "issue": 14,
    "status": "open",
-   "issue": 14
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   },
   {
    "id": "RSK-D-004",
-   "statement": "Lithium-ion battery shares a volume with IT.",
-   "consequence": "Gas and fire hazard",
-   "treatment": "Separate vented compartment or no lithium-ion",
-   "owner_role": "Fire engineer",
-   "owner_name": null,
+   "title": "Lithium-ion battery shares a volume with IT",
+   "cause_and_effect": "Gas and fire hazard",
    "likelihood": "not rated",
-   "severity": "not rated",
+   "consequence": "not rated",
+   "treatment": "Separate vented compartment or no lithium-ion",
+   "owner_role": "fire engineer",
+   "issue": 14,
    "status": "open",
-   "issue": 14
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
   }
  ]
 }
