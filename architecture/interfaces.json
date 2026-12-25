@@ -234,7 +234,7 @@
    "owner_role": "licensed electrical engineer",
    "issue": 14,
    "failure_response": "Losing this supply removes the IT load (SA-07), even while the utility still feeds it; the limiter de-energizes to trip and does not depend on this supply to act",
-   "compatibility": "Battery-backed through generator start and transfer, and separate from the supply to controls unless a safety review accepts sharing; load in kW and ride-through time are open",
+   "compatibility": "Battery-backed through generator start and transfer, and separate from the supply to controls unless a safety review accepts sharing; proposed, unreviewed: 3.2 kW (1.4 to 7.9) and 180 s for the compact edge. Moving air does not remove heat: without stored cooling for the same time, IT load must drop at once",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
@@ -243,7 +243,36 @@
    ],
    "must_match": {
     "cooling_load_kw": null,
-    "ride_through_s": null
+    "ride_through_s": null,
+    "stored_cooling_l": null
+   }
+  },
+  {
+   "id": "IF-ELEC-07",
+   "rev": 1,
+   "name": "Uninterrupted supply to coolant distribution pumps",
+   "provider": "CMP-POWER-DIST",
+   "consumer": "CMP-CDU",
+   "medium": "electrical supply",
+   "states": [
+    "isolated",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Losing this supply removes the IT load (SA-07), even while the utility still feeds it; the limiter de-energizes to trip and does not depend on this supply to act",
+   "compatibility": "As IF-ELEC-06, for liquid-cooled variants. Pump load, ride-through and stored cooling are open",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "cooling_load_kw": null,
+    "ride_through_s": null,
+    "stored_cooling_l": null
    }
   },
   {
