@@ -53,15 +53,15 @@
   },
   {
    "id": "RSK-B-005",
-   "title": "Module over its limit in hot weather",
-   "cause_and_effect": "At 32.4 kW IT, the assumed cooling overhead takes a 40 kW module over its limit above about 29 Cel.",
+   "title": "Supply path too small for three nodes with reserve",
+   "cause_and_effect": "Peak supply load is estimated at 55 kW against a 60 kW path, so a third node at full power uses the reserve.",
    "likelihood": "medium",
    "consequence": "high",
-   "treatment": "Run two nodes and keep the third as a spare until #12 and #17 give data.",
+   "treatment": "Run two nodes and hold the third as a spare until the path is at least 66 kW or a reviewed load schedule shows otherwise.",
    "owner_role": "Electrical lead",
    "issue": 25,
    "status": "open",
-   "reentry_or_close": "Close when a reviewed load schedule covers the design temperature."
+   "reentry_or_close": "Close when #12 gives a reviewed schedule that includes battery recharge."
   },
   {
    "id": "RSK-B-006",
@@ -69,7 +69,7 @@
    "cause_and_effect": "With three replicas on three nodes, losing one leaves nowhere for the third copy.",
    "likelihood": "medium",
    "consequence": "high",
-   "treatment": "Add a separate storage node or accept a stated repair time.",
+   "treatment": "Proposed: a separate fourth storage node. Otherwise a maximum repair time and an off-site copy.",
    "owner_role": "SRE lead",
    "issue": 46,
    "status": "open",

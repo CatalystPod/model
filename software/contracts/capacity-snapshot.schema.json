@@ -30,5 +30,7 @@
     "type": "object", "additionalProperties": false,
     "required": ["limit_w", "used_w", "reserve_w", "observed_at", "quality"],
     "properties": {"limit_w": {"type": "number"}, "used_w": {"type": "number", "description": "Larger of measured draw and reserved peak"},
-                   "reserve_w": {"type": "number"}, "observed_at": {"type": "string"}, "quality": {"enum": ["GOOD", "UNCERTAIN", "BAD"]}}}}}
+                   "reserve_w": {"type": "number"},
+                   "base_w": {"type": "number", "minimum": 0, "description": "Part of used_w that never clears, such as network and storage. Zero if absent."},
+                   "observed_at": {"type": "string"}, "quality": {"enum": ["GOOD", "UNCERTAIN", "BAD"]}}}}}
 }

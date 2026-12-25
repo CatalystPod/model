@@ -1,4 +1,4 @@
-"""Placement and scheduling checks repeated on the programme study case (40 kW module)."""
+"""Placement and scheduling checks repeated on the programme study case (40 kW IT ceiling)."""
 import copy
 
 from cpref.common import ROOT, load, merge
@@ -12,36 +12,43 @@ G, A = CASE["given"], CASE["assumed"]
 BASE_KW = round(G["it_peak_kw"] - G["nodes"] * A["node_kw"], 3)
 
 
+PEAK_SUPPLY_KW = G["supply_overhead_factor"] * G["supply_base_kw"]
+FACTOR = PEAK_SUPPLY_KW / G["it_peak_kw"]          # supply kW per IT kW at the hottest design hour
+
+
+def it_limits(path_kw):
+    """IT watts allowed by the supply path and by the IT ceiling, before reserve."""
+    return path_kw / FACTOR, G["it_ceiling_kw"]
+
+
 def power_table():
-    """IT power against what the module can carry, by outdoor temperature."""
     rows = []
-    for c in (10, 20, 25, 30, 35, 40, 45):
-        limit = G["module_kw"] / (1 + scheduling.overhead(c))
-        with_reserve = limit * (1 - scheduling.S["reserve_fraction"])
-        rows.append({"outdoor_c": c, "module_kw_at_it_peak": round(G["it_peak_kw"] * (1 + scheduling.overhead(c)), 2),
-                     "it_limit_kw": round(limit, 2), "it_limit_after_reserve_kw": round(with_reserve, 2),
-                     "nodes_at_full_power": min(G["nodes"], int((limit - BASE_KW) // A["node_kw"])),
-                     "nodes_after_reserve": min(G["nodes"], int((with_reserve - BASE_KW) // A["node_kw"]))})
+    for path in (G["supply_path_kw"], G["supply_path_alternative_kw"]):
+        for reserve in (0, 0.1, 1 - 1 / 1.2):           # the last is a 20 percent margin over peak
+            room = min(it_limits(path)) * (1 - reserve)
+            rows.append({"path_kw": path, "reserve_fraction": round(reserve, 3), "it_limit_kw": round(room, 2),
+                         "nodes_at_full_power": min(G["nodes"], int((room - BASE_KW + 1e-9) // A["node_kw"]))})
     return rows
 
 
-def placement(replicas, held=0, outdoor_c=25):
+def placement(replicas, path_kw, held=0):
     snap = copy.deepcopy(B4["snapshot"])
-    limit = round(1000 * G["module_kw"] / (1 + scheduling.overhead(outdoor_c)))
     seen = {"observed_at": snap["headroom"]["thermal"]["loop-1"]["observed_at"], "quality": "GOOD"}
-    room = {"limit_w": limit, "used_w": round(1000 * BASE_KW), "reserve_w": round(limit * scheduling.S["reserve_fraction"]), **seen}
-    snap["headroom"] = {"electrical": {"module": room}, "thermal": {"loop-1": dict(room)}}
+    supply, ceiling = [{"limit_w": round(1000 * x), "used_w": round(1000 * BASE_KW), "base_w": round(1000 * BASE_KW), "reserve_w": round(1000 * x * A["reserve_fraction"]), **seen}
+                       for x in it_limits(path_kw)]
+    snap["headroom"] = {"electrical": {"module": supply}, "thermal": {"loop-1": ceiling}}
     snap["nodes"] = [{**n, "circuit": "module", "state": "HELD" if i < held else "IN_SERVICE"}
                      for i, n in enumerate(n for n in snap["nodes"] if n["accelerators_total"])]
     got = decide(merge(B4["requests"]["batch"], {"replicas": replicas}), snap, B4["now"])
-    return {"nodes_asked": replicas, "nodes_held": held, "decision": got["decision"], "reasons": got["reasons"]}
+    return {"path_kw": path_kw, "nodes_asked": replicas, "nodes_held": held, "decision": got["decision"], "reasons": got["reasons"]}
 
 
 def schedules():
     """Same jobs, hours and traces as G3, but every job needs one whole node."""
     fx = copy.deepcopy(scheduling.FX)
-    fx["site"].update(electrical_limit_kw=G["module_kw"], contingency_limit_kw=G["module_kw"] * A["contingency_share"], base_it_kw=BASE_KW,
-                      cooling_kw_at_20c=A["cooling_it_kw_at_20c"], cooling_derate_kw_per_c=A["cooling_derate_kw_per_c"])
+    path = G["supply_path_kw"]
+    fx["site"].update(electrical_limit_kw=path, contingency_limit_kw=path, base_it_kw=BASE_KW, reserve_fraction=A["reserve_fraction"],
+                      overhead_base=FACTOR - 1, overhead_per_c_over_10=0, cooling_kw_at_20c=G["it_ceiling_kw"], cooling_derate_kw_per_c=0)
     for j in fx["jobs"]:
         j["kw"] = A["node_kw"]
     keep = scheduling.FX, scheduling.S
@@ -54,8 +61,8 @@ def schedules():
 
 
 def run():
-    return {"claim_basis": "SYNTHETIC", "given": G, "assumed": A, "other_it_kw": BASE_KW, "power": power_table(),
-            "placement": [placement(3), placement(2), placement(2, held=1), placement(2, held=2)],
+    return {"claim_basis": "SYNTHETIC", "given": G, "assumed": A, "other_it_kw": BASE_KW, "peak_supply_kw": round(PEAK_SUPPLY_KW, 1), "power": power_table(),
+            "placement": [placement(3, 60), placement(3, 66), placement(2, 60), placement(2, 60, held=1), placement(2, 60, held=2)],
             "scheduling": schedules(),
             "storage": {"replicas": A["storage_replicas"], "nodes_left_after_one_loss": G["nodes"] - 1,
                         "can_restore_full_replication": G["nodes"] - 1 >= A["storage_replicas"]}}

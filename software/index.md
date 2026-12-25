@@ -128,7 +128,7 @@ No endpoint writes to plant equipment.
 
 ## Study case
 
-[study-case.md](study-case.md) repeats the placement and scheduling checks for the programme's 40 kW module.
+[study-case.md](study-case.md) repeats the placement and scheduling checks for the programme's 40 kW IT case.
 
 ## Running the checks
 

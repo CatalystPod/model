@@ -82,7 +82,7 @@ def _idle(snap, now):
                  accelerators_free=n["accelerators_total"], scratch_free_gb=float("inf"))
     for kind in snap["headroom"].values():
         for d in kind.values():
-            d.update(used_w=0, observed_at=now, quality="GOOD")
+            d.update(used_w=d.get("base_w", 0), observed_at=now, quality="GOOD")
     return snap
 
 

@@ -25,6 +25,7 @@ The #8 draft numbers zones differently. **The same number means different things
 | IF-DATA-04 | [B3](B3.md) |
 | IF-DATA-06 | [B1](B1.md) |
 | IF-DATA-07 | [G1](../automation/G1.md) |
+| IF-CTRL-01 | None. Revision 2 (draft) is reserved, disabled and carries nothing. Enabling it needs a reviewed decision in #6, #8 and #47. |
 
 Requirements are in the [B](../requirements/ledger/B.json) and [G](../requirements/ledger/G.json) ledgers. Risks are in the [B](../risk-register/B.json) and [G](../risk-register/G.json) registers. A model result is recorded as analysis. Every test is still planned.
 
@@ -49,7 +50,6 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 
 | Topic | Here | Other draft | Needs |
 |---|---|---|---|
-| Interface IF-CTRL-01 | No path from the site platform to plant controllers | The #6 draft lists one, `SITE-PLATFORM > FACILITY-CTRL` | #6 to define it. **Nothing here implements it.** |
 | Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | A signature field and key custody. This is a gap in [B1](B1.md). |
 | Where approval happens | The G1 gate runs on the site platform and records agreement only | #8 has a local authorisation broker in Z2 | #8 to say whether one replaces the other |
 | Where advice runs | At the site or in the fleet | #8 places AI with the fleet | #8 to confirm whether site-hosted advice is allowed |
