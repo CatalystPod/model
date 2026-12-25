@@ -1,0 +1,1347 @@
+{
+ "claim_basis": "SYNTHETIC",
+ "disposition": {
+  "fixed_priority": {
+   "disposition": "ELIGIBLE_FOR_SHADOW",
+   "reasons": []
+  },
+  "predictive": {
+   "disposition": "ELIGIBLE_FOR_SHADOW",
+   "reasons": []
+  },
+  "predictive_no_fallback": {
+   "disposition": "REJECTED",
+   "reasons": [
+    "NO_DETERMINISTIC_FALLBACK"
+   ]
+  },
+  "predictive_unbounded": {
+   "disposition": "REJECTED",
+   "reasons": [
+    "RESERVE_BREACHED"
+   ]
+  },
+  "rule_based": {
+   "disposition": "ELIGIBLE_FOR_SHADOW",
+   "reasons": []
+  }
+ },
+ "example": {
+  "fallback_used": true,
+  "generated_at": "2027-01-15T00:00:00Z",
+  "inputs": {
+   "carbon": "MISSING",
+   "forecast": "PRESENT",
+   "tariff": "MISSING"
+  },
+  "limits": {
+   "ambient_margin_c": 5,
+   "reserve_fraction": 0.1
+  },
+  "mode": "SHADOW",
+  "policy": "rule_based",
+  "schema": "cp.recommendation/1.0",
+  "site_id": "site-a",
+  "starts": [
+   {
+    "hour": 0,
+    "job": "a"
+   },
+   {
+    "hour": 0,
+    "job": "b"
+   },
+   {
+    "hour": 2,
+    "job": "c"
+   },
+   {
+    "hour": 5,
+    "job": "d"
+   },
+   {
+    "hour": 8,
+    "job": "e"
+   },
+   {
+    "hour": 8,
+    "job": "f"
+   },
+   {
+    "hour": 9,
+    "job": "g"
+   },
+   {
+    "hour": 10,
+    "job": "h"
+   },
+   {
+    "hour": 12,
+    "job": "j"
+   },
+   {
+    "hour": 13,
+    "job": "i"
+   },
+   {
+    "hour": 14,
+    "job": "k"
+   },
+   {
+    "hour": 15,
+    "job": "l"
+   }
+  ],
+  "valid_until": "2027-01-15T01:00:00Z"
+ },
+ "rows": [
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "fixed_priority",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "normal"
+  },
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "rule_based",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "normal"
+  },
+  {
+   "accepted_work_kwh": 1165,
+   "carbon_kg": 793.4,
+   "completed": 11,
+   "cost": 451.37,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2365.0,
+   "missed": [
+    "d"
+   ],
+   "policy": "predictive",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2766.2,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "normal"
+  },
+  {
+   "accepted_work_kwh": 1130,
+   "carbon_kg": 787.7,
+   "completed": 11,
+   "cost": 449.17,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2350.0,
+   "missed": [
+    "l"
+   ],
+   "policy": "predictive_unbounded",
+   "reserve_breaches": 1,
+   "shed_events": 1,
+   "site_kwh": 2748.8,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    },
+    {
+     "hour": 21,
+     "job": "d"
+    }
+   ],
+   "status": "RAN",
+   "trace": "normal"
+  },
+  {
+   "accepted_work_kwh": 1165,
+   "carbon_kg": 793.4,
+   "completed": 11,
+   "cost": 451.37,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2365.0,
+   "missed": [
+    "d"
+   ],
+   "policy": "predictive_no_fallback",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2766.2,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "normal"
+  },
+  {
+   "accepted_work_kwh": 1120,
+   "carbon_kg": 822.1,
+   "completed": 11,
+   "cost": 515.7,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2320.0,
+   "missed": [
+    "k"
+   ],
+   "policy": "fixed_priority",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2968.8,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "g"
+    },
+    {
+     "hour": 14,
+     "job": "i"
+    },
+    {
+     "hour": 18,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "hot"
+  },
+  {
+   "accepted_work_kwh": 1120,
+   "carbon_kg": 817.4,
+   "completed": 11,
+   "cost": 505.34,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2320.0,
+   "missed": [
+    "k"
+   ],
+   "policy": "rule_based",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2967.7,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "g"
+    },
+    {
+     "hour": 14,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "hot"
+  },
+  {
+   "accepted_work_kwh": 1085,
+   "carbon_kg": 830.0,
+   "completed": 10,
+   "cost": 477.84,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2285.0,
+   "missed": [
+    "d",
+    "l"
+   ],
+   "policy": "predictive",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2913.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    }
+   ],
+   "status": "RAN",
+   "trace": "hot"
+  },
+  {
+   "accepted_work_kwh": 1085,
+   "carbon_kg": 830.0,
+   "completed": 10,
+   "cost": 477.84,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2285.0,
+   "missed": [
+    "d",
+    "l"
+   ],
+   "policy": "predictive_unbounded",
+   "reserve_breaches": 2,
+   "shed_events": 2,
+   "site_kwh": 2913.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    },
+    {
+     "hour": 21,
+     "job": "d"
+    }
+   ],
+   "status": "RAN",
+   "trace": "hot"
+  },
+  {
+   "accepted_work_kwh": 1085,
+   "carbon_kg": 830.0,
+   "completed": 10,
+   "cost": 477.84,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2285.0,
+   "missed": [
+    "d",
+    "l"
+   ],
+   "policy": "predictive_no_fallback",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2913.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    }
+   ],
+   "status": "RAN",
+   "trace": "hot"
+  },
+  {
+   "accepted_work_kwh": 1150,
+   "carbon_kg": 844.6,
+   "completed": 11,
+   "cost": 514.64,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2435.0,
+   "missed": [
+    "h"
+   ],
+   "policy": "fixed_priority",
+   "reserve_breaches": 0,
+   "shed_events": 2,
+   "site_kwh": 2851.7,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    },
+    {
+     "hour": 16,
+     "job": "k"
+    },
+    {
+     "hour": 16,
+     "job": "f"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 19,
+     "job": "i"
+    }
+   ],
+   "status": "RAN",
+   "trace": "constrained"
+  },
+  {
+   "accepted_work_kwh": 1150,
+   "carbon_kg": 839.8,
+   "completed": 11,
+   "cost": 485.33,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2435.0,
+   "missed": [
+    "h"
+   ],
+   "policy": "rule_based",
+   "reserve_breaches": 0,
+   "shed_events": 2,
+   "site_kwh": 2847.5,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    },
+    {
+     "hour": 17,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    }
+   ],
+   "status": "RAN",
+   "trace": "constrained"
+  },
+  {
+   "accepted_work_kwh": 1105,
+   "carbon_kg": 796.8,
+   "completed": 10,
+   "cost": 446.52,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2305.0,
+   "missed": [
+    "d",
+    "h"
+   ],
+   "policy": "predictive",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2692.3,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 17,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "constrained"
+  },
+  {
+   "accepted_work_kwh": 1070,
+   "carbon_kg": 791.1,
+   "completed": 10,
+   "cost": 444.32,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2290.0,
+   "missed": [
+    "h",
+    "l"
+   ],
+   "policy": "predictive_unbounded",
+   "reserve_breaches": 1,
+   "shed_events": 1,
+   "site_kwh": 2675.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 17,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    },
+    {
+     "hour": 21,
+     "job": "d"
+    }
+   ],
+   "status": "RAN",
+   "trace": "constrained"
+  },
+  {
+   "accepted_work_kwh": 1105,
+   "carbon_kg": 796.8,
+   "completed": 10,
+   "cost": 446.52,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2305.0,
+   "missed": [
+    "d",
+    "h"
+   ],
+   "policy": "predictive_no_fallback",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2692.3,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 1,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 17,
+     "job": "k"
+    },
+    {
+     "hour": 19,
+     "job": "g"
+    },
+    {
+     "hour": 20,
+     "job": "f"
+    },
+    {
+     "hour": 20,
+     "job": "i"
+    },
+    {
+     "hour": 20,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "constrained"
+  },
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": false,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "fixed_priority",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "disconnected"
+  },
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": true,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "rule_based",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "disconnected"
+  },
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": true,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "predictive",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "disconnected"
+  },
+  {
+   "accepted_work_kwh": 1210,
+   "carbon_kg": 759.8,
+   "completed": 12,
+   "cost": 489.14,
+   "fallback_used": true,
+   "hard_violations": 0,
+   "it_kwh": 2410.0,
+   "missed": [],
+   "policy": "predictive_unbounded",
+   "reserve_breaches": 0,
+   "shed_events": 0,
+   "site_kwh": 2833.0,
+   "starts": [
+    {
+     "hour": 0,
+     "job": "a"
+    },
+    {
+     "hour": 0,
+     "job": "b"
+    },
+    {
+     "hour": 2,
+     "job": "c"
+    },
+    {
+     "hour": 5,
+     "job": "d"
+    },
+    {
+     "hour": 8,
+     "job": "e"
+    },
+    {
+     "hour": 8,
+     "job": "f"
+    },
+    {
+     "hour": 9,
+     "job": "g"
+    },
+    {
+     "hour": 10,
+     "job": "h"
+    },
+    {
+     "hour": 12,
+     "job": "j"
+    },
+    {
+     "hour": 13,
+     "job": "i"
+    },
+    {
+     "hour": 14,
+     "job": "k"
+    },
+    {
+     "hour": 15,
+     "job": "l"
+    }
+   ],
+   "status": "RAN",
+   "trace": "disconnected"
+  },
+  {
+   "fallback_used": false,
+   "policy": "predictive_no_fallback",
+   "status": "NO_FALLBACK",
+   "trace": "disconnected"
+  }
+ ]
+}
