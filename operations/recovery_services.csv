@@ -1,0 +1,12 @@
+id,service,zone,depends_on,max_data_loss,target_restore_h,restore_low_h,restore_base_h,restore_high_h,backup,credential_needed,owner
+RS-01,Independent protection check,Z0,none,No data restore; configuration sheet,1,0.5,1,2,Printed settings and wiring in the vault,none,Functional safety engineer
+RS-02,Clean administration laptop and vault access,Z6,RS-01,None,2,1,2,4,Sealed spare laptop with verified image,Two custodians,OT security
+RS-03,Identity and authorisation broker,Z2,RS-02,Last credential change,4,1,2,6,Offline encrypted copy; sealed emergency credential,Vault key share,OT security
+RS-04,Site controller program,Z1,RS-02,None: approved release,6,2,3,8,Signed project in the vault,Release signing check; attended load,Controls engineer
+RS-05,Asset and configuration inventory,Z2,RS-03,24 h,6,1,2,4,Daily copy; printed isolation schedule,Local PIC,Site operations
+RS-06,Alarm server and local display,Z2,RS-04;RS-05,24 h of settings,8,1,2,5,Daily copy,Local PIC,Site operations
+RS-07,Management network and BMC credentials,Z3,RS-05;RS-06,None: re-issued,12,2,4,10,Configuration copy; no old passwords reused,New per-device credentials,Platform operations
+RS-08,Platform control and storage metadata,Z5,RS-07,1 h,24,4,8,24,Hourly copy to separate storage; daily offline copy,Storage key share,Platform operations
+RS-09,Historian and audit log,Z2,RS-06,"15 min, buffered at source",24,1,3,8,Copy outside the site,Read-only account,OT security
+RS-10,Fleet link,Z7,RS-08,Buffered telemetry,24,1,2,4,Configuration copy,New gateway certificate,Fleet operations
+RS-11,Tenant workload,Z4,RS-08,Set by tenant contract,24,1,4,12,Tenant's own backup,Tenant,Tenant
