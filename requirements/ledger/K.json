@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links are empty because subsea and orbital hazards are not yet in the safety register.",
+ "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links use the draft land register by type of harm only. Its severities, safeguards and assumptions about people do not carry over. REQ-K2-001 names none: hull collapse under outside pressure is not in the register.",
  "records": [
   {
    "type": "requirement",
@@ -138,7 +138,7 @@
   {
    "type": "requirement",
    "id": "REQ-K4-001",
-   "rev": 1,
+   "rev": 2,
    "title": "Trips act without compute, network or shore",
    "statement": "Each protective trip shall act with the compute, management network and shore link absent.",
    "rationale": "See subsea/K4.md. Checked at K4 A1.",
@@ -152,7 +152,11 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-17",
+    "HZ-25",
+    "HZ-26"
+   ],
    "components": [
     "CMP-PROTECTIVE-DEVICE"
    ],
@@ -171,7 +175,7 @@
   {
    "type": "requirement",
    "id": "REQ-K4-002",
-   "rev": 1,
+   "rev": 2,
    "title": "No remote clearing of a lock-out",
    "statement": "A lock-out shall not be cleared by any remote command.",
    "rationale": "See shared/remote-reenergisation.md. Checked at K4 A1.",
@@ -185,7 +189,10 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-06",
+    "HZ-17"
+   ],
    "components": [
     "CMP-PROTECTIVE-DEVICE"
    ],
@@ -204,7 +211,7 @@
   {
    "type": "requirement",
    "id": "REQ-K4-003",
-   "rev": 1,
+   "rev": 2,
    "title": "Queued commands discarded at link loss",
    "statement": "Queued commands shall be discarded when the link is lost.",
    "rationale": "See subsea/K4.md. Checked at K4 A1.",
@@ -218,7 +225,10 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-06",
+    "HZ-31"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -237,7 +247,7 @@
   {
    "type": "requirement",
    "id": "REQ-K4-004",
-   "rev": 1,
+   "rev": 2,
    "title": "Remote re-closing is limited",
    "statement": "Remote re-closing after a non-locked undervoltage trip shall be limited in number.",
    "rationale": "See shared/remote-reenergisation.md. Checked at K4 A1.",
@@ -251,7 +261,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-06"
+   ],
    "components": [
     "CMP-PROTECTIVE-DEVICE"
    ],
@@ -266,6 +278,46 @@
     "conditions": "One undervoltage event, permissive true, area confirmed clear"
    },
    "method": "test"
+  },
+  {
+   "type": "change",
+   "id": "CHG-K4-001",
+   "subject": "REQ-K4-001",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
+  },
+  {
+   "type": "change",
+   "id": "CHG-K4-002",
+   "subject": "REQ-K4-002",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
+  },
+  {
+   "type": "change",
+   "id": "CHG-K4-003",
+   "subject": "REQ-K4-003",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
+  },
+  {
+   "type": "change",
+   "id": "CHG-K4-004",
+   "subject": "REQ-K4-004",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
   }
  ]
 }

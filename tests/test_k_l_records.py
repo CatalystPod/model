@@ -41,6 +41,7 @@ class Records(unittest.TestCase):
     def test_requirements(self):
         for e in AREAS:
             reqs = json.loads((ROOT/"requirements/ledger"/(e + ".json")).read_text())["records"]
+            reqs = [r for r in reqs if r["type"] == "requirement"]
             self.assertEqual(len({r["id"] for r in reqs}), len(reqs))
             for r in reqs:
                 self.assertRegex(r["id"], r"^REQ-%s\d-\d{3}$" % e)
