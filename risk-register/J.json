@@ -18,7 +18,7 @@
   {
    "id": "RSK-J-002",
    "title": "Heat rise after cooling loss is too fast",
-   "cause_and_effect": "Preliminary #17: about 30 s from 24 to 30 degC inlet for an air-cooled GPU module",
+   "cause_and_effect": "Preliminary #17: about 30 s from 24 to 30 degC inlet for a larger air-cooled GPU module (about 94 kW IT); not calculated for the compact edge",
    "likelihood": "high",
    "consequence": "high",
    "treatment": "Independent temperature trip; transient model",
