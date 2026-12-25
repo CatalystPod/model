@@ -165,7 +165,7 @@
    "status": "proposed",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": ["HZ-25", "HZ-26", "HZ-31"],
    "components": [
     "CMP-FIRE-PANEL",
     "CMP-PROTECTIVE-DEVICE",
@@ -210,7 +210,7 @@
    "depends_on": [
     "REQ-A4-001@1"
    ],
-   "hazards": [],
+   "hazards": ["HZ-05", "HZ-14", "HZ-24"],
    "components": [
     "CMP-CDU",
     "CMP-SERVER",
@@ -285,7 +285,7 @@
    "depends_on": [
     "REQ-A4-001@1"
    ],
-   "hazards": [],
+   "hazards": ["HZ-08", "HZ-14", "HZ-17", "HZ-25", "HZ-26"],
    "components": [
     "CMP-EMERGENCY-SWITCH",
     "CMP-BATTERY-TRIP",

@@ -96,7 +96,7 @@
    "status": "proposed",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": ["HZ-01", "HZ-07", "HZ-11", "HZ-22", "HZ-30"],
    "components": [
     "CMP-SITE-WORKS",
     "CMP-POWER-ENTRY"
@@ -135,7 +135,7 @@
     "REQ-A4-001@1",
     "REQ-J1-002@1"
    ],
-   "hazards": [],
+   "hazards": ["HZ-25"],
    "components": [
     "CMP-AIR-COOLING",
     "CMP-SERVER",
