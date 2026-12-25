@@ -50,6 +50,18 @@
    "issue": 19,
    "status": "open",
    "reentry_or_close": "Close when #8 is reviewed and tested."
+  },
+  {
+   "id": "RSK-G-005",
+   "title": "Agent request reaches a controller without a person",
+   "cause_and_effect": "The draft conduits in #8 let a fleet service request less load, and the local broker may pass it on while the site is unattended.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Require a named person as the origin of every request the broker passes to a controller.",
+   "owner_role": "OT security lead",
+   "issue": 19,
+   "status": "open",
+   "reentry_or_close": "Close when #8 is changed and a negative case shows the refusal."
   }
  ]
 }

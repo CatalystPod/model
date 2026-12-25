@@ -1,6 +1,6 @@
 # Alignment with other packages
 
-Compared on 2026-12-25 with **unreviewed drafts** described by the sessions working on [#5](https://github.com/CatalystPod/model/issues/5), [#6](https://github.com/CatalystPod/model/issues/6), [#7](https://github.com/CatalystPod/model/issues/7), [#8](https://github.com/CatalystPod/model/issues/8) and [#20](https://github.com/CatalystPod/model/issues/20). Only summaries were available, not the files. Nothing here counts as a reviewed input.
+Compared on 2026-12-25 with **unreviewed drafts** described by the sessions working on [#5](https://github.com/CatalystPod/model/issues/5), [#6](https://github.com/CatalystPod/model/issues/6), [#7](https://github.com/CatalystPod/model/issues/7), [#8](https://github.com/CatalystPod/model/issues/8) and [#20](https://github.com/CatalystPod/model/issues/20). The drafts in [#79](https://github.com/CatalystPod/model/pull/79), [#81](https://github.com/CatalystPod/model/pull/81), [#87](https://github.com/CatalystPod/model/pull/87) and [#90](https://github.com/CatalystPod/model/pull/90) were then read in full. The others are known here only from summaries. Nothing here counts as a reviewed input.
 
 ## Zone names
 
@@ -56,6 +56,8 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 
 | Topic | Here | Other draft | Needs |
 |---|---|---|---|
+| **AI path to the plant** | None. An agent's proposal ends as a record. | [#81](https://github.com/CatalystPod/model/pull/81) lets `fleet-service` in Z8, the zone that holds the AI agents, request less load (C10). The DMZ forwards it (C11), and the broker may pass it to the controller with nobody on site (C18). No conduit requires a person to have made or accepted it. | #8 to require a named person as the origin of anything the broker passes to Z1, or to exclude `fleet-service`. Load reduction is the safe direction, but it is still an effect that no person chose. |
+| **Route for site and fleet sync** | B1 runs between the site platform and the fleet | [#81](https://github.com/CatalystPod/model/pull/81) has no conduit for it. Only signed images may go from the DMZ to the platform, and nothing may leave it. | #8 to add two: site facts outward, and signed fleet intent inward. Until then **B1 has no permitted route**, and an agent in the fleet cannot reach the G1 gate. |
 | Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | Algorithm and key lifetimes from the security owner. This is a gap in [B1](B1.md). |
 | Long outages | Outbox sized for 14 days | #58 uses 90 days as a placeholder | Event and link rates for [#58](https://github.com/CatalystPod/model/issues/58) |
 | Remote commands to unattended sites | None exist | #58 and #63 want a signed command for restart, permitted re-closing and leaving safe mode | A safety decision. The #5 draft forbids remote re-closing and reset. **B1 must not carry these commands.** |
