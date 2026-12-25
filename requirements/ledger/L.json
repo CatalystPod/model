@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links are empty because subsea and orbital hazards are not yet in the safety register.",
+ "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links use the draft land register by type of harm only. Its severities, safeguards and assumptions about people do not carry over. REQ-L4-001 names none, because the land register does not cover latch-up. See HZO-01 in space/hazards.csv.",
  "records": [
   {
    "type": "requirement",
@@ -139,7 +139,7 @@
   {
    "type": "requirement",
    "id": "REQ-L5-001",
-   "rev": 1,
+   "rev": 2,
    "title": "Invalid commands never run",
    "statement": "The payload shall reject any command that is stale, replayed, early, forged, addressed elsewhere, or received with unknown time.",
    "rationale": "See space/L5.md. Checked at Q2.",
@@ -153,7 +153,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-SERVER"
    ],
@@ -238,7 +240,7 @@
   {
    "type": "requirement",
    "id": "REQ-L5-004",
-   "rev": 1,
+   "rev": 2,
    "title": "Payload cannot command the bus",
    "statement": "The payload shall have no command path to the bus.",
    "rationale": "See space/interfaces.md. Checked at Q2.",
@@ -252,7 +254,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-SERVER"
    ],
@@ -267,6 +271,26 @@
     "conditions": "Hostile payload assumed"
    },
    "method": "test"
+  },
+  {
+   "type": "change",
+   "id": "CHG-L5-001",
+   "subject": "REQ-L5-001",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
+  },
+  {
+   "type": "change",
+   "id": "CHG-L5-004",
+   "subject": "REQ-L5-004",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Linked to the draft hazard register. Statement and acceptance unchanged",
+   "impacted": []
   }
  ]
 }

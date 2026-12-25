@@ -1,0 +1,7 @@
+id,hazard,people_exposed,energy_or_cause,severity,specialist_needed,blocks,related,status
+HZS-01,Hull collapse or sudden flooding under outside pressure,"Vessel, ROV, diving and recovery crews nearby",Outside water pressure,not assessed,Pressure hull engineer; diving and ROV operations,Any subsea trial,REQ-K2-001; KR-03,"draft, not reviewed"
+HZS-02,"Recovered module opened while pressurised, energised or holding gas",Recovery and workshop crews,"Trapped pressure, stored charge, battery gas",not assessed,Pressure equipment and electrical safety,Any recovery to deck,KR-05,"draft, not reviewed"
+HZS-03,Voltage in the water near a faulted unit or cable,"Divers, swimmers, cable crews",Fault current in seawater,not assessed,Marine electrical safety; diving operations,Any energised trial and any remote re-closing,REQ-K4-002; REQ-K4-004,"draft, not reviewed"
+HZS-04,"Dropped, swinging or snagged load during lift or splash-zone transit","Deck, ROV and diving crews","Suspended mass, sea state",not assessed,Naval architect; lifting operations,Any lift,KR-11,"draft, not reviewed"
+HZS-05,Battery failure inside a sealed or pressurised hull,Recovery and workshop crews,Heat and gas with no vent path,not assessed,Battery specialist; pressure hull engineer,Any module containing a battery,KR-05,"draft, not reviewed"
+HZS-06,Remote re-energising while people are near,"Divers, vessel and cable crews",Shore supply,not assessed,Safety engineer; diving operations,Any remote re-closing,REQ-K4-004; KR-14,"draft, not reviewed"
