@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "A board that contains its own assembly.",
+  "expect": [
+    "CYCLE"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "contains", "from": "cp:rev:SYN-PCB-AGG/B", "to": "cp:rev:SYN-GW/A", "quantity": {"value": 1, "unit": "{count}"}}
+  ]
+}

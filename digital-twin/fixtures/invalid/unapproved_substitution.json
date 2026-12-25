@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Second-source sensor installed with no approval reference.",
+  "expect": [
+    "UNAPPROVED_SUBSTITUTION"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:ser:u-rtdx-1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "kind": "sensor", "manufacturer": "Other Synthetic Co", "serial_number": "RX-1"},
+    {"record": "edge", "id": "e:io-u-rtdx-1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "instance_of", "from": "cp:ser:u-rtdx-1", "to": "cp:rev:SYN-RTDX/A"},
+    {"record": "edge", "id": "e:x0", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "substitutes", "from": "cp:rev:SYN-RTDX/A", "to": "cp:rev:SYN-RTD/A"},
+    {"record": "edge", "id": "e:in-rtd-2", "version": 2, "recorded_at": "2027-05-01T00:00:00Z", "type": "installed_at", "from": "cp:ser:u-rtd-2", "to": "cp:pos:s01.c01.cool.tt101", "valid_from": "2027-03-01T10:12:00Z", "valid_to": "2027-05-01T00:00:00Z"},
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "installed_at", "from": "cp:ser:u-rtdx-1", "to": "cp:pos:s01.c01.cool.tt101", "valid_from": "2027-05-01T00:00:00Z"}
+  ]
+}

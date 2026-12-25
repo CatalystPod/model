@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Serial number edited in place.",
+  "expect": [
+    "IDENTITY_MUTATED"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:ser:u-rtd-1", "version": 2, "recorded_at": "2027-05-01T00:00:00Z", "kind": "sensor", "manufacturer": "Synthetic Co", "serial_number": "RT-0002"}
+  ]
+}

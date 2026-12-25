@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Removal before installation.",
+  "expect": [
+    "INTERVAL"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "installed_at", "from": "cp:ser:u-rack-1", "to": "cp:pos:s01.c01.it.bay01", "valid_from": "2027-01-02T00:00:00Z", "valid_to": "2027-01-01T00:00:00Z"}
+  ]
+}

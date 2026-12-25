@@ -1,0 +1,6 @@
+jsonschema>=4.20
+# Only for bench/, which also needs kicad-cli and openscad:
+cadquery-ocp==8.0.1.1.0
+pandapower==3.5.6
+scipy==1.18.1
+pybamm==26.12.1.0

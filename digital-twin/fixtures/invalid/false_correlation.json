@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Correlation claimed where the only shared test is not an observation.",
+  "expect": [
+    "FALSE_CORRELATION"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:sim:loop-s2", "version": 2, "recorded_at": "2027-05-01T00:00:00Z", "kind": "simulation", "occurred_at": "2027-01-05T00:00:00Z", "evidence_class": "simulated", "correlation": "correlated"}
+  ]
+}

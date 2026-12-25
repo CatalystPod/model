@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Second rack in an occupied bay.",
+  "expect": [
+    "POSITION_OVERLAP"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:ser:u-rack-2", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "kind": "rack", "manufacturer": "Synthetic Co", "serial_number": "RK-0002"},
+    {"record": "edge", "id": "e:io-u-rack-2", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "instance_of", "from": "cp:ser:u-rack-2", "to": "cp:rev:SYN-RACK/A"},
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "installed_at", "from": "cp:ser:u-rack-2", "to": "cp:pos:s01.c01.it.bay02", "valid_from": "2027-05-01T00:00:00Z"}
+  ]
+}
