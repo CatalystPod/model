@@ -1,0 +1,11 @@
+  Compute, memory, storage                   allocation   8.0 kg  +30%   10.4 kg
+  Payload power conversion                   allocation   3.0 kg  +25%    3.8 kg
+  Enclosure and spot shielding               allocation   5.0 kg  +30%    6.5 kg
+  Solar array share, 1500 W at 60 W/kg       L-E23       25.0 kg  +20%   30.0 kg
+  Battery share, 1200 Wh at 130 Wh/kg pack   L-E24        9.2 kg  +20%   11.0 kg
+  Radiator, 1.5 m2 at 6 kg/m2                allocation   9.0 kg  +30%   11.7 kg
+  Heat pipes and straps                      allocation   2.0 kg  +30%    2.6 kg
+  Harness and mounting                       allocation   3.0 kg  +30%    3.9 kg
+{'cbe': 64.2, 'predicted': 79.9, 'allocated': 95.9}
+{'bias': 90.0, 'random': 79.53, 'total': 169.53, 'margin': 0.53}
+deployed array inertia, 12.5 kg per wing: {1.0: 8.3, 2.0: 33.3, 3.0: 75.0}

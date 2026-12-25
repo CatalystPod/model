@@ -1,0 +1,12 @@
+MEMORY, 64 GB, placeholder rates
+  1e-10 upsets/bit-day:     51.2 raw/day; uncorrectable/day, lower bound: scrub 0.25h 2.2e-09, scrub 1h 8.6e-09, scrub 24h 2.1e-07
+  1e-08 upsets/bit-day:   5120.0 raw/day; uncorrectable/day, lower bound: scrub 0.25h 2.2e-05, scrub 1h 8.6e-05, scrub 24h 2.1e-03
+  1e-07 upsets/bit-day:  51200.0 raw/day; uncorrectable/day, lower bound: scrub 0.25h 2.2e-03, scrub 1h 8.6e-03, scrub 24h 2.1e-01
+HOST INTERRUPTS from L-E15 proton data
+    150 rad/yr: 0.7 per year; outage 0.13 h/yr with watchdog recovery, 8 h/yr if ground must act
+   1383 rad/yr: 6.5 per year; outage 1.20 h/yr with watchdog recovery, 78 h/yr if ground must act
+   2133 rad/yr: 10.1 per year; outage 1.85 h/yr with watchdog recovery, 121 h/yr if ground must act
+DOSE MARGIN, five years: capability / expected (2 or more is a common planning target, not a pass)
+  memory irregularity onset, 2 krad      150 rad/yr -> 2.7, 1383 rad/yr -> 0.3, 2133 rad/yr -> 0.2
+  commercial part, 5 krad                150 rad/yr -> 6.7, 1383 rad/yr -> 0.7, 2133 rad/yr -> 0.5
+  radiation-tolerant part, 100 krad      150 rad/yr -> 133.3, 1383 rad/yr -> 14.5, 2133 rad/yr -> 9.4

@@ -1,0 +1,39 @@
+payload capital $9.48M, annual $2.90M, 1972 kWh/yr
+
+Earth observation filtering: raw 300 GB/day
+  link bought: needs reduction 3.20, achieves 0.68 -> no crossing
+  net against buying contacts $-2.30M/yr (raw contacts cost $0.91M/yr)
+  false-discard rate that erases the saving: no saving to erase; value per dropped GB that erases it: no saving to erase
+  link fixed at 144 GB/day: useful 48 -> 96 GB/day, pays above $164 per useful GB
+  break-even raw volume 1450 GB/day
+
+Delayed science processing: raw 1500 GB/day
+  link bought: needs reduction 0.64, achieves 0.95 -> crossing
+  net against buying contacts $1.44M/yr (raw contacts cost $4.57M/yr)
+  false-discard rate that erases the saving: not reached at $20/GB; value per dropped GB that erases it: $5281
+  link fixed at 144 GB/day: useful 7 -> 74 GB/day, pays above $118 per useful GB
+  break-even raw volume 1002 GB/day
+
+General compute, ground-origin: orbit $1471/kWh, ground $0.74/kWh, ratio 1988
+  launch alone at $7000/kg: $33.26/kWh
+  launch alone at $1500/kg: $7.13/kWh
+  launch alone at $200/kg: $0.95/kWh
+  launch price at which launch alone equals ground facility and energy ($0.32/kWh): $67/kg
+
+SENSITIVITY, Earth observation filtering, net $M/yr against bought contacts
+  raw_gb_day     100: -2.70, 300: -2.30, 1000: -0.90, 1500: 0.10, 3000: 3.10
+  dl_cost_gb     0.5: -2.88, 2: -2.77, 8.3: -2.30, 20: -1.43
+  false_discard  0: -2.29, 0.03: -2.30, 0.1: -2.33
+  value_gb       20: -2.30, 200: -2.50, 2000: -4.45
+  hardware       1e+06: -1.02, 5e+06: -2.30, 1.5e+07: -5.49
+  launch         200: -2.09, 7000: -2.30
+  life           3: -3.61, 5: -2.30, 7: -1.75
+
+SENSITIVITY, Delayed science processing, net $M/yr against bought contacts
+  raw_gb_day     100: -2.61, 300: -2.03, 1000: -0.01, 1500: 1.44, 3000: 5.78
+  dl_cost_gb     0.5: -2.62, 2: -1.84, 8.3: 1.44, 20: 7.53
+  false_discard  0: 1.44, 0.03: 1.43, 0.1: 1.41
+  value_gb       20: 1.44, 200: 1.39, 2000: 0.90
+  hardware       1e+06: 2.72, 5e+06: 1.44, 1.5e+07: -1.75
+  launch         200: 1.65, 7000: 1.44
+  life           3: 0.13, 5: 1.44, 7: 1.99
