@@ -1,0 +1,117 @@
+{
+  "note": "Qualitative logic only. No event has a probability because no qualified data exists for this product.",
+  "trees": {
+    "FT-1A": {
+      "title": "Harm from undetected overheating during network and sensor loss: control and alarms only",
+      "gates": {
+        "TOP": ["AND", "HEAT", "NO_CONTROL_RESPONSE"],
+        "NO_CONTROL_RESPONSE": ["AND", "NO_LOCAL_AUTO", "NO_LOCAL_ALARM", "NO_REMOTE"],
+        "NO_LOCAL_AUTO": ["OR", "SENSORS", "CTRL", "CC_AUX", "CC_CYBER"],
+        "SENSORS": ["OR", "SENSOR_PAIR", "CC_CAL", "CC_ROUTE"],
+        "SENSOR_PAIR": ["AND", "S1", "S2"],
+        "NO_LOCAL_ALARM": ["OR", "SENSORS", "ANNUN", "CC_AUX", "CC_CYBER"],
+        "NO_REMOTE": ["OR", "SENSORS", "WAN", "GATEWAY", "NOC", "CC_AUX", "CC_CYBER"]
+      }
+    },
+    "FT-1B": {
+      "title": "Same event with an independent limiter that shares nothing with control",
+      "extends": "FT-1A",
+      "gates": {
+        "TOP": ["AND", "HEAT", "NO_CONTROL_RESPONSE", "NO_INDEPENDENT"],
+        "NO_INDEPENDENT": ["OR", "I_SENSOR", "I_LOGIC", "I_FINAL", "I_BYPASS"]
+      }
+    },
+    "FT-1C": {
+      "title": "Same event with a limiter that is separate on paper but shares supply, cable route and calibration",
+      "extends": "FT-1A",
+      "gates": {
+        "TOP": ["AND", "HEAT", "NO_CONTROL_RESPONSE", "NO_INDEPENDENT"],
+        "NO_INDEPENDENT": ["OR", "I_SENSOR", "I_LOGIC", "I_FINAL", "I_BYPASS", "CC_AUX", "CC_ROUTE", "CC_CAL"]
+      }
+    },
+    "FT-1D": {
+      "title": "As FT-1A, but one backed-up supply feeds both cooling and controls while IT runs on the utility",
+      "extends": "FT-1A",
+      "gates": {
+        "TOP": ["AND", "OVERHEATING", "NO_CONTROL_RESPONSE"],
+        "OVERHEATING": ["OR", "HEAT", "CC_AUX"]
+      }
+    },
+    "FT-1E": {
+      "title": "As FT-1D, with an independent limiter that shares nothing",
+      "extends": "FT-1B",
+      "gates": {
+        "TOP": ["AND", "OVERHEATING", "NO_CONTROL_RESPONSE", "NO_INDEPENDENT"],
+        "OVERHEATING": ["OR", "HEAT", "CC_AUX"]
+      }
+    },
+    "FT-2": {
+      "title": "Person harmed by a deflagration of battery off-gas in an enclosure",
+      "gates": {
+        "TOP": ["AND", "DEFLAGRATION", "PERSON_EXPOSED"],
+        "DEFLAGRATION": ["AND", "GAS_RELEASE", "IGNITION", "GAS_ACCUMULATES"],
+        "PERSON_EXPOSED": ["OR", "NO_RELIEF", "VENT_TOWARD_PERSON", "DOOR_OPENED"],
+        "GAS_ACCUMULATES": ["OR", "GAS_DETECT", "FAN", "FAN_SUPPLY_TRIPPED", "DAMPERS_SHUT_FOR_AGENT"]
+      }
+    },
+    "FT-3": {
+      "title": "Worker exposed to a live conductor believed isolated",
+      "gates": {
+        "TOP": ["OR", "LIVE_AT_START", "LIVE_LATER"],
+        "LIVE_AT_START": ["AND", "SOURCE_PRESENT", "NOT_PROVEN"],
+        "LIVE_LATER": ["AND", "REENERGISED_AFTER_TEST", "NOT_EARTHED"],
+        "SOURCE_PRESENT": ["OR", "SOURCE_OMITTED", "LOCK_NOT_APPLIED", "STORED_CHARGE", "BACKFEED"],
+        "NOT_PROVEN": ["OR", "TEST_SKIPPED", "TESTER_FAULTY", "WRONG_POINT_TESTED"]
+      }
+    },
+    "FT-4": {
+      "title": "People not warned of a battery failure during network and sensor loss",
+      "gates": {
+        "TOP": ["AND", "CELL_FAILURE", "NO_BMS_ALARM", "NO_INDEPENDENT_ALARM"],
+        "NO_BMS_ALARM": ["OR", "BMS", "GATEWAY", "CC_AUX", "CC_CYBER"],
+        "NO_INDEPENDENT_ALARM": ["OR", "FIRE_GAS_DETECT", "FIRE_PANEL_SUPPLY", "SOUNDER"]
+      }
+    }
+  },
+  "events": {
+    "HEAT": "IT heat is not removed (battery self-heating is in FT-4)",
+    "CTRL": "Site controller fails or output sticks",
+    "S1": "First control sensor fails unsafe",
+    "S2": "Second control sensor fails unsafe",
+    "ANNUN": "Local annunciator fails",
+    "WAN": "Site link to the remote team fails",
+    "GATEWAY": "Telemetry gateway fails or freezes",
+    "NOC": "Remote team does not respond",
+    "CC_AUX": "Common cause: shared auxiliary control supply lost",
+    "CC_CAL": "Common cause: same calibration or mounting error on both sensors",
+    "CC_ROUTE": "Common cause: fire, water or damage on a shared cable route",
+    "CC_CYBER": "Common cause: control network compromised or misconfigured",
+    "I_SENSOR": "Independent sensing element fails unsafe",
+    "I_LOGIC": "Independent trip logic fails unsafe",
+    "I_FINAL": "Independent final element fails to remove energy",
+    "I_BYPASS": "Independent trip left bypassed",
+    "GAS_RELEASE": "Cells release flammable gas",
+    "IGNITION": "Ignition source present",
+    "GAS_DETECT": "Gas not detected",
+    "FAN": "Extraction fan fails",
+    "FAN_SUPPLY_TRIPPED": "Emergency switching removes the fan supply",
+    "DAMPERS_SHUT_FOR_AGENT": "Dampers close to hold the suppression agent",
+    "NO_RELIEF": "Relief is absent, blocked or too small, so the enclosure ruptures near a person",
+    "VENT_TOWARD_PERSON": "Relief sends flame or debris toward a person",
+    "DOOR_OPENED": "A person opens the enclosure",
+    "SOURCE_OMITTED": "Isolation schedule omits a source",
+    "LOCK_NOT_APPLIED": "Lock not applied or removed by another person",
+    "STORED_CHARGE": "Stored charge remains",
+    "BACKFEED": "Second source feeds back",
+    "TEST_SKIPPED": "Absence-of-voltage test skipped",
+    "TESTER_FAULTY": "Tester not proven before and after use",
+    "WRONG_POINT_TESTED": "Test made at another point",
+    "REENERGISED_AFTER_TEST": "A source returns after the test: transfer, backfeed or lock removed",
+    "NOT_EARTHED": "No temporary earthing and short-circuiting, or not possible at this point",
+    "CELL_FAILURE": "A cell fails and heats itself",
+    "BMS": "Battery monitor fails or misses the fault",
+    "FIRE_GAS_DETECT": "Independent fire and gas detection fails",
+    "FIRE_PANEL_SUPPLY": "Fire panel and its standby supply fail",
+    "SOUNDER": "Local sounder fails"
+  }
+}

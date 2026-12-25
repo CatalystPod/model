@@ -1,0 +1,191 @@
+{
+ "status": "draft, not independently reviewed; generated from hazards.csv",
+ "hazards": [
+  {
+   "id": "HZ-01",
+   "title": "Electric shock, AC distribution",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-02",
+   "title": "Electric shock, battery and DC bus",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-03",
+   "title": "Shock from residual stored charge",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-04",
+   "title": "Arc flash, AC switchgear",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-05",
+   "title": "DC arc fault",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-06",
+   "title": "Backfeed or unexpected re-energisation",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-07",
+   "title": "Touch voltage from earthing defect, lightning or surge",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-08",
+   "title": "Battery thermal runaway and propagation",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-09",
+   "title": "Deflagration of battery off-gas",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-10",
+   "title": "Toxic smoke or gas; delayed re-ignition",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-11",
+   "title": "Fire in IT, cable or power space",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-12",
+   "title": "Suppression agent discharge on occupants",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-13",
+   "title": "Burns from hot fluid or surfaces",
+   "severity": "S3",
+   "class": "H"
+  },
+  {
+   "id": "HZ-14",
+   "title": "Pressure release or burst",
+   "severity": "S3",
+   "class": "H"
+  },
+  {
+   "id": "HZ-15",
+   "title": "Chemical or biological exposure",
+   "severity": "S3",
+   "class": "H"
+  },
+  {
+   "id": "HZ-16",
+   "title": "Refrigerant release",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-17",
+   "title": "Water or coolant reaches live equipment",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-18",
+   "title": "Dropped or overturned module during lift or transport",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-19",
+   "title": "Rack tip-over or crush",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-20",
+   "title": "Entanglement or crush by powered machinery",
+   "severity": "S3",
+   "class": "H"
+  },
+  {
+   "id": "HZ-21",
+   "title": "Collision or crush by a robot",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-22",
+   "title": "Entrapment or failed escape",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-23",
+   "title": "Unauthorised entry or tampering",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-24",
+   "title": "Unsafe maintenance or defeated safeguard",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-25",
+   "title": "Uncontrolled overheating after loss of cooling",
+   "severity": "S3",
+   "class": "H"
+  },
+  {
+   "id": "HZ-26",
+   "title": "Loss of visibility: network and sensors fail together",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-27",
+   "title": "Generator exhaust, fuel leak or fuel fire",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-28",
+   "title": "Fall from height or slip",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-29",
+   "title": "Noise and optical radiation",
+   "severity": "S2",
+   "class": "M"
+  },
+  {
+   "id": "HZ-30",
+   "title": "Extreme wind, snow, earthquake, flood or heat",
+   "severity": "S4",
+   "class": "H"
+  },
+  {
+   "id": "HZ-31",
+   "title": "Erroneous or malicious command moves plant to an unsafe state",
+   "severity": "S4",
+   "class": "H"
+  }
+ ]
+}
