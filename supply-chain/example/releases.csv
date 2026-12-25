@@ -1,0 +1,6 @@
+release,part,signature,status,fallback,components
+FW-2.1,EX-CTL-300,valid,active,FW-2.0,libtls 3.1;rtos 5.2
+FW-2.0,EX-CTL-300,valid,active,FW-1.9,libtls 3.1;rtos 5.0
+FW-1.9,EX-CTL-300,valid,active,none,libtls 2.8;rtos 5.0
+GW-1.4,EX-GWY-10,valid,active,GW-1.3,libtls 3.2;broker 2.0
+GW-1.3,EX-GWY-10,valid,unsupported,none,libtls 2.8;broker 1.8
