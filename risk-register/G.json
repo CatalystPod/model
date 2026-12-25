@@ -53,15 +53,15 @@
   },
   {
    "id": "RSK-G-005",
-   "title": "Agent request reaches a controller without a person",
-   "cause_and_effect": "The draft conduits in #8 let a fleet service request less load, and the local broker may pass it on while the site is unattended.",
-   "likelihood": "medium",
+   "title": "Agent acts with a person's credential",
+   "cause_and_effect": "The #8 draft now refuses plant requests that no named person signed. A signature proves a credential, so an agent host holding an operator's credential could still pass as that person.",
+   "likelihood": "low",
    "consequence": "high",
-   "treatment": "Require a named person as the origin of every request the broker passes to a controller.",
+   "treatment": "Keep operator credentials off agent hosts. Use hardware tokens that need the person present.",
    "owner_role": "OT security lead",
    "issue": 19,
    "status": "open",
-   "reentry_or_close": "Close when #8 is changed and a negative case shows the refusal."
+   "reentry_or_close": "Close when #8 is reviewed and a test shows that an agent host cannot sign as a person."
   }
  ]
 }

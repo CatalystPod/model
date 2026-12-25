@@ -37,6 +37,8 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 - Unexpired fleet intent may arrive late. The site refuses it if it is expired, stale, conflicting or for a replaced device, and accepts it only as desired state. Commands are never queued. (#6 draft, interface revision 2)
 - The G1 gate records agreement. The Z2 broker is separate and does not accept that record as proof.
 - Advice may run on the site platform with telemetry only. It has no path to request plant action.
+- A service or AI agent cannot send any plant request. Every request the broker passes to a controller must be signed by a named person, and each hop checks this. An earlier revision of [#81](https://github.com/CatalystPod/model/pull/81) allowed a fleet service to request less load; that was corrected.
+- Agents hosted in the fleet may advise a person. They have no route to the G1 gate for now.
 - Controllers own their command epoch. A G1 proposal quotes it and is refused if it has moved. (#47 draft)
 - Local work continues for 24 hours without the WAN.
 
@@ -56,8 +58,7 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 
 | Topic | Here | Other draft | Needs |
 |---|---|---|---|
-| **AI path to the plant** | None. An agent's proposal ends as a record. | [#81](https://github.com/CatalystPod/model/pull/81) lets `fleet-service` in Z8, the zone that holds the AI agents, request less load (C10). The DMZ forwards it (C11), and the broker may pass it to the controller with nobody on site (C18). No conduit requires a person to have made or accepted it. | #8 to require a named person as the origin of anything the broker passes to Z1, or to exclude `fleet-service`. Load reduction is the safe direction, but it is still an effect that no person chose. |
-| **Route for site and fleet sync** | B1 runs between the site platform and the fleet | [#81](https://github.com/CatalystPod/model/pull/81) has no conduit for it. Only signed images may go from the DMZ to the platform, and nothing may leave it. | #8 to add two: site facts outward, and signed fleet intent inward. Until then **B1 has no permitted route**, and an agent in the fleet cannot reach the G1 gate. |
+| **Route for site and fleet sync** | B1 runs between the site platform and the fleet | [#81](https://github.com/CatalystPod/model/pull/81) has no conduit for it. Adding one through the existing DMZ would put an escaped tenant next to the service that forwards plant requests. | An OT security engineer to decide on the proposed separate sync DMZ, with no conduit to Z1, Z2 or Z3. Until then **B1 has no permitted route and stays off**. |
 | Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | Algorithm and key lifetimes from the security owner. This is a gap in [B1](B1.md). |
 | Long outages | Outbox sized for 14 days | #58 uses 90 days as a placeholder | Event and link rates for [#58](https://github.com/CatalystPod/model/issues/58) |
 | Remote commands to unattended sites | None exist | #58 and #63 want a signed command for restart, permitted re-closing and leaving safe mode | A safety decision. The #5 draft forbids remote re-closing and reset. **B1 must not carry these commands.** |
