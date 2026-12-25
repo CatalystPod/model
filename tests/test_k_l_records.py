@@ -48,6 +48,15 @@ class Records(unittest.TestCase):
                 self.assertIn(" shall ", r["statement"])
                 self.assertEqual(r["status"], "held" if r["acceptance"]["threshold"] is None else "draft")
 
+    def test_hazards_stay_unassessed(self):
+        for area, prefix in (("subsea", "HZS"), ("space", "HZO")):
+            rows = list(csv.DictReader((ROOT/area/"hazards.csv").read_text().splitlines()))
+            self.assertEqual([r["id"] for r in rows], ["%s-%02d" % (prefix, i + 1) for i in range(len(rows))])
+            for r in rows:
+                self.assertNotIn(None, r)
+                self.assertTrue(all(r.values()), r["id"])
+                self.assertEqual((r["severity"], r["status"]), ("not assessed", "draft, not reviewed"))
+
     def test_obligations_claim_no_signature(self):
         for area in AREAS.values():
             rows = list(csv.DictReader((ROOT/area/"obligations.csv").read_text().splitlines()))

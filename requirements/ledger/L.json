@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links use the draft land register by type of harm only. Its severities, safeguards and assumptions about people do not carry over. REQ-L4-001 names none: destructive latch-up is not in the register.",
+ "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links use the draft land register by type of harm only. Its severities, safeguards and assumptions about people do not carry over. REQ-L4-001 names none, because the land register does not cover latch-up. See HZO-01 in space/hazards.csv.",
  "records": [
   {
    "type": "requirement",
