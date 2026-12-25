@@ -1,0 +1,10 @@
+item,installed,service_loss,detect_h,travel_h,spare_fetch_h,repair_h,retest_h,note
+Independent limiter,1,1.0,0.1,1,0.5,3,4,Pod stops until protection is back (SC-12)
+Site controller,1,1.0,0.1,1,0.5,3,6,Program and separation checks before return
+Heat exchanger or CDU,1,1.0,0.1,1,2,12,6,Single unit in this concept
+Transfer switch,1,1.0,0.1,1,2,10,6,Single unit; qualified electrical person
+Rack power shelf,10,0.1,0.1,1,0.5,1,1,One rack of ten affected
+Hose and seal set,10,1.0,0.1,1,0.5,3,3,One set per rack; a leak stops the shared loop
+Circulation pump,2,0.0,0.1,1,1,5,2,Second pump carries the load
+UPS module,2,0.0,0.1,1,1,3,2,Second module carries the load
+Site switch,2,0.0,0.1,1,0.5,1,1,Local control continues; remote view reduced
