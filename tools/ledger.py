@@ -31,6 +31,7 @@ CODES = {
     "L025": "Accepted or verified on a source nobody has opened",
     "L026": "Superseded without naming the successor",
     "L027": "Review date is not a real past date",
+    "L028": "Accepted without a specialist review that the requirement names",
 }
 DONE = {"accepted", "verified"}
 SAFETY_ROLES = {"independent safety engineering", "functional safety", "fire protection engineering"}
@@ -168,6 +169,9 @@ def check_records(records, context):
             if r["safety"] and not any(v["disposition"] == "accept" and norm(v["reviewer_role"]) in SAFETY_ROLES
                                        for v in counted):
                 add("L018", r["id"], "needs acceptance by one of: " + ", ".join(sorted(SAFETY_ROLES)))
+            for role in r.get("specialist_reviews", []):
+                if not any(v["disposition"] == "accept" and norm(v["reviewer_role"]) == norm(role) for v in counted):
+                    add("L028", r["id"], f"needs acceptance by {role}")
             for ref in r["depends_on"]:
                 base = reqs.get(split_ref(ref)[0])
                 if base and base["status"] not in DONE:

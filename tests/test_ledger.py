@@ -70,6 +70,22 @@ class Ledger(unittest.TestCase):
         self.assertIn("L022", case(lambda r: r[0].update(hazards=[]), hw))
         self.assertIn("L016", case(lambda r: review(r, "VER-E2-901").update(rev=2), hw))
 
+    def test_listed_specialist_is_needed_as_well_as_a_safety_role(self):
+        doc = ledger.load_json(EX / "hardware-replacement.json")
+        req = next(r for r in doc["records"] if r["id"] == "REQ-E2-901")
+        req["specialist_reviews"] = ["structural engineering"]
+        self.assertEqual([], ledger.schema_findings(doc))
+        self.assertEqual({"L028"}, codes(doc))
+        first = next(r for r in doc["records"] if r["id"] == "REV-E2-901")
+        extra = {**copy.deepcopy(first), "id": "REV-E2-909", "reviewer": "reviewer-z",
+                 "reviewer_role": "Structural engineering"}
+        self.assertIn("L028", codes({"records": doc["records"] + [{**extra, "reviewer_kind": "agent"}]}))
+        self.assertEqual(set(), codes({"records": doc["records"] + [extra]}))
+        first["reviewer_role"] = "structural engineering"
+        self.assertEqual({"L018"}, codes(doc))
+        req["specialist_reviews"] = ["astrology"]
+        self.assertTrue(ledger.schema_findings(doc))
+
     def test_schema_rejects_statement_without_shall(self):
         doc = ledger.load_json(EX / "service-loss.json")
         doc["records"][0]["statement"] = "The site should serve."

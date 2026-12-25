@@ -47,6 +47,12 @@
         "hold_reason": {"$ref": "#/$defs/text"},
         "superseded_by": {"type": "string"},
         "safety": {"type": "boolean"},
+        "specialist_reviews": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Disciplines that must each accept this requirement, in addition to an independent safety role",
+          "items": {"enum": ["electrical protection engineering", "pressure equipment engineering", "structural engineering", "machinery safety", "battery specialist", "ot security"]}
+        },
         "depends_on": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
         "hazards": {"type": "array", "items": {"type": "string", "pattern": "^HZ-[0-9]{2}$"}},
         "components": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^CMP-[A-Z0-9-]+$"}},

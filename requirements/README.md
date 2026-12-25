@@ -42,6 +42,8 @@ References to requirements and verifications carry a revision: `REQ-D1-001@2`. N
 - A pass must use the requirement's own method. Any failed or inconclusive test of that revision blocks `verified`.
 - Dependencies must be settled first, and every source must have been opened (`access: read`).
 - Safety records also need acceptance by one of the safety roles listed in `tools/ledger.py`, and a published hazard.
+- A requirement may list `specialist_reviews`: electrical protection, pressure equipment, structural, machinery safety, battery or OT security. Each listed specialist
+  must accept it **as well as** a safety role. Neither replaces the other. For example, an earthing requirement lists electrical protection engineering.
 - Agent reviews are useful evidence but never count here.
 
 ## When a requirement changes
