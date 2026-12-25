@@ -68,7 +68,18 @@
    "safety": true,
    "depends_on": [],
    "hazards": [],
-   "components": [],
+   "components": [
+    "CMP-BATTERY-TRIP",
+    "CMP-EMERGENCY-SWITCH",
+    "CMP-FIRE-PANEL",
+    "CMP-GAS-DETECT",
+    "CMP-LEAK-TRIP",
+    "CMP-LOCAL-ALARM",
+    "CMP-PROTECTIVE-DEVICE",
+    "CMP-RELIEF-DEVICE",
+    "CMP-SOURCE-INTERLOCK",
+    "CMP-THERMAL-LIMITER"
+   ],
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
