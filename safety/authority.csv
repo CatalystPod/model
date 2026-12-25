@@ -1,0 +1,13 @@
+action,protective_device,person_at_hazard,local_pic,qualified_specialist,fire_service,local_controller,remote_operator,fleet_or_ai,supplier,tenant
+Trip to the defined safe state,acts,may,may,may,may,may,request,no,request,no
+Call stop work,no,may,may,may,may,no,may,no,may,may
+Evacuate and call the fire service,no,may,may,may,may,alarm-only,may,no,may,may
+Isolate and lock out a source,no,own-lock,may,may,directs,no,no,no,under-permit,no
+Reset a protective trip,no,no,with-specialist,with-pic,no,no,no,no,no,no
+Close a breaker or restart plant after a trip,no,no,with-specialist,with-pic,no,no,request,no,no,no
+Bypass or inhibit a safeguard,no,no,with-specialist,with-pic,no,no,no,no,no,no
+Change a trip setting or safety logic,no,no,no,with-independent-review,no,no,no,no,under-permit,no
+Take command of a fire scene,no,no,until-arrival,no,may,no,no,no,no,no
+Normal setpoint inside approved limits,no,no,may,may,no,may,request,advise,no,no
+Reduce or move IT load,no,no,may,may,no,may,may,advise,no,own-workload
+Authorise return after a stop,no,no,with-specialist,with-pic,releases-scene,no,no,no,no,no
