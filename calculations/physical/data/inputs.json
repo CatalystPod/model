@@ -1,0 +1,1316 @@
+{
+ "c40hc.len": {
+  "base": 12032,
+  "low": 12022,
+  "high": 12037,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S01",
+  "note": "Nominal; varies by builder."
+ },
+ "c40hc.wid": {
+  "base": 2352,
+  "low": 2342,
+  "high": 2357,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S01",
+  "note": "Nominal; varies by builder."
+ },
+ "c40hc.hgt": {
+  "base": 2700,
+  "low": 2690,
+  "high": 2705,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S01",
+  "note": "Nominal; varies by builder."
+ },
+ "c40hc.door_w": {
+  "base": 2340,
+  "low": 2330,
+  "high": 2345,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S01",
+  "note": "Nominal; varies by builder."
+ },
+ "c40hc.door_h": {
+  "base": 2597,
+  "low": 2587,
+  "high": 2602,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S01",
+  "note": "Nominal; varies by builder."
+ },
+ "c20gp.len": {
+  "base": 5895,
+  "low": 5885,
+  "high": 5900,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": "Nominal; varies by builder."
+ },
+ "c20gp.wid": {
+  "base": 2350,
+  "low": 2340,
+  "high": 2355,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": "Nominal; varies by builder."
+ },
+ "c20gp.hgt": {
+  "base": 2392,
+  "low": 2382,
+  "high": 2397,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": "Nominal; varies by builder."
+ },
+ "c20gp.door_w": {
+  "base": 2340,
+  "low": 2330,
+  "high": 2345,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": "Nominal; varies by builder."
+ },
+ "c20gp.door_h": {
+  "base": 2292,
+  "low": 2282,
+  "high": 2297,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": "Nominal; varies by builder."
+ },
+ "c20hc.len": {
+  "base": 5895,
+  "low": 5885,
+  "high": 5900,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S02",
+  "note": "No 20' high cube sheet retrieved. Length from the 20' GP box, section from the 40' HC box."
+ },
+ "c20hc.wid": {
+  "base": 2352,
+  "low": 2342,
+  "high": 2357,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S01",
+  "note": "No 20' high cube sheet retrieved. Length from the 20' GP box, section from the 40' HC box."
+ },
+ "c20hc.hgt": {
+  "base": 2700,
+  "low": 2690,
+  "high": 2705,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S01",
+  "note": "No 20' high cube sheet retrieved. Length from the 20' GP box, section from the 40' HC box."
+ },
+ "c20hc.door_w": {
+  "base": 2340,
+  "low": 2330,
+  "high": 2345,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S01",
+  "note": "No 20' high cube sheet retrieved. Length from the 20' GP box, section from the 40' HC box."
+ },
+ "c20hc.door_h": {
+  "base": 2597,
+  "low": 2587,
+  "high": 2602,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S01",
+  "note": "No 20' high cube sheet retrieved. Length from the 20' GP box, section from the 40' HC box."
+ },
+ "c40hc.tare": {
+  "base": 3940,
+  "low": 3880,
+  "high": 4150,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S03",
+  "note": ""
+ },
+ "c40hc.gross": {
+  "base": 30480,
+  "low": 30480,
+  "high": 32500,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S03",
+  "note": ""
+ },
+ "c20gp.tare": {
+  "base": 2250,
+  "low": 2250,
+  "high": 2700,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": ""
+ },
+ "c20gp.gross": {
+  "base": 30480,
+  "low": 30480,
+  "high": 30480,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S02",
+  "note": ""
+ },
+ "c20hc.tare": {
+  "base": 2400,
+  "low": 2250,
+  "high": 2700,
+  "unit": "kg",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "c20hc.gross": {
+  "base": 30480,
+  "low": 30480,
+  "high": 30480,
+  "unit": "kg",
+  "cls": "assumption",
+  "source": "S02",
+  "note": ""
+ },
+ "clr.lining": {
+  "base": 60,
+  "low": 40,
+  "high": 100,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Per side: insulation, vapour barrier and liner."
+ },
+ "clr.floor": {
+  "base": 100,
+  "low": 50,
+  "high": 200,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Floor build-up or skid."
+ },
+ "clr.ceiling": {
+  "base": 350,
+  "low": 250,
+  "high": 500,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Cable tray, busway, lighting and detection."
+ },
+ "clr.service": {
+  "base": 914,
+  "low": 762,
+  "high": 1219,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "S21",
+  "note": "Front and rear clear depth. Uses the Table S-1 condition A value as a planning proxy. Applicability is a reviewer decision."
+ },
+ "clr.rear_cable": {
+  "base": 100,
+  "low": 75,
+  "high": 200,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Rear cable, PDU and manifold bulge with no person behind."
+ },
+ "clr.egress": {
+  "base": 762,
+  "low": 711,
+  "high": 914,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Clear side passage. Local code governs."
+ },
+ "clr.handling": {
+  "base": 300,
+  "low": 200,
+  "high": 450,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Added to unit depth to withdraw onto a lift."
+ },
+ "clr.turn": {
+  "base": 50,
+  "low": 25,
+  "high": 100,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Added to unit plan diagonal when turning a lift."
+ },
+ "clr.end": {
+  "base": 1500,
+  "low": 1000,
+  "high": 2500,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "End zone for electrical gear, cooling and entry."
+ },
+ "wall.purpose": {
+  "base": 100,
+  "low": 75,
+  "high": 150,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Purpose-built wall thickness per side."
+ },
+ "rack.w": {
+  "base": 600,
+  "low": 600,
+  "high": 800,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.d": {
+  "base": 1115,
+  "low": 1100,
+  "high": 1200,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": "Frame depth from drawing excerpt."
+ },
+ "rack.h": {
+  "base": 1998,
+  "low": 1998,
+  "high": 2000,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.u": {
+  "base": 42,
+  "low": 42,
+  "high": 48,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.mass": {
+  "base": 126.7,
+  "low": 126.7,
+  "high": 160,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.static": {
+  "base": 1361,
+  "low": 1361,
+  "high": 1361,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.dynamic": {
+  "base": 1021,
+  "low": 1021,
+  "high": 1134,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S04",
+  "note": ""
+ },
+ "rack.acc_mass": {
+  "base": 60,
+  "low": 40,
+  "high": 120,
+  "unit": "kg",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "PDUs, cables, blanking and rails per rack."
+ },
+ "rack.reserve_u": {
+  "base": 4,
+  "low": 2,
+  "high": 6,
+  "unit": "U",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Network, PDU and cable management reserve named in issue #11."
+ },
+ "cpu1u.u": {
+  "base": 1,
+  "low": 1,
+  "high": 1,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S12",
+  "note": ""
+ },
+ "cpu1u.depth": {
+  "base": 773,
+  "low": 773,
+  "high": 773,
+  "unit": "mm",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "R660 depth was cut off in the excerpt. R760 value used."
+ },
+ "cpu1u.mass": {
+  "base": 21.7,
+  "low": 19.53,
+  "high": 21.7,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S12",
+  "note": ""
+ },
+ "cpu1u.max_w": {
+  "base": 800,
+  "low": 600,
+  "high": 1100,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "S12",
+  "note": "Planning ceiling. The high case is the 1100 W class heat figure, not measured draw."
+ },
+ "cpu1u.typ_w": {
+  "base": 450,
+  "low": 250,
+  "high": 650,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Representative estimate. No R660 measurement retrieved."
+ },
+ "cpu2u.u": {
+  "base": 2,
+  "low": 2,
+  "high": 2,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S10",
+  "note": ""
+ },
+ "cpu2u.depth": {
+  "base": 772.13,
+  "low": 772.13,
+  "high": 772.13,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S10",
+  "note": ""
+ },
+ "cpu2u.mass": {
+  "base": 27.5,
+  "low": 24.75,
+  "high": 27.5,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S10",
+  "note": ""
+ },
+ "cpu2u.max_w": {
+  "base": 748,
+  "low": 748,
+  "high": 1400,
+  "unit": "W",
+  "cls": "measured",
+  "source": "S10",
+  "note": "Benchmark full-load point for 2x Xeon Gold 6430. Larger CPUs, drives or GPUs draw more."
+ },
+ "cpu2u.typ_w": {
+  "base": 581,
+  "low": 251,
+  "high": 748,
+  "unit": "W",
+  "cls": "measured",
+  "source": "S11",
+  "note": "Published SPECpower points at 70% target, idle and 100%."
+ },
+ "gpuws.u": {
+  "base": 2,
+  "low": 2,
+  "high": 2,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S15",
+  "note": ""
+ },
+ "gpuws.depth": {
+  "base": 772.13,
+  "low": 772.13,
+  "high": 772.13,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S15",
+  "note": ""
+ },
+ "gpuws.mass": {
+  "base": 29.64,
+  "low": 26.676000000000002,
+  "high": 29.64,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S15",
+  "note": ""
+ },
+ "gpuws.max_w": {
+  "base": 2400,
+  "low": 1400,
+  "high": 2400,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S15",
+  "note": "PSU rating used as a ceiling only."
+ },
+ "gpuws.typ_w": {
+  "base": 1200,
+  "low": 600,
+  "high": 1800,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Representative estimate."
+ },
+ "dgxh200.u": {
+  "base": 8,
+  "low": 8,
+  "high": 8,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": ""
+ },
+ "dgxh200.depth": {
+  "base": 897.1,
+  "low": 897.1,
+  "high": 897.1,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": ""
+ },
+ "dgxh200.mass": {
+  "base": 130.45,
+  "low": 117.40499999999999,
+  "high": 130.45,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": ""
+ },
+ "dgxh200.max_w": {
+  "base": 10200,
+  "low": 10200,
+  "high": 10200,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": ""
+ },
+ "dgxh200.typ_w": {
+  "base": 7650,
+  "low": 5100,
+  "high": 9700,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "75% of maximum. No published workload trace retrieved."
+ },
+ "dgxb200.u": {
+  "base": 10,
+  "low": 10,
+  "high": 10,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "dgxb200.depth": {
+  "base": 897.1,
+  "low": 897.1,
+  "high": 897.1,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "dgxb200.mass": {
+  "base": 142.4,
+  "low": 128.16,
+  "high": 142.4,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "dgxb200.max_w": {
+  "base": 14300,
+  "low": 14300,
+  "high": 14300,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "dgxb200.typ_w": {
+  "base": 10700,
+  "low": 7150,
+  "high": 13600,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "75% of maximum."
+ },
+ "jbod.u": {
+  "base": 5,
+  "low": 5,
+  "high": 5,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S13",
+  "note": ""
+ },
+ "jbod.depth": {
+  "base": 974.7,
+  "low": 974.7,
+  "high": 974.7,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S13",
+  "note": ""
+ },
+ "jbod.mass": {
+  "base": 130,
+  "low": 117.0,
+  "high": 130,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S13",
+  "note": ""
+ },
+ "jbod.max_w": {
+  "base": 2200,
+  "low": 2200,
+  "high": 2200,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S13",
+  "note": ""
+ },
+ "jbod.typ_w": {
+  "base": 1100,
+  "low": 900,
+  "high": 1500,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Half of the published ceiling."
+ },
+ "switch.u": {
+  "base": 2,
+  "low": 2,
+  "high": 2,
+  "unit": "U",
+  "cls": "manufacturer",
+  "source": "S14",
+  "note": ""
+ },
+ "switch.depth": {
+  "base": 796,
+  "low": 796,
+  "high": 796,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S14",
+  "note": ""
+ },
+ "switch.mass": {
+  "base": 26.9,
+  "low": 24.21,
+  "high": 26.9,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S14",
+  "note": ""
+ },
+ "switch.max_w": {
+  "base": 2080,
+  "low": 2080,
+  "high": 2600,
+  "unit": "W",
+  "cls": "manufacturer",
+  "source": "S14",
+  "note": "64 optical modules. Absolute maximum not retrieved."
+ },
+ "switch.typ_w": {
+  "base": 1500,
+  "low": 940,
+  "high": 2080,
+  "unit": "W",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Between passive-cable and fully populated optical figures."
+ },
+ "gb200.rack_kw": {
+  "base": 132,
+  "low": 120,
+  "high": 132,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": "NVIDIA states about 120 kW. HPE states 132 kW TDP."
+ },
+ "gb200.peak_kw": {
+  "base": 192,
+  "low": 150,
+  "high": 192,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": "Peak electrical design power"
+ },
+ "gb200.liquid_kw": {
+  "base": 115,
+  "low": 105,
+  "high": 115,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S09",
+  "note": ""
+ },
+ "gb200.air_kw": {
+  "base": 17,
+  "low": 15,
+  "high": 20,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S09",
+  "note": ""
+ },
+ "gb200.flow_lpm": {
+  "base": 130,
+  "low": 120,
+  "high": 130,
+  "unit": "L/min",
+  "cls": "manufacturer",
+  "source": "S09",
+  "note": ""
+ },
+ "gb200.mass": {
+  "base": 1887,
+  "low": 1472,
+  "high": 1887,
+  "unit": "kg",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": ""
+ },
+ "gb200.w": {
+  "base": 600,
+  "low": 600,
+  "high": 600,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": ""
+ },
+ "gb200.d": {
+  "base": 1151,
+  "low": 1068,
+  "high": 1151,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": ""
+ },
+ "gb200.h": {
+  "base": 2303,
+  "low": 2303,
+  "high": 2495,
+  "unit": "mm",
+  "cls": "manufacturer",
+  "source": "S08",
+  "note": ""
+ },
+ "dgxh200.cfm": {
+  "base": 1105,
+  "low": 1105,
+  "high": 1105,
+  "unit": "CFM",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": "At 80% fan PWM"
+ },
+ "dgxb200.cfm": {
+  "base": 1550,
+  "low": 1550,
+  "high": 1550,
+  "unit": "CFM",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "dgxb200.btuh": {
+  "base": 48794,
+  "low": 48794,
+  "high": 48794,
+  "unit": "BTU/h",
+  "cls": "manufacturer",
+  "source": "S06",
+  "note": ""
+ },
+ "load.diversity": {
+  "base": 0.9,
+  "low": 0.75,
+  "high": 1.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Coincident peak over sum of unit maxima."
+ },
+ "load.pf": {
+  "base": 0.97,
+  "low": 0.92,
+  "high": 0.99,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "IT true power factor at the rack."
+ },
+ "load.aux_frac": {
+  "base": 0.02,
+  "low": 0.01,
+  "high": 0.05,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Module controls, lighting, security and detection as a share of IT."
+ },
+ "eff.xfmr": {
+  "base": 0.988,
+  "low": 0.98,
+  "high": 0.992,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "eff.ups": {
+  "base": 0.963,
+  "low": 0.955,
+  "high": 0.97,
+  "unit": "-",
+  "cls": "manufacturer",
+  "source": "S18",
+  "note": ""
+ },
+ "eff.dist": {
+  "base": 0.985,
+  "low": 0.975,
+  "high": 0.99,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "eff.rect": {
+  "base": 0.975,
+  "low": 0.96,
+  "high": 0.98,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Central rectifier to rack DC"
+ },
+ "eff.busdc": {
+  "base": 0.99,
+  "low": 0.98,
+  "high": 0.995,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "elec.v": {
+  "base": 400,
+  "low": 380,
+  "high": 415,
+  "unit": "V",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "elec.thd": {
+  "base": 0.05,
+  "low": 0.03,
+  "high": 0.33,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Load current THD. IT PSU behaviour at light load unknown."
+ },
+ "elec.derate": {
+  "base": 0.8,
+  "low": 0.7,
+  "high": 0.9,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Planning fraction of conductor or device rating."
+ },
+ "bat.kwh": {
+  "base": 34.6,
+  "low": 20.4,
+  "high": 34.6,
+  "unit": "kWh",
+  "cls": "manufacturer",
+  "source": "S19",
+  "note": ""
+ },
+ "bat.kw": {
+  "base": 183.6,
+  "low": 130.7,
+  "high": 222.2,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S19",
+  "note": "Lower of the conflicting regional ceilings"
+ },
+ "bat.eol": {
+  "base": 0.8,
+  "low": 0.7,
+  "high": 0.8,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "State of health at end of life"
+ },
+ "bat.dod": {
+  "base": 0.9,
+  "low": 0.8,
+  "high": 0.95,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Usable window"
+ },
+ "bat.temp": {
+  "base": 0.95,
+  "low": 0.85,
+  "high": 1.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "bat.inv": {
+  "base": 0.96,
+  "low": 0.94,
+  "high": 0.97,
+  "unit": "-",
+  "cls": "manufacturer",
+  "source": "S18",
+  "note": ""
+ },
+ "bat.rate": {
+  "base": 0.9,
+  "low": 0.75,
+  "high": 0.95,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "High-rate usable-energy factor. Stands in for the missing discharge curve."
+ },
+ "gen.start_s": {
+  "base": 15,
+  "low": 10,
+  "high": 60,
+  "unit": "s",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "gen.xfer_s": {
+  "base": 5,
+  "low": 1,
+  "high": 15,
+  "unit": "s",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "gen.retry_s": {
+  "base": 60,
+  "low": 30,
+  "high": 120,
+  "unit": "s",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "gen.lph": {
+  "base": 111,
+  "low": 103,
+  "high": 111,
+  "unit": "L/h",
+  "cls": "manufacturer",
+  "source": "S20",
+  "note": "Full load, 500 kVA class"
+ },
+ "gen.kw": {
+  "base": 400,
+  "low": 400,
+  "high": 400,
+  "unit": "kW",
+  "cls": "manufacturer",
+  "source": "S20",
+  "note": ""
+ },
+ "shut.s": {
+  "base": 180,
+  "low": 60,
+  "high": 600,
+  "unit": "s",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Orderly IT shutdown window"
+ },
+ "shut.frac": {
+  "base": 0.6,
+  "low": 0.4,
+  "high": 1.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Load during shutdown over critical load"
+ },
+ "air.rho": {
+  "base": 1.17,
+  "low": 1.0,
+  "high": 1.2,
+  "unit": "kg/m3",
+  "cls": "physical",
+  "source": "PHY",
+  "note": ""
+ },
+ "air.cp": {
+  "base": 1006,
+  "low": 1006,
+  "high": 1006,
+  "unit": "J/kgK",
+  "cls": "physical",
+  "source": "PHY",
+  "note": ""
+ },
+ "air.dt": {
+  "base": 12,
+  "low": 8,
+  "high": 16,
+  "unit": "K",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "liq.rho": {
+  "base": 1015,
+  "low": 1000,
+  "high": 1025,
+  "unit": "kg/m3",
+  "cls": "assumption",
+  "source": "PHY",
+  "note": "25% propylene glycol near 35 C. Supplier data needed."
+ },
+ "liq.cp": {
+  "base": 3900,
+  "low": 3800,
+  "high": 4180,
+  "unit": "J/kgK",
+  "cls": "assumption",
+  "source": "PHY",
+  "note": ""
+ },
+ "fan.kpa": {
+  "base": 0.5,
+  "low": 0.25,
+  "high": 0.9,
+  "unit": "kPa",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Room and rejection-side fan total pressure, excluding server fans"
+ },
+ "fan.eff": {
+  "base": 0.5,
+  "low": 0.35,
+  "high": 0.6,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "cap.d2c": {
+  "base": 0.87,
+  "low": 0.8,
+  "high": 0.9,
+  "unit": "-",
+  "cls": "manufacturer",
+  "source": "S09",
+  "note": "115/132 kW liquid fraction"
+ },
+ "cap.imm": {
+  "base": 0.97,
+  "low": 0.93,
+  "high": 0.99,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "chil.carnot": {
+  "base": 0.45,
+  "low": 0.35,
+  "high": 0.55,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Share of Carnot COP"
+ },
+ "dry.app": {
+  "base": 8,
+  "low": 5,
+  "high": 12,
+  "unit": "K",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Dry cooler approach to dry bulb"
+ },
+ "dry.fan": {
+  "base": 0.02,
+  "low": 0.01,
+  "high": 0.04,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Rejection fan power over heat rejected"
+ },
+ "pump.frac": {
+  "base": 0.015,
+  "low": 0.008,
+  "high": 0.03,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Pumping power over liquid heat"
+ },
+ "evap.app": {
+  "base": 5,
+  "low": 3,
+  "high": 8,
+  "unit": "K",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Approach to wet bulb"
+ },
+ "evap.coc": {
+  "base": 4,
+  "low": 3,
+  "high": 6,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Cycles of concentration"
+ },
+ "evap.drift": {
+  "base": 0.0002,
+  "low": 0.0001,
+  "high": 0.0005,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Drift over evaporation"
+ },
+ "sup.air": {
+  "base": 24,
+  "low": 18,
+  "high": 27,
+  "unit": "C",
+  "cls": "manufacturer",
+  "source": "S23",
+  "note": ""
+ },
+ "lim.air": {
+  "base": 27,
+  "low": 27,
+  "high": 27,
+  "unit": "C",
+  "cls": "manufacturer",
+  "source": "S23",
+  "note": "Top of recommended range"
+ },
+ "lim.allow": {
+  "base": 30,
+  "low": 30,
+  "high": 35,
+  "unit": "C",
+  "cls": "manufacturer",
+  "source": "S05",
+  "note": "DGX H200 operating maximum. B200 lists 35 C."
+ },
+ "hx.air": {
+  "base": 9,
+  "low": 6,
+  "high": 12,
+  "unit": "K",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Air supply minus chilled or facility water supply"
+ },
+ "w.d2c": {
+  "base": 40,
+  "low": 32,
+  "high": 45,
+  "unit": "C",
+  "cls": "manufacturer",
+  "source": "S09",
+  "note": "Facility water supply target. 45 C is a rack-vendor liquid maximum, not OEM approval."
+ },
+ "cdu.app": {
+  "base": 4,
+  "low": 3,
+  "high": 6,
+  "unit": "K",
+  "cls": "manufacturer",
+  "source": "S16",
+  "note": ""
+ },
+ "tr.serverfrac": {
+  "base": 0.3,
+  "low": 0.1,
+  "high": 0.5,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Share of equipment mass coupled to air within a minute"
+ },
+ "tr.cpmetal": {
+  "base": 600,
+  "low": 500,
+  "high": 800,
+  "unit": "J/kgK",
+  "cls": "physical",
+  "source": "PHY",
+  "note": "Mixed steel, aluminium and board"
+ },
+ "tr.recirc": {
+  "base": 0.15,
+  "low": 0.05,
+  "high": 0.5,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Hot aisle leakage to inlet"
+ },
+ "tr.loop_l_per_kw": {
+  "base": 1.0,
+  "low": 0.3,
+  "high": 3.0,
+  "unit": "L/kW",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Liquid inventory per kW"
+ },
+ "pv.kwp": {
+  "base": 500,
+  "low": 500,
+  "high": 500,
+  "unit": "kWp",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Illustrative scenario"
+ },
+ "pv.pr": {
+  "base": 0.82,
+  "low": 0.75,
+  "high": 0.86,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "bess.kwh": {
+  "base": 1000,
+  "low": 1000,
+  "high": 1000,
+  "unit": "kWh",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Illustrative scenario"
+ },
+ "bess.kw": {
+  "base": 250,
+  "low": 250,
+  "high": 250,
+  "unit": "kW",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "bess.rte": {
+  "base": 0.85,
+  "low": 0.8,
+  "high": 0.9,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": ""
+ },
+ "bess.reserve": {
+  "base": 0.3,
+  "low": 0.3,
+  "high": 0.3,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "State of charge held for outage"
+ },
+ "em.grid": {
+  "base": 0.4,
+  "low": 0.05,
+  "high": 0.7,
+  "unit": "kgCO2e/kWh",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Placeholder average factor. Replace with the site factor."
+ },
+ "em.diesel": {
+  "base": 2.68,
+  "low": 2.68,
+  "high": 2.68,
+  "unit": "kgCO2/L",
+  "cls": "physical",
+  "source": "PHY",
+  "note": "Direct combustion only"
+ }
+}
