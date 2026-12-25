@@ -23,7 +23,13 @@ def load(name):
 
 zones, conduits, cases = load("zones.csv"), load("conduits.csv"), load("cases.csv")
 ON_SITE = {"C03", "C04", "C17", "C20"}       # conduits where a person must be on site
+SERVICES = {"fleet-service", "advisory-service", "platform-service", "tenant"}
 PERMIT = {"supplier-engineer", "controls-engineer"}
+PLANT = {"request-setpoint", "request-trip", "request-load-reduction", "load-logic"}
+
+
+def plant_request(action):
+    return action == "forward-request" or action in PLANT
 
 
 def decide(q):
@@ -37,6 +43,8 @@ def decide(q):
     hit = [c for c in hit if q["action"] in c["actions"].split(";")]
     if not hit:
         return False, "action not granted to role"
+    if plant_request(q["action"]) and q["origin"] != "person":
+        return False, "origin is not a named person"
     if q["credential"] != "valid":
         return False, f"credential {q['credential']}"
     if q["site"] != q["target_site"]:
@@ -75,6 +83,23 @@ for c in conduits:  # an unattended path to the plant may only move it to the sa
     if c["to_zone"] == "Z1" and c["id"] not in ON_SITE:
         need(set(c["actions"].split(";")) <= {"request-load-reduction", "request-trip"}, f"{c['id']} is unattended and not protective")
 print("Not modelled: two-custodian presence, C05 approvals, session limits, rate limits")
+
+for c in conduits:  # no automated role may start a plant request on any conduit
+    if any(plant_request(a) for a in c["actions"].split(";")):
+        need(not SERVICES & set(c["roles"].split(";")), f"{c['id']} lets a service start a plant request")
+
+# Whole chain Z8 > Z7 > Z2 > Z1: the origin travels with the request.
+base = dict(site="A", target_site="A", credential="valid", wan="up", permit="none", presence="no", sequence="fresh")
+for role, origin in (("remote-operator", "person"), ("fleet-operator", "person"), ("fleet-service", "service")):
+    for action in ("request-load-reduction", "request-trip", "request-setpoint"):
+        hops = [("Z8", "Z7", role, action), ("Z7", "Z2", "site-gateway", "forward-request"), ("Z2", "Z1", "local-broker", action)]
+        res = [decide(dict(base, from_zone=f, to_zone=t, role=r, action=a, origin=origin)) for f, t, r, a in hops]
+        through = all(ok for ok, _ in res)
+        print(f"chain {role:15} {action:23} {'reaches Z1' if through else 'stopped: ' + next(w for ok, w in res if not ok)}")
+        need(not (through and origin != "person"), f"chain lets {role} send {action} to the plant")
+        if origin != "person":  # each later hop must refuse on its own, even if the first one fails
+            need(not any(ok for ok, _ in res), f"a hop accepts {action} started by {role}")
+        need(not (through and action == "request-setpoint"), "remote setpoint reaches an unattended plant")
 
 for q in cases:
     ok, why = decide(q)
