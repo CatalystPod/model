@@ -2,6 +2,7 @@
 
 Findings are (severity, code, subject, message). Only errors fail the build.
 """
+import datetime
 import json
 import re
 from pathlib import Path
@@ -16,8 +17,8 @@ CODES = {
     "L011": "Stale revision: the reference names a superseded revision",
     "L012": "Self-approval: the reviewer is the author",
     "L013": "Accepted or verified without a counted independent review at the current revision",
-    "L014": "Verified without a passing verification at the current revision",
-    "L015": "Accepted or verified without a numeric or stated threshold",
+    "L014": "Verified without a reviewed pass by the stated method, or with contrary evidence, at the current revision",
+    "L015": "Accepted or verified while the threshold is open",
     "L016": "Revision above 1 without a matching change record",
     "L017": "Change record omits an affected dependent",
     "L018": "Safety record accepted without an independent human safety reviewer",
@@ -25,8 +26,19 @@ CODES = {
     "L020": "Held without a reason",
     "L021": "Rejected at the current revision but still accepted or verified",
     "L022": "Safety requirement not linked to a published hazard (warning until accepted)",
+    "L023": "Accepted or verified while resting on an unsettled or circular dependency",
+    "L024": "Reviewer has the same role as the owner, so is not from another discipline",
+    "L025": "Accepted or verified on a source nobody has opened",
+    "L026": "Superseded without naming the successor",
+    "L027": "Review date is not a real past date",
 }
 DONE = {"accepted", "verified"}
+SAFETY_ROLES = {"independent safety engineering", "functional safety", "fire protection engineering"}
+UNOPENED = {"not-accessible", "cited-unread", "search-excerpt"}
+
+
+def norm(text):
+    return " ".join(str(text).casefold().split())
 
 
 def load_json(path):
@@ -49,6 +61,7 @@ def load_context(root=ROOT):
         "environments": {e["id"] for e in components["environments"]},
         "sources": {s["id"] for s in sources} | {c["id"] for c in claims},
         "hazards": hazards,
+        "unopened": {s["id"] for s in sources if s["access"] in UNOPENED},
     }
 
 
@@ -61,7 +74,7 @@ def schema_findings(document, root=ROOT):
     try:
         import jsonschema
     except ImportError:
-        return [("warning", "L000", "-", "jsonschema is not installed; structural checks skipped")]
+        return [("error", "L000", "-", "jsonschema is not installed, so records cannot be checked: pip install jsonschema")]
     schema = load_json(root / "requirements/schema/ledger.schema.json")
     out = []
     for err in jsonschema.Draft202012Validator(schema).iter_errors(document):
@@ -103,15 +116,23 @@ def check_records(records, context):
         """Reviews that may count toward acceptance of this exact revision."""
         ref = f"{record['id']}@{record['rev']}"
         return [v for v in reviews if v["subject"] == ref and v["reviewer_kind"] == "human"
-                and v["reviewer"] != record["author"]]
+                and norm(v["reviewer"]) != norm(record["author"])
+                and norm(v["reviewer_role"]) != norm(record.get("owner_role", ""))]
 
     for v in reviews:
         ident, rev = split_ref(v["subject"])
         target = revisioned.get(ident)
         if target is None or rev > target["rev"]:
             add("L002", v["id"], f"{v['subject']} does not exist")
-        elif rev == target["rev"] and v["reviewer"] == target["author"]:
+        elif rev == target["rev"] and norm(v["reviewer"]) == norm(target["author"]):
             add("L012", v["id"], f"{v['reviewer']} wrote {v['subject']} and cannot review it")
+        elif rev == target["rev"] and norm(v["reviewer_role"]) == norm(target.get("owner_role", "")):
+            add("L024", v["id"], f"{v['reviewer_role']} also owns {v['subject']}")
+        try:
+            if datetime.date.fromisoformat(v["date"]) > datetime.date.today() + datetime.timedelta(days=1):
+                add("L027", v["id"], f"{v['date']} is in the future")
+        except ValueError:
+            add("L027", v["id"], f"{v['date']} is not a date")
 
     for r in reqs.values():
         for ref in r["depends_on"]:
@@ -125,35 +146,54 @@ def check_records(records, context):
                 add("L002", r["id"], f"unknown source {src}")
         for haz in r["hazards"]:
             if context["hazards"] is None:
-                add("L022", r["id"], f"{haz} awaits safety/hazards.json (#5)", "warning")
+                add("L022", r["id"], f"{haz} awaits safety/hazards.json (#5)",
+                    "error" if r["status"] in DONE else "warning")
             elif haz not in context["hazards"]:
                 add("L002", r["id"], f"unknown hazard {haz}")
         if r["safety"] and not r["hazards"]:
-            add("L022", r["id"], "safety requirement names no hazard yet (#5)", "warning")
+            add("L022", r["id"], "safety requirement names no hazard yet (#5)",
+                "error" if r["status"] in DONE else "warning")
         if r["status"] == "held" and not r.get("hold_reason"):
             add("L020", r["id"], "held requirement needs hold_reason")
-        if r["rev"] > 1:
-            steps = {(c["from_rev"], c["to_rev"]) for c in changes if c["subject"] == r["id"]}
-            missing = [n for n in range(1, r["rev"]) if (n, n + 1) not in steps]
-            if missing:
-                add("L016", r["id"], f"no change record for revision step(s) from {missing}")
+        if r["status"] == "superseded" and r.get("superseded_by") not in reqs:
+            add("L026", r["id"], "superseded_by must name a requirement in the ledger")
+        if r["id"] in impact(records, r["id"]):
+            add("L023", r["id"], "depends on itself")
         if r["status"] in DONE:
             counted = check_counted(r)
             if not any(v["disposition"] == "accept" for v in counted):
                 add("L013", r["id"], f"no independent human acceptance of revision {r['rev']}")
             if any(v["disposition"] == "reject" for v in counted):
                 add("L021", r["id"], f"revision {r['rev']} has an unresolved rejection")
-            if r["safety"] and not any(v["disposition"] == "accept" and "safety" in v["reviewer_role"].lower()
+            if r["safety"] and not any(v["disposition"] == "accept" and norm(v["reviewer_role"]) in SAFETY_ROLES
                                        for v in counted):
-                add("L018", r["id"], "needs acceptance by an independent safety role")
-            if r["acceptance"]["threshold"] is None:
+                add("L018", r["id"], "needs acceptance by one of: " + ", ".join(sorted(SAFETY_ROLES)))
+            for ref in r["depends_on"]:
+                base = reqs.get(split_ref(ref)[0])
+                if base and base["status"] not in DONE:
+                    add("L023", r["id"], f"rests on {ref}, which is {base['status']}")
+            for src in r["sources"]:
+                if src in context["unopened"]:
+                    add("L025", r["id"], f"{src} has not been opened")
+            if norm(r["acceptance"]["threshold"]) in {"none", "", "tbd", "tbc", "nan"}:
                 add("L015", r["id"], "threshold is still open")
         if r["status"] == "verified":
             ref = f"{r['id']}@{r['rev']}"
-            passing = [v for v in vers.values() if ref in v["verifies"] and v["result"] == "pass"]
-            passing = [v for v in passing if any(x["disposition"] == "accept" for x in check_counted(v))]
+            linked = [v for v in vers.values() if ref in v["verifies"]]
+            passing = [v for v in linked if v["result"] == "pass" and v["method"] == r["method"]
+                       and any(x["disposition"] == "accept" for x in check_counted(v))
+                       and not any(x["disposition"] == "reject" for x in check_counted(v))]
             if not passing:
-                add("L014", r["id"], f"no reviewed passing verification of revision {r['rev']}")
+                add("L014", r["id"], f"no reviewed passing {r['method']} of revision {r['rev']}")
+            for v in linked:
+                if v["result"] in {"fail", "inconclusive"}:
+                    add("L014", r["id"], f"{v['id']} is {v['result']}")
+
+    for r in revisioned.values():
+        steps = {(c["from_rev"], c["to_rev"]) for c in changes if c["subject"] == r["id"]}
+        missing = [n for n in range(1, r["rev"]) if (n, n + 1) not in steps]
+        if missing:
+            add("L016", r["id"], f"no change record for revision step(s) from {missing}")
 
     for v in vers.values():
         if not v["verifies"]:
@@ -170,10 +210,10 @@ def check_records(records, context):
                     if v["artifact"] else "a pass needs an artifact")
 
     for c in changes:
-        if c["subject"] not in reqs:
+        if c["subject"] not in revisioned:
             add("L002", c["id"], f"{c['subject']} does not exist")
             continue
-        if c["to_rev"] == reqs[c["subject"]]["rev"] and c["class"] != "editorial":
+        if c["to_rev"] == revisioned[c["subject"]]["rev"]:
             missing = sorted(set(impact(records, c["subject"])) - set(c["impacted"]))
             if missing:
                 add("L017", c["id"], f"impact list omits {', '.join(missing)}")

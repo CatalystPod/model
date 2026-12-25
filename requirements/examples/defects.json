@@ -20,7 +20,9 @@
    "status": "accepted",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-01"
+   ],
    "components": [
     "CMP-CDU",
     "CMP-SERVER"
@@ -76,7 +78,7 @@
   {
    "type": "verification",
    "id": "VER-E2-901",
-   "rev": 2,
+   "rev": 1,
    "title": "Synthetic check",
    "verifies": [
     "REQ-E2-901@1"

@@ -7,6 +7,9 @@ CTX = ledger.load_context()
 EX = ledger.ROOT / "requirements/examples"
 
 
+CTX["hazards"] = {"HZ-01"}  # synthetic; the real register comes from #5
+
+
 def codes(doc):
     return {f[1] for f in ledger.check_records(doc["records"], CTX) if f[0] == "error"}
 
@@ -37,6 +40,35 @@ class Ledger(unittest.TestCase):
         extra.update(id="REV-B1-903", reviewer="reviewer-c", disposition="reject")
         doc["records"].append(extra)
         self.assertIn("L021", codes(doc))
+
+    def test_invalid_records_found_in_review_are_caught(self):
+        def case(edit, name="service-loss"):
+            doc = ledger.load_json(EX / f"{name}.json")
+            edit(doc["records"])
+            return codes(doc)
+
+        def review(records, ident):
+            return next(r for r in records if r["id"] == ident)
+
+        fail = {"type": "verification", "id": "VER-B1-903", "rev": 1, "title": "t", "verifies": ["REQ-B1-901@1"],
+                "method": "test", "evidence_kind": "physical", "configuration": "c", "artifact": "a",
+                "result": "fail", "author": "analyst-a"}
+        self.assertIn("L014", case(lambda r: r.append(fail)))
+        self.assertIn("L014", case(lambda r: review(r, "REV-B1-902").update(disposition="reject")))
+        self.assertIn("L014", case(lambda r: review(r, "VER-B1-901").update(method="analysis", evidence_kind="model")))
+        self.assertIn("L012", case(lambda r: review(r, "REV-B1-901").update(reviewer=" Analyst-A ")))
+        self.assertIn("L024", case(lambda r: review(r, "REV-B1-901").update(reviewer_role="Example owner")))
+        self.assertIn("L015", case(lambda r: r[0]["acceptance"].update(threshold="TBD")))
+        self.assertIn("L023", case(lambda r: r[0].update(status="draft")))
+        self.assertIn("L023", case(lambda r: r[0].update(depends_on=["REQ-N1-901@1"])))
+        self.assertIn("L025", case(lambda r: r[0].update(sources=["D01"])))
+        self.assertIn("L026", case(lambda r: r[1].update(status="superseded")))
+        self.assertIn("L027", case(lambda r: review(r, "REV-B1-901").update(date="9999-99-99")))
+        hw = "hardware-replacement"
+        self.assertIn("L017", case(lambda r: review(r, "CHG-E2-901").update({"class": "editorial", "impacted": []}), hw))
+        self.assertIn("L018", case(lambda r: review(r, "REV-E2-901").update(reviewer_role="non-safety intern"), hw))
+        self.assertIn("L022", case(lambda r: r[0].update(hazards=[]), hw))
+        self.assertIn("L016", case(lambda r: review(r, "VER-E2-901").update(rev=2), hw))
 
     def test_schema_rejects_statement_without_shall(self):
         doc = ledger.load_json(EX / "service-loss.json")

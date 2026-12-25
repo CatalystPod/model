@@ -121,6 +121,20 @@
   "40ft-12": 423,
   "pb-12": 463
  },
+ "workload_demand_floors_edge": {
+  "WL-01": {
+   "utilization": 0.104,
+   "owned": 7.33,
+   "colocation": 5.06,
+   "managed": 1.15
+  },
+  "WL-04": {
+   "utilization": 0.452,
+   "owned": 1.71,
+   "colocation": 1.19,
+   "managed": 0.89
+  }
+ },
  "zero_demand": {
   "owned": "undefined: no accepted jobs",
   "colocation": "undefined: no accepted jobs",

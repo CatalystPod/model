@@ -2,7 +2,7 @@
 
 Run: python economics/model.py   (rewrites economics/results.json and economics/results.md)
 
-Utilization is accepted-demand share of *service capacity*: all nodes except the reserve node.
+Utilization is offered demand as a share of *service capacity*: all nodes except the reserve node.
 Unit cost = present value of costs less residuals / present value of accepted jobs.
 """
 import json
@@ -136,6 +136,14 @@ def parity_colo_rate(config, utilization, tariff, v):
     return 100 * (owned - at[0]) / (at[1] - at[0])
 
 
+def workload_point(jobs_per_day, config, tariff, v):
+    """Cost at a workload card's demand floor, given as accepted jobs per day."""
+    cfg = DATA["configurations"][config]
+    u = jobs_per_day * 365 / v["accepted_fraction"] / ((cfg["nodes"] - cfg["reserve_nodes"]) * jobs_per_node_year(v))
+    return {"utilization": round(u, 3),
+            **{a: round(unit_cost(a, config, u, tariff, v)["usd_per_1000_jobs"], 2) for a in ALTERNATIVES}}
+
+
 def sensitivity(config, utilization, tariff):
     """One input at a time: owned minus managed, USD per 1,000 accepted jobs."""
     def gap(v):
@@ -169,6 +177,8 @@ def results():
             for name, t in tariffs.items()}
     out["colocation_rate_at_parity_usd_kw_month"] = {
         c: round(parity_colo_rate(c, 0.5, tariffs["commercial"], v)) for c in DATA["configurations"]}
+    out["workload_demand_floors_edge"] = {name: workload_point(n, "edge-3", tariffs["commercial"], v)
+                                          for name, n in (("WL-01", 300000), ("WL-04", 1300000))}
     out["zero_demand"] = {alt: unit_cost(alt, "edge-3", 0.0, tariffs["commercial"], v)["status"] for alt in ALTERNATIVES}
     out["sensitivity_edge_50pct_commercial"] = sensitivity("edge-3", 0.5, tariffs["commercial"])
     upfront = cash_flows("owned", "edge-3", 0.5, tariffs["commercial"], v)[0]

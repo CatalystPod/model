@@ -131,6 +131,13 @@
    "state": "proposed"
   },
   {
+   "id": "IF-DATA-07",
+   "rev": 1,
+   "owner_role": "automation lead",
+   "issue": 19,
+   "state": "proposed"
+  },
+  {
    "id": "IF-CTRL-01",
    "rev": 1,
    "owner_role": "controls engineer",
@@ -164,6 +171,20 @@
    "owner_role": "licensed electrical engineer",
    "issue": 15,
    "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-05",
+   "rev": 1,
+   "owner_role": "functional safety engineer",
+   "issue": 14,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-06",
+   "rev": 1,
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "state": "proposed"
   }
  ],
  "budgets": [
@@ -196,7 +217,7 @@
    "margin": 0.2,
    "cases": {
     "normal shared": [
-     22.6,
+     22.5,
      60
     ],
     "maintenance one path out": [
@@ -306,5 +327,6 @@
   "fire protection engineer": null,
   "functional safety reviewer": null,
   "structural engineer": null
- }
+ },
+ "hazard_review": null
 }

@@ -1,6 +1,24 @@
 """Decision gates. Each returns (decision, reasons). A gate can only refuse or allow review; it never approves."""
 
 
+import math
+
+
+def _has_empty(value):
+    if isinstance(value, dict):
+        return not value or any(_has_empty(v) for v in value.values())
+    return value is None or value == "" or (isinstance(value, float) and math.isnan(value))
+
+
+def _evidence_ok(value):
+    """Evidence is an object with a reference, date and reviewer. A bare word is not evidence."""
+    return isinstance(value, dict) and all(value.get(k) for k in ("reference", "date", "reviewer"))
+
+
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
 def workload_gate(card):
     """A workload without a quality or demand threshold, or without demand evidence, cannot justify a pilot."""
     reasons = []
@@ -9,11 +27,11 @@ def workload_gate(card):
             reasons.append(f"no {field}")
     env = card.get("envelope", {})
     for field in ("quality_floor", "demand_threshold", "latency", "availability", "privacy_boundary"):
-        if env.get(field) in (None, {}, ""):
+        if _has_empty(env.get(field)):
             reasons.append(f"no {field}")
-    if card.get("demand_evidence") in (None, "none"):
+    if not _evidence_ok(card.get("demand_evidence")):
         reasons.append("demand threshold has no evidence")
-    if card.get("quality_evidence") in (None, "none"):
+    if not _evidence_ok(card.get("quality_evidence")):
         reasons.append("quality floor has not been measured")
     return ("not eligible" if reasons else "eligible for pilot review"), reasons
 
@@ -32,7 +50,9 @@ def site_gate(site):
 
 
 def prototype_gate(package):
-    reasons = []
+    reasons = [f"{k} is empty" for k in ("interfaces", "budgets", "authorities") if not package.get(k)]
+    if not isinstance(package.get("hazard_review"), str) or not package["hazard_review"]:
+        reasons.append("no hazard review recorded")
     for row in package["interfaces"]:
         if not row.get("owner_role"):
             reasons.append(f"{row['id']}: no owner")
@@ -40,7 +60,7 @@ def prototype_gate(package):
             reasons.append(f"{row['id']}: {row.get('state', 'unknown')}")
     for b in package["budgets"]:
         for case, (demand, capacity) in b["cases"].items():
-            if demand is None or capacity is None:
+            if not _number(demand) or not _number(capacity):
                 reasons.append(f"{b['name']}, {case}: unknown")
             elif capacity - demand < b["margin"] * demand:
                 reasons.append(f"{b['name']}, {case}: {capacity:g} against {demand:g} {b['unit']} "
@@ -60,13 +80,18 @@ def pilot_decision(d, limits):
     missing = [k for k in PILOT_FIELDS if d.get(k) is None]
     if missing:
         return "hold", [f"missing field data: {', '.join(missing)}"]
+    flags = ("unmet_site_need", "second_site_evidence", "independent_review")
+    bad = [k for k in PILOT_FIELDS if (not isinstance(d[k], bool) if k in flags else not _number(d[k]))]
+    if bad:
+        return "hold", [f"invalid field data: {', '.join(bad)}"]
     if d["open_safety_events"]:
         return "hold", ["safety event still open"]
     if d["observation_days"] < limits["min_days"]:
         return "hold", [f"{d['observation_days']} days observed, {limits['min_days']} needed"]
     if d["demand_share_of_plan"] < limits["stop_demand_share"]:
         return "stop", ["demand did not materialize"]
-    if d["unit_cost_ratio"] > limits["max_cost_ratio"] and not d["unmet_site_need"]:
+    dearer = d["unit_cost_ratio"] > limits["max_cost_ratio"]
+    if dearer and not d["unmet_site_need"]:
         return "stop", ["costs more than outsourcing and meets no need outsourcing cannot"]
     fails = []
     for key, limit, ok in (("accepted_job_share", "min_accepted", lambda a, b: a >= b),
@@ -79,6 +104,8 @@ def pilot_decision(d, limits):
             fails.append(f"{key} {d[key]:g}, limit {limits[limit]:g}")
     if fails:
         return "redesign", fails
+    if dearer:
+        return "hold", ["costs more than outsourcing; the buyer must accept the premium for the local need in writing"]
     if d["demand_share_of_plan"] < limits["min_demand_share"]:
         return "hold", ["demand below the scale threshold"]
     if not d["second_site_evidence"] or not d["independent_review"]:

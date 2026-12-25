@@ -53,7 +53,7 @@
     "ENV-EARTH-PB"
    ],
    "must_match": {
-    "rack_width_mm": 600,
+    "rack_width_mm": null,
     "restraint_pattern": null
    }
   },
@@ -589,7 +589,7 @@
   {
    "id": "IF-SAFE-04",
    "rev": 1,
-   "name": "Overcurrent and overpressure release",
+   "name": "Overcurrent interruption",
    "provider": "CMP-PROTECTIVE-DEVICE",
    "consumer": "CMP-POWER-DIST",
    "medium": "self-acting",
@@ -602,6 +602,58 @@
    "issue": 15,
    "failure_response": "Device operates without any signal",
    "compatibility": "Setting equals the approved coordination study",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "setting_revision": null
+   }
+  },
+  {
+   "id": "IF-SAFE-05",
+   "rev": 1,
+   "name": "Trip to battery isolation",
+   "provider": "CMP-SAFETY-TRIP",
+   "consumer": "CMP-UPS",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 14,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Independent of controller, gateway and network",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
+  },
+  {
+   "id": "IF-SAFE-06",
+   "rev": 1,
+   "name": "Overpressure relief",
+   "provider": "CMP-PROTECTIVE-DEVICE",
+   "consumer": "CMP-CDU",
+   "medium": "self-acting",
+   "states": [
+    "closed",
+    "operated",
+    "under maintenance"
+   ],
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "failure_response": "Device operates without any signal",
+   "compatibility": "Relief setting and discharge route equal the approved pressure study",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",

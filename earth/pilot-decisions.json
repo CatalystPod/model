@@ -3,7 +3,7 @@
  "synthetic": true,
  "note": "Invented inputs that exercise each outcome. No pilot exists.",
  "limits": {
-  "min_days": 420,
+  "min_days": 365,
   "stop_demand_share": 0.4,
   "min_demand_share": 0.8,
   "max_cost_ratio": 1.0,
@@ -96,6 +96,27 @@
     "build_yield": 0.95,
     "open_safety_events": 0,
     "second_site_evidence": false,
+    "independent_review": true
+   }
+  },
+  {
+   "name": "Local need met at five times the outsourced cost",
+   "expected": "hold",
+   "data": {
+    "observation_days": 450,
+    "demand_share_of_plan": 0.95,
+    "accepted_job_share": 0.985,
+    "mtbf_lower_bound_h": 4600,
+    "maintenance_h_per_month": 14,
+    "metered_energy_kwh": 270000,
+    "energy_model_error": 0.03,
+    "metered_water_l": 0,
+    "unit_cost_ratio": 5.0,
+    "unmet_site_need": true,
+    "warranty_cost_share": 0.015,
+    "build_yield": 0.96,
+    "open_safety_events": 0,
+    "second_site_evidence": true,
     "independent_review": true
    }
   },

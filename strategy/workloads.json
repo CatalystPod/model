@@ -158,7 +158,7 @@
    "pass_rule": "Over 30 consecutive days: demand and quality thresholds met, 95% of jobs done within 12 h, and cost per accepted job no higher than the colocation quote",
    "demand_evidence": "none",
    "quality_evidence": "none",
-   "evidence_gap": "Backlog history, sampling plan, committed volume",
+   "evidence_gap": "Backlog history, sampling plan, committed volume. At base prices this card fails its own cost rule against colocation",
    "class": "assumption"
   }
  ]

@@ -76,10 +76,14 @@ class Gates(unittest.TestCase):
     def test_missing_quality_or_demand_blocks(self):
         card = self.load("strategy/workloads.json")["cards"][0]
         card.update(demand_evidence="trace", quality_evidence="test set")
+        self.assertEqual("not eligible", gates.workload_gate(card)[0])
+        proof = {"reference": "synthetic", "date": "2026-12-25", "reviewer": "reviewer-b"}
+        card.update(demand_evidence=proof, quality_evidence=proof)
         self.assertEqual("eligible for pilot review", gates.workload_gate(card)[0])
         for field in ("quality_floor", "demand_threshold"):
-            broken = {**card, "envelope": {**card["envelope"], field: None}}
-            self.assertEqual("not eligible", gates.workload_gate(broken)[0])
+            for empty in (None, {}, {"value": None}):
+                broken = {**card, "envelope": {**card["envelope"], field: empty}}
+                self.assertEqual("not eligible", gates.workload_gate(broken)[0])
 
     def test_site_blockers(self):
         ok = {"independent_reviewer": "x", "evidence": {k: "accepted" for k in gates.SITE_BLOCKERS}}
@@ -89,10 +93,11 @@ class Gates(unittest.TestCase):
 
     def test_prototype_is_held_and_each_cause_holds(self):
         self.assertEqual("hold", gates.prototype_gate(self.load("earth/prototype-package.json"))[0])
-        ok = {"interfaces": [{"id": "I", "owner_role": "o", "state": "agreed"}], "open_hazards": [], "authorities": {"a": "p"},
+        self.assertEqual("hold", gates.prototype_gate({"interfaces": [], "budgets": [], "open_hazards": [], "authorities": {}})[0])
+        ok = {"hazard_review": "synthetic", "interfaces": [{"id": "I", "owner_role": "o", "state": "agreed"}], "open_hazards": [], "authorities": {"a": "p"},
               "budgets": [{"name": "b", "unit": "kW", "margin": 0.1, "cases": {"n": [10, 12]}}]}
         self.assertEqual("ready for prototype review", gates.prototype_gate(ok)[0])
-        for change in ({"open_hazards": ["h"]}, {"authorities": {"a": None}},
+        for change in ({"open_hazards": ["h"]}, {"hazard_review": None}, {"authorities": {"a": None}},
                        {"budgets": [{"name": "b", "unit": "kW", "margin": 0.1, "cases": {"n": [10, 10.5]}}]}):
             self.assertEqual("hold", gates.prototype_gate({**ok, **change})[0])
 
@@ -102,7 +107,8 @@ class Gates(unittest.TestCase):
             self.assertEqual(case["expected"], gates.pilot_decision(case["data"], doc["limits"])[0], case["name"])
         base = doc["cases"][-1]["data"]
         for field in gates.PILOT_FIELDS:
-            self.assertEqual("hold", gates.pilot_decision({**base, field: None}, doc["limits"])[0])
+            for bad in (None, float("nan"), "no"):
+                self.assertEqual("hold", gates.pilot_decision({**base, field: bad}, doc["limits"])[0])
 
     def test_agent_access_traces(self):
         doc = self.load("architecture/agent-roles.json")
