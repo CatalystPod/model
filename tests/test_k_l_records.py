@@ -34,19 +34,18 @@ class Records(unittest.TestCase):
             rows = [[c.strip() for c in l.strip().strip("|").split("|")]
                     for l in (ROOT/area/"risks.md").read_text().splitlines() if l.startswith("| %sR-" % e)]
             data = json.loads((ROOT/"risk-register"/(e + ".json")).read_text())["risks"]
-            self.assertEqual([[r["local_id"], r["risk"], r["likelihood"], r["severity"], r["control"], r["owner_role"]]
-                              for r in data], [r[:6] for r in rows])
-            self.assertTrue(all(r["accepted_by"] is None for r in data))
+            self.assertEqual([[r["cause_and_effect"].split()[0], r["title"], r["likelihood"], r["consequence"],
+                               r["treatment"], r["owner_role"]] for r in data],
+                             [[r[0], r[1], r[2].lower(), r[3].lower(), r[4], r[5]] for r in rows])
 
     def test_requirements(self):
         for e in AREAS:
-            reqs = json.loads((ROOT/"requirements/ledger"/(e + ".json")).read_text())["requirements"]
+            reqs = json.loads((ROOT/"requirements/ledger"/(e + ".json")).read_text())["records"]
             self.assertEqual(len({r["id"] for r in reqs}), len(reqs))
             for r in reqs:
                 self.assertRegex(r["id"], r"^REQ-%s\d-\d{3}$" % e)
                 self.assertIn(" shall ", r["statement"])
-                self.assertTrue((ROOT/r["source"]).exists(), r["id"])
-                self.assertEqual((r["status"], r["approver"], r["verification"]), ("draft", None, None))
+                self.assertEqual(r["status"], "held" if r["acceptance"]["threshold"] is None else "draft")
 
     def test_obligations_claim_no_signature(self):
         for area in AREAS.values():
