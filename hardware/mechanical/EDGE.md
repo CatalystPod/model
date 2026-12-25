@@ -58,6 +58,35 @@ From 24 C supply air to the 30 C DGX H100/H200 inlet maximum.
 - **Airflow-limited** lets 30% of equipment mass absorb heat, but no faster than the airflow can carry it. Use this column. The method is in [E3](../../cooling/E3.md).
 - **Instant absorption** is a best case only.
 
+## Uninterrupted cooling supply
+
+Input to draft interface IF-ELEC-06 and draft requirement SR-37 (cooling keeps running through every supply transfer, or IT load is removed automatically before a limit).
+
+<!-- table:edge_supply -->
+| Load that must stay powered | Base, kW | Range, kW |
+|---|---|---|
+| room fans | 2.7 | 1.1 to 6.8 |
+| coolant pumps | 0.5 | 0.3 to 1.1 |
+| **total** | 3.2 | 1.4 to 7.9 |
+<!-- /table -->
+
+Fan pressure, fan efficiency and pump share are all assumptions. Server fans are already in the IT load. Compressors and outdoor rejection fans are excluded.
+
+<!-- table:edge_ride -->
+| Case | Seconds | Fan and pump energy, kWh | Stored cooling at 6 K rise, L |
+|---|---|---|---|
+| generator starts first time | 20 | 0.02 | 30 |
+| one refused start or transfer | 80 | 0.07 | 120 |
+| no generator, orderly IT shutdown on battery | 180 | 0.16 | 271 |
+<!-- /table -->
+
+- **Running fans and pumps is not enough.** They only move heat. Something must absorb it until heat rejection returns, which is the stored-cooling column. If there is none, IT load must drop at once.
+- The times run only to restored power. **Compressor or dry-cooler restart time comes on top and is unknown.** Each extra minute needs about 90 L more stored cooling.
+- Generator times are planning assumptions. The shutdown time is an assumption too.
+- Energy is small, so the source is sized by power, transfer time and reliability.
+- If no lithium-ion battery is allowed, another ride-through source is needed, or IT load must drop at the outage. This links to the battery hold in [D3](../../power/D3.md).
+- A liquid-cooled variant needs the same protection for the coolant distribution unit pumps.
+
 ## What this does not settle
 
 Node choice, real cooling equipment, measured containment leakage, server fan response to rising inlet temperature, and floor capacity.

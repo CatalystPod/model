@@ -181,6 +181,8 @@ class Edge(unittest.TestCase):
         self.assertTrue(all(k["ok"] for k in ed.space(I)["checks"])); bad = [k["check"] for k in ed.space(I, 800)["checks"] if not k["ok"]]; self.assertIn("side passage for egress", bad)
     def test_bounds_are_ordered(self):
         x = ed.cooling_loss(I, 35.7); self.assertLess(x["air_only_s"], x["mixed_s"]); self.assertLess(x["pass_s"], x["mixed_s"]); self.assertAlmostEqual(x["mixed_s"], x["capacity_kj_k"] * 6 / 35.7)
+    def test_cooling_supply(self):
+        self.assertAlmostEqual(ed.cooling_supply(I)["total"], 35.7 / (1.17 * 1.006 * 11.4) * 0.5 / 0.5 + 35.7 * 0.015, 3); self.assertEqual([r["seconds"] for r in ed.ride_cases(I)][:2], [20, 80])
     def test_three_nodes(self): self.assertEqual(sum(r["dgxh200"] for r in ed.RACKS), 3); self.assertAlmostEqual(ed.mass(I)["parts"]["racks"], 2 * (I("rack.mass") + I("rack.acc_mass")) + 3 * I("dgxh200.mass"))
 
 class Reuse(unittest.TestCase):

@@ -168,6 +168,10 @@ def compute(i):
     R["edge"] = dict(space_600=sp6, space_800=sp8, mass=em, mass_range=(mlo, mhi), cooling_loss=el)
     T["edge_space"] = table(["Rack width, mm", "Check", "Need, mm", "Have, mm", "Margin, mm"], [[w, k["check"], k["need_mm"], k["have_mm"], k["margin_mm"]] for w, x in ((600, sp6), (800, sp8)) for k in x["checks"]])
     T["edge_mass"] = table(["Item", "Mass, kg", "Basis"], [["shell", em["parts"]["shell"], "assumption"], ["two racks, three nodes", em["parts"]["racks"], "manufacturer, plus assumed accessories"], ["lining, trays, containment", float(em["parts"]["fit_out"]), "assumption"], ["power and cooling plant, no batteries", float(em["parts"]["plant"]), "assumption"], ["**total (range)**", f"{em['total']:,.0f} ({mlo:,.0f} to {mhi:,.0f})", "calculated"]])
+    keys = dict(low=["fan.kpa", "pump.frac"], high=["fan.eff"]), dict(high=["fan.kpa", "pump.frac"], low=["fan.eff"])
+    cs, clo, chi = ed.cooling_supply(i), ed.cooling_supply(i.at(**keys[0])), ed.cooling_supply(i.at(**keys[1])); rc = ed.ride_cases(i); R["edge"].update(cooling_supply=cs, cooling_supply_range=(clo["total"], chi["total"]), ride=rc)
+    T["edge_supply"] = table(["Load that must stay powered", "Base, kW", "Range, kW"], [[n, f(cs[q], 1), f"{clo[q]:.1f} to {chi[q]:.1f}"] for n, q in (("room fans", "fans"), ("coolant pumps", "pumps"), ("**total**", "total"))])
+    T["edge_ride"] = table(["Case", "Seconds", "Fan and pump energy, kWh", "Stored cooling at 6 K rise, L"], [[r["case"], f(r["seconds"], 0), f(r["kwh"], 2), f(r["buffer_l"], 0)] for r in rc])
     T["edge_loss"] = table(["Module heat, kW", "One pass of room air, s", "Air alone to 30 C, s", "**Airflow-limited to 30 C, s**", "Instant absorption to 30 C (best case), s"], [[x["heat_kw"], x["pass_s"], x["air_only_s"], x["airflow_s"], x["mixed_s"]] for x in el])
     # envelopes
     T["env"], R["envelopes"] = envelopes(i, mods, unc, e1, sv, pw, R)

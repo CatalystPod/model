@@ -21,3 +21,15 @@ def cooling_loss(i, heat_kw):
     a = (i("sup.air"), i("lim.allow"))
     return dict(heat_kw=heat_kw, mixed_s=t.time_to_limit(i, heat_kw, vol, mass(i)["it"], *a), air_only_s=t.time_to_limit(i, heat_kw, vol, 0, *a),
                 airflow_s=t.two_node_time(i, heat_kw, vol, mass(i)["it"], *a), pass_s=vol / c.airflow_m3s(i, heat_kw), volume_m3=vol, capacity_kj_k=t.capacity_kj_k(i, vol, mass(i)["it"]))
+
+def cooling_supply(i, heat_kw=None):
+    """Room fan and coolant pump load to keep running. Server fans are IT load. Compressor and rejection fans are excluded."""
+    q = i("edge.heat_kw") if heat_kw is None else heat_kw
+    f, p = c.fan_kw(i, q), q * i("pump.frac")
+    return dict(fans=f, pumps=p, total=f + p)
+
+def ride_cases(i):
+    """Time that fans and pumps must run, and the stored cooling needed at a 6 K water rise, until heat rejection returns."""
+    q, s = i("edge.heat_kw"), i("gen.start_s") + i("gen.xfer_s")
+    return [dict(case=n, seconds=x, kwh=cooling_supply(i)["total"] * x / 3600, buffer_l=t.buffer_l(i, q, x, 6))
+            for n, x in (("generator starts first time", s), ("one refused start or transfer", s + i("gen.retry_s")), ("no generator, orderly IT shutdown on battery", i("shut.s")))]

@@ -4877,6 +4877,35 @@
     "volume_m3": 23.20164,
     "capacity_kj_k": 164.963794
    }
+  ],
+  "cooling_supply": {
+   "fans": 2.6606,
+   "pumps": 0.5355,
+   "total": 3.1961
+  },
+  "cooling_supply_range": [
+   1.394183,
+   7.912542
+  ],
+  "ride": [
+   {
+    "case": "generator starts first time",
+    "seconds": 20,
+    "kwh": 0.017756,
+    "buffer_l": 30.061892
+   },
+   {
+    "case": "one refused start or transfer",
+    "seconds": 80,
+    "kwh": 0.071024,
+    "buffer_l": 120.247569
+   },
+   {
+    "case": "no generator, orderly IT shutdown on battery",
+    "seconds": 180,
+    "kwh": 0.159805,
+    "buffer_l": 270.557029
+   }
   ]
  }
 }
