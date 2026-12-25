@@ -130,8 +130,8 @@ class Reconcile(unittest.TestCase):
         self.assertEqual((shown({})["state"], shown({})["value"]), ("measured", 25.1))
         self.assertEqual(shown({"quality": "BAD", "value": None, "reasons": ["open_circuit"]})["note"], "open_circuit")
         self.assertEqual(shown({"asset_id": "cp:ser:u-rtd-1"})["state"], "identity_conflict")
-        # A restarted gateway counts from zero again; its epoch keeps the order right.
-        self.assertEqual(shown({}, {"epoch": 2, "seq": 0, "value": 25.4})["value"], 25.4)
+        # A restarted gateway counts from the start again; its epoch keeps the order right.
+        self.assertEqual(shown({}, {"epoch": 2, "seq": 1, "schema": "cp.observation/1.1", "value": 25.4})["value"], 25.4)
         for change, why in [({"installation_id": "in-nope"}, "UNKNOWN_INSTALLATION"), ({"signal": "flow"}, "NO_SINGLE_STREAM"), ({"unit": "K"}, "UNIT_MISMATCH"),
                             ({"schema": "cp.observation/2.0"}, "SCHEMA_NOT_SUPPORTED"), ({"value": None}, "VALUE_CONTRADICTS_QUALITY"), ({"quality": "BAD"}, "VALUE_CONTRADICTS_QUALITY")]:
             with self.subTest(why), self.assertRaisesRegex(ValueError, why):

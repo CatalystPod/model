@@ -51,7 +51,7 @@ def stream_state(records, position, observations, at, max_age_s, calibration_due
 
 
 def from_platform(records, obs):
-    """Convert one cp.observation/1.0 record (issue #24, draft) to the twin's form.
+    """Convert one cp.observation/1.x record (issue #24, draft) to the twin's form.
 
     installation_id is the installed_at edge without its "e:" prefix (confirmed by
     the platform work, whose registry issues it).
@@ -59,7 +59,7 @@ def from_platform(records, obs):
     The reported asset is kept as sent, so a wrong serial still shows as a conflict.
     Raises ValueError when the record cannot be placed; never guesses.
     """
-    if obs.get("schema") != "cp.observation/1.0":
+    if not str(obs.get("schema")).startswith("cp.observation/1."):  # minor versions only add optional fields
         raise ValueError("SCHEMA_NOT_SUPPORTED")
     nodes, edges = g.split(g.current(records))
     ins = edges.get("e:" + obs["installation_id"])
