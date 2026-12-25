@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "Consequence S1 to S4 as in safety/M1.md, or the kind of loss. Likelihood is unknown: no data exists.",
+ "risks": [
+  {
+   "id": "RSK-N-001",
+   "title": "Slow recovery",
+   "cause_and_effect": "Six of eleven draft targets are missed on assumed times",
+   "likelihood": "unknown",
+   "consequence": "service",
+   "treatment": "Do not promise recovery time",
+   "owner_role": "site operations",
+   "issue": 43,
+   "status": "open",
+   "reentry_or_close": "Timed restore on a bench"
+  },
+  {
+   "id": "RSK-N-002",
+   "title": "Staffing out of proportion",
+   "cause_and_effect": "Two seats need 10 to 13 people, plus eight trained local leads per site group",
+   "likelihood": "unknown",
+   "consequence": "cost",
+   "treatment": "Host at a staffed site or contract the desk",
+   "owner_role": "project owner",
+   "issue": 41,
+   "status": "open",
+   "reentry_or_close": "Funded staffing plan"
+  },
+  {
+   "id": "RSK-N-003",
+   "title": "Plant command epochs unproven",
+   "cause_and_effect": "Old commands could act after a restore",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Refuse remote commands until tested; #47 owns the epoch",
+   "owner_role": "functional safety",
+   "issue": 43,
+   "status": "open",
+   "reentry_or_close": "Reviewed #47 design and a test on real hardware pass"
+  },
+  {
+   "id": "RSK-N-004",
+   "title": "No field reliability data",
+   "cause_and_effect": "Availability would be a guess",
+   "likelihood": "unknown",
+   "consequence": "service",
+   "treatment": "Publish no availability figure",
+   "owner_role": "reliability",
+   "issue": 42,
+   "status": "open",
+   "reentry_or_close": "Data from the pilot"
+  },
+  {
+   "id": "RSK-N-005",
+   "title": "Open end-of-life duties",
+   "cause_and_effect": "Waste and transport rules depend on the site",
+   "likelihood": "unknown",
+   "consequence": "legal and environmental",
+   "treatment": "Keep records open without receipts",
+   "owner_role": "environmental",
+   "issue": 44,
+   "status": "open",
+   "reentry_or_close": "Specialist confirms the route"
+  }
+ ]
+}
