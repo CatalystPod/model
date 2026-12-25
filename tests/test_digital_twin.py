@@ -82,6 +82,16 @@ class Reconcile(unittest.TestCase):
         next(r for r in rec if r["id"] == "e:mod-1")["to"] = "cp:rev:SYN-GW/B"
         self.assertEqual(rc.model_state(rec, "cp:sim:loop-s2", at)["state"], "model_stale")
 
+    def test_board_swap_changes_identity_epoch(self):
+        board = lambda i, epoch, **k: {"record": "edge", "id": i, "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "assembled_into", "from": f"cp:ser:{i[2:]}",
+                                       "to": "cp:ser:u-rtd-2", "identity_epoch": epoch, **k}
+        unit = lambda n: {**next(r for r in REC if r["id"] == "cp:ser:u-pcb-1"), "id": f"cp:ser:{n}", "serial_number": n, "recorded_at": "2027-05-01T00:00:00Z"}
+        rec = REC + [unit("b1"), unit("b2"), board("e:b1", 1, valid_from="2027-03-01T10:12:00Z", valid_to="2027-03-05T11:00:00Z"), board("e:b2", 2, valid_from="2027-03-05T11:30:00Z")]
+        shown = lambda epoch, **k: rc.stream_state(rec, TT, [rc.from_platform(rec, {**self.PLATFORM, "identity_epoch": epoch, **k})], "2027-03-05T12:00:10Z", 86400)["state"]
+        self.assertEqual((shown(2), shown(1)), ("measured", "identity_conflict"))
+        # Taken before the swap but received after it: judged by when it was taken.
+        self.assertEqual(shown(1, event_time="2027-03-05T10:00:00Z"), "measured")
+
     def test_attestation(self):
         digest = {r["id"]: r["digest"] for r in REC if r["id"].startswith("cp:rel:")}
         def state(at, rel, err=60, slot="active"):

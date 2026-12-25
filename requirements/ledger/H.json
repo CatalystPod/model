@@ -1236,6 +1236,59 @@
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-008",
+   "rev": 1,
+   "title": "Board swap",
+   "statement": "The design shall flag a reading whose board identity differs from the record at the time it was taken.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H4-007@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Board swaps not flagged",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-008",
+   "rev": 1,
+   "title": "Check of board swap",
+   "verifies": [
+    "REQ-H4-008@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
   }
  ]
 }

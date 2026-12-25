@@ -9,7 +9,7 @@ Status: draft 0.1.0, 2026-12-25. Author's own review. **An independent reviewer 
 | #20 H1 | [H1](H1.md) | Accept as schema 0.1.0 for trial use | No |
 | #35 H2 | [H2](H2.md) | Accept STEP and manifest; repeat for #11 geometry | No |
 | #36 H3 | [H3](H3.md) | Accept the method; results stay uncorrelated | No |
-| #37 H4 | [H4](H4.md) | Accept after #24 confirms `installation_id` | No |
+| #37 H4 | [H4](H4.md) | Accept after a joint test with #24 | No |
 
 ## Normal case
 
@@ -37,7 +37,7 @@ Both run in `tests/test_epic_traces.py` on synthetic data. They show that the pa
 
 1. **S2 assumes fixed battery energy, and a cell model disagrees at high power.** Recorded as RSK-H-004.
 2. **Lots and serial ranges are missing**, and #7 needs them.
-3. **One assumption joins H1 to #24:** `installation_id` is the install record.
+3. **One assumption joins H1 to #24:** `installation_id` is the install record. The platform draft agrees, and issues the ID.
 4. The simulations model `SYN-MOD-IT/A` and `SYN-MOD-COOL/A`, which are placeholders. No result refers to a real configuration, and each is flagged uncorrelated.
 
 ## Open evidence

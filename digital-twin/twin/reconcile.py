@@ -29,6 +29,9 @@ def stream_state(records, position, observations, at, max_age_s, calibration_due
     fitted_then = g.occupant(records, position, o["event_time"])
     if fitted_then != o["asset"]:
         return {**got, "state": "identity_conflict", "note": f"reported by {o['asset']}, record says {fitted_then}"}
+    epochs = {e["identity_epoch"] for e in edges.values() if e["type"] == "assembled_into" and e["to"] == o["asset"] and "identity_epoch" in e and g.active(e, o["event_time"])}
+    if epochs and o.get("identity_epoch") is not None and o["identity_epoch"] != max(epochs):
+        return {**got, "state": "identity_conflict", "note": f"identity epoch {o['identity_epoch']}, record says {max(epochs)}; a board may have been swapped"}
     if o["asset"] != ins["from"]:
         return {**got, "state": "missing", "note": "last value belongs to the removed sensor"}
     if now - g.t(o["event_time"]) > timedelta(seconds=max_age_s):
@@ -50,7 +53,8 @@ def stream_state(records, position, observations, at, max_age_s, calibration_due
 def from_platform(records, obs):
     """Convert one cp.observation/1.0 record (issue #24, draft) to the twin's form.
 
-    installation_id is taken to be the installed_at edge without its "e:" prefix.
+    installation_id is the installed_at edge without its "e:" prefix (confirmed by
+    the platform work, whose registry issues it).
     That edge gives the position, and the position and signal give the stream.
     The reported asset is kept as sent, so a wrong serial still shows as a conflict.
     Raises ValueError when the record cannot be placed; never guesses.
@@ -70,7 +74,8 @@ def from_platform(records, obs):
     if (quality == "bad") != (obs["value"] is None):
         raise ValueError("VALUE_CONTRADICTS_QUALITY")
     return {"asset": obs["asset_id"], "signal": obs["signal"], "value": obs["value"], "unit": obs["unit"], "event_time": obs["event_time"], "ingest_time": obs["ingest_time"],
-            "quality": quality, "reason": ", ".join(obs["reasons"]), "source": found[0]["id"], "sequence": (obs["epoch"], obs["seq"]), "calibration_revision": obs["calibration_rev"]}
+            "quality": quality, "reason": ", ".join(obs["reasons"]), "source": found[0]["id"], "sequence": (obs["epoch"], obs["seq"]), "calibration_revision": obs["calibration_rev"],
+            "identity_epoch": obs["identity_epoch"]}
 
 
 def attestation_state(records, test_id):
