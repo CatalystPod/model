@@ -440,7 +440,7 @@
   },
   {
    "id": "IF-DATA-06",
-   "rev": 1,
+   "rev": 2,
    "name": "Site to fleet synchronization",
    "provider": "CMP-SITE-PLATFORM",
    "consumer": "CMP-FLEET",
@@ -453,7 +453,7 @@
    ],
    "owner_role": "platform engineer",
    "issue": 9,
-   "failure_response": "Site remains owner of actual state; desired state expires and is not replayed",
+   "failure_response": "Site remains owner of actual state. Unexpired desired state may arrive after reconnection; the site refuses it if expired, stale, conflicting or meant for a replaced device. Commands and actions are never queued or replayed",
    "compatibility": "Schema version, site epoch and sequence",
    "environments": [
     "ENV-EARTH-EDGE",
