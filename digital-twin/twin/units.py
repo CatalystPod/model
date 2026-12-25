@@ -12,7 +12,8 @@ UNITS = {
     "V": ("voltage", 1, 0), "A": ("current", 1, 0), "mA": ("current", 1e-3, 0), "Ohm": ("resistance", 1, 0),
     "W": ("active_power", 1, 0), "kW": ("active_power", 1e3, 0), "V.A": ("apparent_power", 1, 0), "kV.A": ("apparent_power", 1e3, 0),
     "J": ("energy", 1, 0), "W.h": ("energy", 3600, 0), "kW.h": ("energy", 3.6e6, 0), "Hz": ("frequency", 1, 0),
-    "K-1": ("per_temperature", 1, 0), "W/K": ("thermal_conductance", 1, 0), "MJ/K": ("heat_capacity", 1e6, 0),
+    "K-1": ("per_temperature", 1, 0), "W/K": ("thermal_conductance", 1, 0), "kW/K": ("thermal_conductance", 1e3, 0),
+    "MJ/K": ("heat_capacity", 1e6, 0), "kJ/K": ("heat_capacity", 1e3, 0),
 }
 
 

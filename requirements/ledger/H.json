@@ -555,7 +555,7 @@
    "id": "REQ-H3-001",
    "rev": 1,
    "title": "Closed form",
-   "statement": "The design shall match closed-form answers in two coupled scenarios.",
+   "statement": "The design shall match closed-form answers in three coupled scenarios.",
    "rationale": "A coupling mistake must be visible before a model informs a decision.",
    "sources": [
     "ISSUE-36"
@@ -591,7 +591,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -637,7 +637,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -683,7 +683,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -729,7 +729,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -775,7 +775,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -821,7 +821,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1 and S2 0.2.0, S3 0.1.0 (35.7 kW room heat), synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"

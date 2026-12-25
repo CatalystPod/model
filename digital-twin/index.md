@@ -8,7 +8,7 @@ Status: draft 0.1.0, 2026-12-25. Not reviewed. All data is synthetic. No result 
 |---|---|---|
 | #20 H1 | Identifier and revision model, schema, 14 rejected bad cases | [H1](H1.md) |
 | #35 H2 | Interchange measured on real files; STEP is the baseline, with a checked manifest beside it | [H2](H2.md) |
-| #36 H3 | Two coupled scenarios with closed forms, step study and independent solvers | [H3](H3.md) |
+| #36 H3 | Three coupled scenarios with closed forms, step study and independent solvers | [H3](H3.md) |
 | #37 H4 | Nine distinct display states, read-only contract, static view | [H4](H4.md) |
 
 ## Run the checks
@@ -34,6 +34,10 @@ python3 digital-twin/bench/interchange.py
 ```bash
 python3 digital-twin/bench/solvers.py
 ```
+
+## Main simulated finding
+
+With all cooling lost, room air in the compact edge module may reach 30 °C in 5 to 29 seconds. The answer depends on how fast metal absorbs heat, which nobody has measured. See [H3](H3.md).
 
 ## Three words we keep apart
 
@@ -64,3 +68,4 @@ Every `cp:tst` and `cp:sim` record must carry one of these. The checker refuses 
 | RSK-H-003 | KiCad and STEP use opposite y directions; an unconverted board misses its holes by 7 mm in our fixture | H2 | Controlled by a check, if the check is run |
 | RSK-H-004 | Usable battery energy falls with power, but S2 treats it as fixed | H3, #14 | Open |
 | RSK-H-005 | Search-excerpt sources may be wrong or out of date | Reviewer | Open, see [sources](sources.md) |
+| RSK-H-006 | Room-air times assume heat transfer that nobody has measured; 28 s is a best case | H3, #17 | Open |

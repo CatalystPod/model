@@ -16,6 +16,13 @@
   "limit": 0.001,
   "pass": true
  },
+ "S3": {
+  "code": "scipy 1.18.1 Radau",
+  "air_Cel": 31.679045136793615,
+  "difference_K": 1.7470561886057112e-07,
+  "limit": 0.001,
+  "pass": true
+ },
  "battery_model_validity": {
   "code": "pybamm 26.12.1.0 SPMe, Chen2020 parameters, isothermal, new cell",
   "discharge": [

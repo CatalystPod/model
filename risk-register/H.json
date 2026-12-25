@@ -62,6 +62,18 @@
    "issue": 35,
    "status": "open",
    "reentry_or_close": "Close when every S source is R or removed"
+  },
+  {
+   "id": "RSK-H-006",
+   "title": "Room-air time is a best case",
+   "cause_and_effect": "The time to 30 °C assumes heat transfer to metal that was never measured; a design may count on time it does not have.",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Measure with a heater step test; design for automatic local action",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "open",
+   "reentry_or_close": "Close when S3 is physically correlated"
   }
  ]
 }

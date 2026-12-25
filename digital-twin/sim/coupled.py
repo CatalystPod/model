@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two coupled synthetic scenarios with analytic checks (CP-H3).
+"""Three coupled synthetic scenarios with analytic checks (CP-H3).
 
 Each domain model sees only exchanged scalars, as separate solvers would.
 Every output says 'simulated' and 'uncorrelated'. Standard library only.
@@ -13,7 +13,8 @@ from twin.units import UNITS  # noqa: E402
 
 EXPECTED_UNITS = {"source_voltage": "V", "loop_resistance": "Ohm", "it_power_ref": "kW", "it_leakage_per_k": "K-1", "reference_temperature": "Cel",
                   "facility_water": "Cel", "coolant_flow": "L/min", "exchanger_ua": "W/K", "pump_power": "kW", "loop_heat_capacity": "MJ/K",
-                  "initial_temperature": "Cel", "limit_temperature": "Cel", "battery_energy_usable": "kW.h", "conversion_efficiency": "1"}
+                  "initial_temperature": "Cel", "limit_temperature": "Cel", "battery_energy_usable": "kW.h", "conversion_efficiency": "1",
+                  "room_heat": "kW", "air_heat_capacity": "kJ/K", "mass_heat_capacity": "kJ/K", "air_mass_conductance": "kW/K"}
 RHO, CP = 997.0, 4180.0  # water near 25 Cel, kg/m3 and J/(kg.K); taken as constant
 
 
@@ -111,6 +112,47 @@ def s2_times(x):
     return {"time_to_limit_s": invert(x["limit_temperature"] - t0), "time_to_empty_s": invert(rise_at_empty)}
 
 
+# ---- S3: room air and equipment mass as two models exchanging temperatures ----
+def s3(x, horizon, dt, iterate):
+    q, ca, cm, h, t0 = (x[k] for k in ("room_heat", "air_heat_capacity", "mass_heat_capacity", "air_mass_conductance", "initial_temperature"))
+    solve = lambda c, own, other, src: (own + (src + h * (other - own / 2)) * dt / c) / (1 + h * dt / (2 * c))  # trapezoidal in its own temperature
+    air = mass = t0
+    lost = gained = 0.0
+    for _ in range(round(horizon / dt)):
+        see_mass, see_air = mass, air  # mean of the other side over the step; lagged = value at the start
+        while True:
+            a, m = solve(ca, air, see_mass, q), solve(cm, mass, see_air, 0)
+            new = ((mass + m) / 2, (air + a) / 2)
+            done = not iterate or abs(new[0] - see_mass) + abs(new[1] - see_air) < 1e-12
+            if done:
+                break
+            see_mass, see_air = new
+        lost += h * ((air + a) / 2 - see_mass) * dt
+        gained += h * (see_air - (mass + m) / 2) * dt
+        air, mass = a, m
+    return {"air_Cel": air, "mass_Cel": mass, "exchange_residual_relative": abs(lost - gained) / (q * horizon)}
+
+
+def s3_exact(x, time):
+    """Total energy plus a decaying equation for the air-to-mass difference."""
+    q, ca, cm, h, t0 = (x[k] for k in ("room_heat", "air_heat_capacity", "mass_heat_capacity", "air_mass_conductance", "initial_temperature"))
+    tau = 1 / (h * (1 / ca + 1 / cm))
+    gap = q * tau / ca * -math.expm1(-time / tau)
+    return t0 + (q * time + cm * gap) / (ca + cm)
+
+
+def s3_times(x):
+    """Air rises steadily, so bisection between the two limiting cases finds the time."""
+    rise = x["limit_temperature"] - x["initial_temperature"]
+    lo = x["air_heat_capacity"] * rise / x["room_heat"]
+    hi = lo + x["mass_heat_capacity"] * rise / x["room_heat"]
+    limits = {"air_only_s": lo, "perfect_contact_s": hi}
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if s3_exact(x, mid) < x["limit_temperature"] else (lo, mid)
+    return {"time_to_limit_s": hi, **limits}
+
+
 def spread(sc, fn, n=4000, seed=20261225):
     """Independent uniform sampling over the stated half-widths; 2.5/50/97.5 percentiles."""
     rng, rows = random.Random(seed), []
@@ -140,7 +182,17 @@ def run():
                 {"temperature_error_K": (err["iterated"][-1], [0, th["temperature_error_K"]]), "order_lagged": (order["lagged"], th["order_lagged"]),
                  "order_iterated": (order["iterated"], th["order_iterated"]), "exchange_residual_relative": (fine["exchange_residual_relative"], [0, th["exchange_residual_relative"]])},
                 spread(b, s2_times))
-    return [ra, rb]
+    c = read("s3_room_air"); x = values(c); th = c["thresholds"]; end = c["horizon_s"]; ref = s3_exact(x, end)
+    err = {m: [abs(s3(x, end, dt, m == "iterated")["air_Cel"] - ref) for dt in c["macro_steps_s"]] for m in ("lagged", "iterated")}
+    order = {m: math.log2(e[-2] / e[-1]) for m, e in err.items()}
+    fine = s3(x, end, c["macro_steps_s"][-1], True)
+    rc = result(c, {**fine, "analytic_Cel": ref, "error_K_by_step": err, "steps_s": c["macro_steps_s"],
+                    "lagged_exchange_residual": s3(x, end, c["macro_steps_s"][-1], False)["exchange_residual_relative"], **s3_times(x),
+                    "time_to_limit_by_conductance_s": {str(h): s3_times({**x, "air_mass_conductance": h})["time_to_limit_s"] for h in c["conductance_sweep_kW_per_K"]}},
+                {"temperature_error_K": (err["iterated"][-1], [0, th["temperature_error_K"]]), "order_lagged": (order["lagged"], th["order_lagged"]),
+                 "order_iterated": (order["iterated"], th["order_iterated"]), "exchange_residual_relative": (fine["exchange_residual_relative"], [0, th["exchange_residual_relative"]])},
+                spread(c, s3_times))
+    return [ra, rb, rc]
 
 
 if __name__ == "__main__":

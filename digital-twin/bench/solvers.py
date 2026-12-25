@@ -41,6 +41,14 @@ def thermal_check():
     return {"code": f"scipy {version('scipy')} Radau", "temperature_Cel": float(y), "difference_K": float(d), "limit": sc["thresholds"]["independent_solver_K"], "pass": bool(d <= sc["thresholds"]["independent_solver_K"])}
 
 
+def room_check():
+    sc = m.read("s3_room_air"); x = m.values(sc); end = sc["horizon_s"]
+    q, ca, cm, h = (x[k] for k in ("room_heat", "air_heat_capacity", "mass_heat_capacity", "air_mass_conductance"))
+    y = solve_ivp(lambda _, y: [(q - h * (y[0] - y[1])) / ca, h * (y[0] - y[1]) / cm], (0, end), [x["initial_temperature"]] * 2, method="Radau", rtol=1e-10, atol=1e-10).y[0, -1]
+    d = abs(y - m.s3(x, end, sc["macro_steps_s"][-1], True)["air_Cel"])
+    return {"code": f"scipy {version('scipy')} Radau", "air_Cel": float(y), "difference_K": float(d), "limit": sc["thresholds"]["independent_solver_K"], "pass": bool(d <= sc["thresholds"]["independent_solver_K"])}
+
+
 def battery_validity():
     """S2 assumes a fixed usable energy. A cell model shows how far that holds.
 
@@ -58,7 +66,7 @@ def battery_validity():
             "energy_relative_to_lowest_power": [round(r["energy_Wh"] / rows[0]["energy_Wh"], 3) for r in rows]}
 
 
-out = {"evidence_class": "simulated", "correlation": "uncorrelated", "S1": feeder_check(), "S2": thermal_check(), "battery_model_validity": battery_validity()}
+out = {"evidence_class": "simulated", "correlation": "uncorrelated", "S1": feeder_check(), "S2": thermal_check(), "S3": room_check(), "battery_model_validity": battery_validity()}
 (ROOT / "bench/results/solvers.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out, indent=1))
-sys.exit(not (out["S1"]["pass"] and out["S2"]["pass"]))
+sys.exit(not (out["S1"]["pass"] and out["S2"]["pass"] and out["S3"]["pass"]))
