@@ -1,0 +1,15 @@
+serial,part,revision,lot,parent,location,owner,state,firmware
+CTL-0001,EX-CTL-300,C,L-CTL-1,POD-0001,Site A,Owner A,installed,FW-2.1
+CTL-0002,EX-CTL-300,C,L-CTL-1,POD-0002,Site B,Owner B,installed,FW-2.1
+CTL-0003,EX-CTL-300,C,L-CTL-2,none,Depot,CatalystPod service,spare,FW-2.0
+CTL-0004,EX-CTL-300,C,L-CTL-2,POD-0003,Site C,Owner C,installed,unknown
+PSU-0101,EX-PSU-24,A,L-PSU-7,CTL-0001,Site A,Owner A,installed,none
+PSU-0102,EX-PSU-24,A,L-PSU-8,CTL-0002,Site B,Owner B,installed,none
+PSU-0103,EX-PSU-24,A,L-PSU-7,none,Depot,CatalystPod service,spare,none
+PSU-0104,EX-PSU-24,A,unknown,CTL-0004,Site C,Owner C,installed,none
+PSU-0105,EX-PSU-24,A,L-PSU-7,none,Repair shop,CatalystPod service,returned,none
+GWY-0201,EX-GWY-10,B,L-GWY-3,POD-0001,Site A,Owner A,installed,GW-1.4
+GWY-0202,EX-GWY-10,B,L-GWY-3,POD-0002,Site B,Owner B,installed,GW-1.3
+POD-0001,EX-POD-1,A,none,none,Site A,Owner A,installed,none
+POD-0002,EX-POD-1,A,none,none,Site B,Owner B,installed,none
+POD-0003,EX-POD-1,A,none,none,Site C,Owner C,installed,none
