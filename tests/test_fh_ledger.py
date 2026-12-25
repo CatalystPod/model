@@ -26,6 +26,8 @@ class Ledger(unittest.TestCase):
                     v = ver[i + "@1"]
                     self.assertEqual(v["method"], r["method"])
                     self.assertNotEqual(v["evidence_kind"], "physical")  # none exists yet
+                    if i.startswith("REQ-H3-") or i == "REQ-F2-001":  # modelled on one module only
+                        self.assertEqual(r["environments"], ["ENV-EARTH-EDGE"])
                     if v["method"] in ("test", "demonstration"):
                         self.assertEqual((v["result"], v["evidence_kind"]), ("planned", "none"))
 

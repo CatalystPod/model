@@ -45,7 +45,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -94,7 +94,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -145,7 +145,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -194,7 +194,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -243,7 +243,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -294,7 +294,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -345,7 +345,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H1.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -394,7 +394,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H2.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -445,7 +445,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H2.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -494,7 +494,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H2.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -545,7 +545,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H2.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -570,10 +570,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "S1 relative difference",
@@ -594,7 +591,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -619,10 +616,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "Order of the iterated exchange",
@@ -643,7 +637,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -668,10 +662,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "Relative residual when iterated",
@@ -692,7 +683,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -717,10 +708,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "S1 relative and S2 kelvin difference",
@@ -741,7 +729,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -766,10 +754,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "Bad inputs that still run",
@@ -790,7 +775,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -815,10 +800,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "Results without simulated and uncorrelated labels",
@@ -839,7 +821,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Compact edge module, 32.4 kW IT, scenario revision 0.2.0, synthetic",
    "artifact": "validation/H3.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -866,10 +848,7 @@
    "hazards": [],
    "components": [],
    "environments": [
-    "ENV-EARTH-EDGE",
-    "ENV-EARTH-20",
-    "ENV-EARTH-40",
-    "ENV-EARTH-PB"
+    "ENV-EARTH-EDGE"
    ],
    "acceptance": {
     "metric": "Difference in time to limit",
@@ -890,7 +869,7 @@
    ],
    "method": "test",
    "evidence_kind": "none",
-   "configuration": "Not defined",
+   "configuration": "Not defined; no physical set-up exists",
    "artifact": null,
    "result": "planned",
    "author": "Claude Code session 4 (AI agent)"
@@ -941,7 +920,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -994,7 +973,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -1047,7 +1026,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -1098,7 +1077,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -1149,7 +1128,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -1200,7 +1179,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
@@ -1253,7 +1232,7 @@
    ],
    "method": "analysis",
    "evidence_kind": "model",
-   "configuration": "Synthetic fixtures; see validation file",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
    "artifact": "validation/H4.md",
    "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
