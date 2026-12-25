@@ -1,0 +1,18 @@
+assembly,part,revision,qty,unit,safety_relevant,note
+EX-RACK-100,EX-FRM-01,A,1,pc,yes,Frame
+EX-RACK-100,EX-BUS-01,B,1,pc,yes,DC busbar
+EX-RACK-100,EX-BND-02,A,2,pc,yes,Bonding strap
+EX-RACK-100,EX-ANC-01,A,1,kit,yes,Anchor kit
+EX-RACK-100,EX-MAN-01,A,2,pc,yes,Coolant manifold
+EX-RACK-100,EX-HAR-200,B,1,pc,yes,Harness assembly
+EX-RACK-100,EX-CTL-300,C,1,pc,yes,Controller assembly
+EX-HAR-200,EX-CON-0A,A,1,pc,yes,"Connector, controller side"
+EX-HAR-200,EX-CON-0B,A,1,pc,yes,"Connector, field side"
+EX-HAR-200,EX-TRM-01,A,8,pc,yes,Crimp contact
+EX-HAR-200,EX-WIR-05,A,12.0,m,yes,Wire
+EX-HAR-200,EX-LBL-01,A,2,pc,no,Label
+EX-CTL-300,EX-CPU-10,D,1,pc,yes,Bought controller
+EX-CTL-300,EX-IOM-20,B,2,pc,yes,I/O module
+EX-CTL-300,EX-PSU-24,A,1,pc,yes,24 V supply
+EX-CTL-300,EX-BOX-01,A,1,pc,no,Enclosure
+EX-CTL-300,EX-FW-21,FW-2.1,1,image,yes,Firmware image

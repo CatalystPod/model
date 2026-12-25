@@ -1,0 +1,17 @@
+id,target,assembly,part,change,delta,kind,reason,approval
+X01,mbom,EX-RACK-100,EX-ANC-01,remove,-1,transformation,Anchor kit ships loose and is fitted on site; becomes a site hold point,pending
+X02,mbom,EX-RACK-100,EX-THR-01,add,0.01,transformation,Process material: thread locker for busbar joints,pending
+X03,mbom,EX-RACK-100,EX-PKG-01,add,1,transformation,Packaging kit,pending
+X04,mbom,EX-HAR-200,EX-TRM-01,quantity,1,transformation,One extra contact for the destructive pull-test sample,pending
+X05,mbom,EX-HAR-200,EX-WIR-05,quantity,0.6,transformation,"Cutting allowance of 5 percent, example value",pending
+X06,mbom,EX-CTL-300,EX-PSU-24,remove,-1,deviation,Shortage: replaced by EX-PSU-24A,blocked
+X07,mbom,EX-CTL-300,EX-PSU-24A,add,1,deviation,"Alternate part, not yet on the approved list",blocked
+X08,service_bom,EX-RACK-100,EX-FRM-01,remove,-1,transformation,Not replaced in service; rack is exchanged,pending
+X09,service_bom,EX-RACK-100,EX-ANC-01,remove,-1,transformation,"Site structure item, controlled by the site record",pending
+X10,service_bom,EX-RACK-100,EX-SEL-01,add,4,transformation,New seals are needed whenever a manifold is opened,pending
+X11,service_bom,EX-HAR-200,EX-CON-0A,remove,-1,transformation,Harness is replaced as one unit; no field repair,pending
+X12,service_bom,EX-HAR-200,EX-CON-0B,remove,-1,transformation,Harness is replaced as one unit; no field repair,pending
+X13,service_bom,EX-HAR-200,EX-TRM-01,remove,-8,transformation,Harness is replaced as one unit; no field repair,pending
+X14,service_bom,EX-HAR-200,EX-WIR-05,remove,-12.0,transformation,Harness is replaced as one unit; no field repair,pending
+X15,service_bom,EX-HAR-200,EX-LBL-01,remove,-2,transformation,Harness is replaced as one unit; no field repair,pending
+X16,service_bom,EX-CTL-300,EX-BOX-01,remove,-1,transformation,Enclosure is not a service part,pending
