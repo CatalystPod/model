@@ -1,0 +1,4 @@
+item,purchase,install,service,removal,treatment,residual_value
+SRV-0501,1000,40,160,15,10,60
+BAT-0701,300,30,45,25,40,5
+FLD-0901,20,5,15,3,6,0
