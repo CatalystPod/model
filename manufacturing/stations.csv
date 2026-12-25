@@ -1,0 +1,8 @@
+id,station,low_h,base_h,high_h,crew,rework_pct,main_checks,guarded_automation_option
+ST1,Enclosure metalwork and fit-out,60,90,140,2,5,"Dimensions, coating, lifting points",Robot welding cell at the enclosure supplier
+ST2,Controller and PCB assembly,10,16,30,1,8,"Inspection, firmware hash, function",Outsourced SMT line and optical inspection
+ST3,Harness,20,32,50,2,6,"Pull test, continuity, insulation","Cut, strip and crimp machine"
+ST4,Cooling assembly and leak test,40,60,100,2,10,"Cleanliness, pressure hold, torque",Orbital welding for repeat pipe sets
+ST5,Rack and module integration,50,80,130,3,8,"Torque, bonding, routing, access",Lift aid only; low repeat volume
+ST6,Electrical safety and factory test,60,100,170,2,10,FAT matrix (CP-I4),Automated test sequence with hardwired limits
+ST7,"Final inspection, packing and loading",12,20,36,2,3,"Mass, sealing, shock recorder, documents",None

@@ -1,0 +1,17 @@
+id,station,failure_mode,cause,effect,severity,prevention,detection,independent_check,reaction
+PF-01,ST1,Lifting point weld has a defect,Procedure or material error,Module drops during a lift,S4,Qualified welder and procedure,"Non-destructive test, proof load by plan",yes,"Stop, quarantine the module, structural engineer decides"
+PF-02,ST1,Enclosure leaks,"Seal gap, late hole",Water on live equipment,S4,Drill freeze after sealing,Water test of the final state,yes,"Quarantine, reseal, repeat the full test"
+PF-03,ST2,Wrong firmware loaded,"Old file, manual choice",Trip or control behaves wrongly,S4,Station takes the release from the order record,Hash compared with the approved list,yes,"Quarantine the controller, check earlier units"
+PF-04,ST2,Component reversed or substituted,"Feeder error, unapproved part",Hidden failure,S3,Barcode setup check,Optical and functional test,no,Quarantine the board lot
+PF-05,ST3,Poor crimp,"Worn tool, wrong die","Hot joint, fire",S4,Tool calibration and life count,"Pull test per setup, resistance check",yes,Quarantine all harnesses since the last good test
+PF-06,ST3,Wires swapped,"Wrong print, look-alike connectors",Trip circuit defeated,S4,"Keyed connectors, label scan",Full continuity test against the approved list,yes,"Quarantine, retest, correct the drawing if needed"
+PF-07,ST4,Joint leaks,"Wrong seal, low torque",Leak near live parts,S4,"Seal kit with lot, torque tool with record",Pressure hold away from live power,yes,"Quarantine the loop, replace the seal, repeat the hold"
+PF-08,ST4,Debris in the loop,Open pipe ends,"Blocked cold plate, pump damage",S3,"Caps, cleaning procedure",Flush filter inspection,no,"Quarantine, flush again"
+PF-09,ST5,Busbar joint loose,Missed torque step,Arc or fire,S4,Torque tool locked to the traveler,Second person mark and joint resistance,yes,"Quarantine, check every joint of that shift"
+PF-10,ST5,Protective bond missing,"Step skipped, painted contact",Touch voltage,S4,Traveler hold point,Continuity measurement,yes,"Quarantine, repeat all bonding tests"
+PF-11,ST5,Rack falls or crushes a worker,"Unanchored rack, poor handling",Fatal injury in the factory,S4,"Lift aid, anchor before release",Supervisor check before unhooking,yes,"Stop work, secure the area, quarantine the rack"
+PF-12,ST6,Tester exposed to live parts,"Open cover, shared test area",Shock,S4,"Interlocked test cell, two people",Absence of voltage before touch,yes,"Stop work, make safe, quarantine the unit and cell"
+PF-13,ST6,Failed test recorded as pass,"Manual entry, time pressure",Unsafe unit ships,S4,Instrument writes the record,Release by a person outside production,yes,"Quarantine, repeat the test, audit earlier units"
+PF-14,ST6,Instrument out of calibration,"Missed date, damage",Wrong result,S3,Station blocks an overdue instrument,Check standard at shift start,no,Quarantine all units since the last good check
+PF-15,ST7,Mass or centre of gravity wrong,Late equipment change,Unstable lift,S4,Weigh after the last change,Lift supervisor compares with plan,yes,"Stop loading, quarantine, reweigh"
+PF-16,ST7,Transport damage not seen,"No shock record, hidden parts",Failure at site energisation,S4,"Packaging design, shock recorder",Arrival inspection and repeated safety tests,yes,"Quarantine at site, no energisation"
