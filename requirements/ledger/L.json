@@ -1,0 +1,272 @@
+{
+ "schema_version": "1.0",
+ "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links are empty because subsea and orbital hazards are not yet in the safety register.",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-L1-001",
+   "rev": 1,
+   "title": "Onboard filtering beats bought contacts",
+   "statement": "An onboard filtering payload shall cost less per extra useful GB than bought contacts.",
+   "rationale": "See space/L1.md. Checked at Q0.",
+   "sources": [
+    "ISSUE-59"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "mission systems",
+   "issue": 59,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "onboard cost divided by contact cost per useful GB",
+    "operator": "<",
+    "threshold": 1,
+    "unit": "ratio",
+    "conditions": "Reviewed mission inputs"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L3-001",
+   "rev": 1,
+   "title": "Payload survives cold when switched off",
+   "statement": "The payload node shall stay at or above its lower limit with the computer switched off.",
+   "rationale": "See space/L3.md. Checked at Q5.",
+   "sources": [
+    "ISSUE-61"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "thermal engineer",
+   "issue": 61,
+   "status": "held",
+   "hold_reason": "No qualified limit exists. The model value is an assumption",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "payload node temperature",
+    "operator": ">=",
+    "threshold": null,
+    "unit": "degC",
+    "conditions": "Longest eclipse, new and end of life. -20 is assumed in the model and is not a qualified limit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L3-002",
+   "rev": 1,
+   "title": "Payload stays below its hot limit",
+   "statement": "The payload node shall stay at or below its upper limit at the planned duty.",
+   "rationale": "See space/L3.md. Checked at Q5.",
+   "sources": [
+    "ISSUE-61"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "thermal engineer",
+   "issue": 61,
+   "status": "held",
+   "hold_reason": "No qualified limit exists. The model value is an assumption",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "payload node temperature",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "degC",
+    "conditions": "Hot case, end-of-life surfaces. 50 is assumed in the model and is not a qualified limit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L4-001",
+   "rev": 1,
+   "title": "Hardware cuts a latched rail in time",
+   "statement": "A latched power rail shall be cut by hardware within the part's survival time.",
+   "rationale": "See space/L4.md. Checked at Q1.",
+   "sources": [
+    "ISSUE-62"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "radiation assurance",
+   "issue": 62,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "cut time divided by survival time",
+    "operator": "<",
+    "threshold": 1,
+    "unit": "ratio",
+    "conditions": "Every latch-up-capable part, software halted"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L5-001",
+   "rev": 1,
+   "title": "Invalid commands never run",
+   "statement": "The payload shall reject any command that is stale, replayed, early, forged, addressed elsewhere, or received with unknown time.",
+   "rationale": "See space/L5.md. Checked at Q2.",
+   "sources": [
+    "ISSUE-63"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "security",
+   "issue": 63,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "such commands executed",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Flight-like hardware, resets injected"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L5-002",
+   "rev": 1,
+   "title": "Failed update ends on a good image",
+   "statement": "The payload shall end on a good image at or above the rollback floor after any failed update.",
+   "rationale": "See space/L5.md. Checked at Q2.",
+   "sources": [
+    "ISSUE-63"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "software assurance",
+   "issue": 63,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "runs ending on a bad or lower image",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Power loss at every step, bad and hanging images, repeated updates"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L5-003",
+   "rev": 1,
+   "title": "Two missed passes lose no data",
+   "statement": "The backlog from two missed passes in a row shall clear within the storage limit without loss.",
+   "rationale": "See space/L5.md. Checked at Q2.",
+   "sources": [
+    "ISSUE-63"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "mission systems",
+   "issue": 63,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-STORAGE"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "payload data lost",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "GB",
+    "conditions": "Planned daily volume, two passes missed"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-L5-004",
+   "rev": 1,
+   "title": "Payload cannot command the bus",
+   "statement": "The payload shall have no command path to the bus.",
+   "rationale": "See space/interfaces.md. Checked at Q2.",
+   "sources": [
+    "ISSUE-63"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "security",
+   "issue": 63,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-ORBIT"
+   ],
+   "acceptance": {
+    "metric": "accepted payload-to-bus commands",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Hostile payload assumed"
+   },
+   "method": "test"
+  }
+ ]
+}

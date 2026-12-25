@@ -1,0 +1,6 @@
+X-band margin at 550 km, 500 Mb/s: 5 deg 2.5 dB, 10 deg 4.2 dB, 30 deg 9.4 dB, 90 deg 14.6 dB
+pass volume 24.0 GB, daily capacity 144 GB
+  generate  50 GB/day, two missed passes: peak store   25.5 GB, clears after 2 passes, lost 0.0, backlog at end 0.0, residual 0.0e+00
+  generate 100 GB/day, two missed passes: peak store   50.5 GB, clears after 5 passes, lost 0.0, backlog at end 0.0, residual -9.1e-13
+  generate 130 GB/day, two missed passes: peak store   65.5 GB, clears after 21 passes, lost 0.0, backlog at end 0.0, residual 4.5e-13
+  generate 200 GB/day, two missed passes: peak store  500.0 GB, clears after None passes, lost 142.0, backlog at end 476.0, residual 0.0e+00

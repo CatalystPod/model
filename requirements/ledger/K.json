@@ -1,0 +1,271 @@
+{
+ "schema_version": "1.0",
+ "note": "Research only. No requirement here is approved. Component IDs name the nearest terrestrial function and carry no rating across. Hazard links are empty because subsea and orbital hazards are not yet in the safety register.",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-K1-001",
+   "rev": 1,
+   "title": "Recovery frequency supports the case",
+   "statement": "The programme shall not leave desk research unless the break-even recovery frequency is at or above the frequency forced by the IT refresh.",
+   "rationale": "See subsea/K1.md. Checked at K1 stop rule.",
+   "sources": [
+    "ISSUE-55"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "finance",
+   "issue": 55,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "break-even recovery frequency",
+    "operator": ">=",
+    "threshold": 0.2,
+    "unit": "1/year",
+    "conditions": "Both downtime cases, reviewed inputs"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K2-001",
+   "rev": 1,
+   "title": "Every load case reviewed in three states",
+   "statement": "Every load case shall have a reviewed analysis for the dry, immersed and recovered states.",
+   "rationale": "See subsea/K2.md. Checked at K2 G0 to G4.",
+   "sources": [
+    "ISSUE-56"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "pressure equipment engineer",
+   "issue": 56,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "load-case states without reviewed analysis",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All eight cases in the K2 matrix"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K3-001",
+   "rev": 1,
+   "title": "Coolant limit held when fouled",
+   "statement": "The coolant temperature shall stay at or below the qualified limit.",
+   "rationale": "See subsea/K3.md. Checked at K2 G5.",
+   "sources": [
+    "ISSUE-57"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "thermal engineer",
+   "issue": 57,
+   "status": "held",
+   "hold_reason": "No qualified limit exists. The model value is an assumption",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "coolant temperature",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "degC",
+    "conditions": "Fouled wall, warmest season, lowest site current. 45 is assumed in the model and is not a qualified limit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K3-002",
+   "rev": 1,
+   "title": "Heat balance counts auxiliary power",
+   "statement": "The heat balance shall include all auxiliary power inside the module.",
+   "rationale": "See subsea/K3.md. Checked at K3 review.",
+   "sources": [
+    "ISSUE-57"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "thermal engineer",
+   "issue": 57,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "unaccounted heat",
+    "operator": "<=",
+    "threshold": 1e-06,
+    "unit": "kW",
+    "conditions": "Every modelled case"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K4-001",
+   "rev": 1,
+   "title": "Trips act without compute, network or shore",
+   "statement": "Each protective trip shall act with the compute, management network and shore link absent.",
+   "rationale": "See subsea/K4.md. Checked at K4 A1.",
+   "sources": [
+    "ISSUE-58"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "safety engineer",
+   "issue": 58,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "trips that need any of the three",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Every row of the K4 state table injected"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K4-002",
+   "rev": 1,
+   "title": "No remote clearing of a lock-out",
+   "statement": "A lock-out shall not be cleared by any remote command.",
+   "rationale": "See shared/remote-reenergisation.md. Checked at K4 A1.",
+   "sources": [
+    "ISSUE-58"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "safety engineer",
+   "issue": 58,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "remote clearances accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Leak, pressure, insulation and cooling-limit trips"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K4-003",
+   "rev": 1,
+   "title": "Queued commands discarded at link loss",
+   "statement": "Queued commands shall be discarded when the link is lost.",
+   "rationale": "See subsea/K4.md. Checked at K4 A1.",
+   "sources": [
+    "ISSUE-58"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "OT operations",
+   "issue": 58,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "queued commands executed after link loss",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Any link loss, any queue length"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-K4-004",
+   "rev": 1,
+   "title": "Remote re-closing is limited",
+   "statement": "Remote re-closing after a non-locked undervoltage trip shall be limited in number.",
+   "rationale": "See shared/remote-reenergisation.md. Checked at K4 A1.",
+   "sources": [
+    "ISSUE-58"
+   ],
+   "source_class": "programme",
+   "author": "session-6",
+   "owner_role": "safety engineer",
+   "issue": 58,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "environments": [
+    "ENV-SUBSEA"
+   ],
+   "acceptance": {
+    "metric": "remote re-close attempts",
+    "operator": "<=",
+    "threshold": 2,
+    "unit": "count",
+    "conditions": "One undervoltage event, permissive true, area confirmed clear"
+   },
+   "method": "test"
+  }
+ ]
+}
