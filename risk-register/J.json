@@ -62,6 +62,18 @@
    "issue": 51,
    "status": "open",
    "reentry_or_close": "Common-cause review"
+  },
+  {
+   "id": "RSK-J-006",
+   "title": "Three nodes cannot rebuild three storage replicas",
+   "cause_and_effect": "After one node loss there is no spare node to re-replicate to, so data stays under-protected until repair",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Separate storage node or accepted maximum repair time",
+   "owner_role": "platform",
+   "issue": 48,
+   "status": "open",
+   "reentry_or_close": "Storage design decided in #46"
   }
  ]
 }

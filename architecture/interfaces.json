@@ -486,20 +486,18 @@
   },
   {
    "id": "IF-CTRL-01",
-   "rev": 1,
-   "name": "Controller set points",
+   "rev": 2,
+   "name": "Controller set points (reserved, disabled)",
    "provider": "CMP-SITE-PLATFORM",
    "consumer": "CMP-FACILITY-CTRL",
    "medium": "control request",
    "states": [
-    "disabled",
-    "operator approved",
-    "rejected"
+    "disabled"
    ],
    "owner_role": "controls engineer",
    "issue": 47,
-   "failure_response": "Controller holds the last safe internal set point",
-   "compatibility": "Request within the controller's own limits and approved by a local human",
+   "failure_response": "No path exists, so the controller is unaffected",
+   "compatibility": "Carries nothing. A set-point request ends as a record; a person acts at the plant interface. Enabling it needs a reviewed decision in #6, #8 and #47",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",

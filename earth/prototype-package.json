@@ -138,13 +138,6 @@
    "state": "proposed"
   },
   {
-   "id": "IF-CTRL-01",
-   "rev": 1,
-   "owner_role": "controls engineer",
-   "issue": 47,
-   "state": "proposed"
-  },
-  {
    "id": "IF-SAFE-01",
    "rev": 2,
    "owner_role": "functional safety engineer",
@@ -316,7 +309,7 @@
    "cases": {
     "fault": [
      null,
-     30
+     null
     ]
    }
   }
