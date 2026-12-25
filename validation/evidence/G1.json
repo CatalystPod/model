@@ -493,6 +493,58 @@
     }
    ],
    "title": "Handoff lapses if nobody acts before expiry"
+  },
+  {
+   "id": "G1-V03",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    }
+   ],
+   "title": "Controller state counter matches throughout"
+  },
+  {
+   "id": "G1-D24",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "PLANT_STATE_CHANGED"
+     ],
+     "do": "approve",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Controller tripped and restarted while the proposal waited"
+  },
+  {
+   "id": "G1-D25",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "PLANT_STATE_CHANGED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Author leaves out the counter the controller reports"
   }
  ]
 }

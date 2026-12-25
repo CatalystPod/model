@@ -37,6 +37,7 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 - Unexpired fleet intent may arrive late. The site refuses it if it is expired, stale, conflicting or for a replaced device, and accepts it only as desired state. Commands are never queued. (#6 draft, interface revision 2)
 - The G1 gate records agreement. The Z2 broker is separate and does not accept that record as proof.
 - Advice may run on the site platform with telemetry only. It has no path to request plant action.
+- Controllers own their command epoch. A G1 proposal quotes it and is refused if it has moved. (#47 draft)
 - Local work continues for 24 hours without the WAN.
 
 ## Changed here to match

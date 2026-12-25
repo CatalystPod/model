@@ -110,7 +110,15 @@
     {"id": "G1-D23", "title": "Handoff lapses if nobody acts before expiry", "steps": [
       {"do": "submit", "as": "agent", "state": "PENDING_APPROVAL", "codes": []},
       {"do": "approve", "as": "lead", "state": "HUMAN_AUTHORISED", "codes": []},
-      {"do": "handoff", "at": "2027-01-15T10:20:00Z", "valid": false}]}
+      {"do": "handoff", "at": "2027-01-15T10:20:00Z", "valid": false}]},
+    {"id": "G1-V03", "title": "Controller state counter matches throughout", "patch": {"target": {"command_epoch": 41}}, "local": {"command_epoch": 41}, "steps": [
+      {"do": "submit", "as": "agent", "state": "PENDING_APPROVAL", "codes": []},
+      {"do": "approve", "as": "lead", "state": "HUMAN_AUTHORISED", "codes": []}]},
+    {"id": "G1-D24", "title": "Controller tripped and restarted while the proposal waited", "patch": {"target": {"command_epoch": 41}}, "local": {"command_epoch": 41}, "steps": [
+      {"do": "submit", "as": "agent", "state": "PENDING_APPROVAL", "codes": []},
+      {"do": "approve", "as": "lead", "local": {"command_epoch": 43}, "state": "REJECTED", "codes": ["PLANT_STATE_CHANGED"]}]},
+    {"id": "G1-D25", "title": "Author leaves out the counter the controller reports", "local": {"command_epoch": 41}, "steps": [
+      {"do": "submit", "as": "agent", "state": "REJECTED", "codes": ["PLANT_STATE_CHANGED"]}]}
   ],
   "tool_manifests": {
     "allowed": {"tools": [

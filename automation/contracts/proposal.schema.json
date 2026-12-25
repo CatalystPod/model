@@ -25,7 +25,8 @@
     "target": {
       "type": "object", "additionalProperties": false,
       "required": ["asset_id", "identity_epoch"],
-      "properties": {"asset_id": {"type": "string"}, "identity_epoch": {"type": "integer", "minimum": 1}}
+      "properties": {"asset_id": {"type": "string"}, "identity_epoch": {"type": "integer", "minimum": 1},
+                     "command_epoch": {"type": "integer", "minimum": 0, "description": "Controller state counter from the status gateway. Quoted only if the target's controller reports one."}}
     },
     "recommendation": {
       "type": "object", "additionalProperties": false,

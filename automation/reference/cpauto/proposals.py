@@ -144,6 +144,8 @@ class Gate:
             codes.append("LOCAL_STATE_STALE")
         if local["identity_epoch"] != p["target"]["identity_epoch"]:
             codes.append("IDENTITY_CHANGED")
+        if local.get("command_epoch") != p["target"].get("command_epoch"):      # missing on one side also refuses
+            codes.append("PLANT_STATE_CHANGED")
         if local["manual_override"]:
             codes.append("MANUAL_OVERRIDE_ACTIVE")
         if local["protective_latch"]:
