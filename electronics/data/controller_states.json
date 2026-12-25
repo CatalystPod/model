@@ -1,0 +1,416 @@
+{
+ "schema_version": "0.1.0",
+ "status": "conceptual; not a safety function and not controller code",
+ "initial": "OFF",
+ "actors": [
+  "local_operator",
+  "plc",
+  "field_device",
+  "protection_device",
+  "site_broker",
+  "cloud",
+  "ai_agent",
+  "digital_twin"
+ ],
+ "remote_actors": [
+  "site_broker",
+  "cloud",
+  "ai_agent",
+  "digital_twin"
+ ],
+ "energised_states": [
+  "RUN_AUTO",
+  "FALLBACK",
+  "RUN_MANUAL"
+ ],
+ "start_events": [
+  "start_authorised",
+  "manual_on"
+ ],
+ "states": {
+  "OFF": {
+   "outputs": "controller de-energised; equipment in vendor-defined de-energised state"
+  },
+  "SELF_TEST": {
+   "outputs": "no start permissive"
+  },
+  "READY": {
+   "outputs": "no equipment running; permissive true; waits for a person on site"
+  },
+  "RUN_AUTO": {
+   "outputs": "local closed loop on good sensors"
+  },
+  "FALLBACK": {
+   "outputs": "fixed local setting chosen by the cooling study (#17); alarm on; no optimisation"
+  },
+  "RUN_MANUAL": {
+   "outputs": "local operator sets output within hardware limits; trips stay active"
+  },
+  "TRIPPED": {
+   "outputs": "run permissive removed; the protection device has already acted by its own hard-wired path"
+  }
+ },
+ "events": {
+  "power_on": {
+   "actors": [
+    "field_device"
+   ]
+  },
+  "power_lost": {
+   "actors": [
+    "field_device"
+   ]
+  },
+  "self_test_pass": {
+   "actors": [
+    "plc"
+   ]
+  },
+  "self_test_fail": {
+   "actors": [
+    "plc"
+   ]
+  },
+  "sensors_good": {
+   "actors": [
+    "plc"
+   ],
+   "sets": {
+    "sensors": "good"
+   }
+  },
+  "sensors_bad": {
+   "actors": [
+    "plc"
+   ],
+   "sets": {
+    "sensors": "bad"
+   },
+   "covers": "disagreement, stale, open circuit or out-of-range on a sensor the loop needs"
+  },
+  "start_authorised": {
+   "actors": [
+    "local_operator"
+   ]
+  },
+  "stop": {
+   "actors": [
+    "local_operator"
+   ]
+  },
+  "manual_on": {
+   "actors": [
+    "local_operator"
+   ]
+  },
+  "manual_off": {
+   "actors": [
+    "local_operator"
+   ]
+  },
+  "supervisor_heartbeat": {
+   "actors": [
+    "plc"
+   ],
+   "sets": {
+    "host": true
+   }
+  },
+  "supervisor_lost": {
+   "actors": [
+    "plc"
+   ],
+   "sets": {
+    "host": false
+   },
+   "covers": "site software or WAN absent; local control continues unchanged"
+  },
+  "watchdog_expired": {
+   "actors": [
+    "field_device"
+   ],
+   "covers": "external watchdog removes the run permissive"
+  },
+  "trip_asserted": {
+   "actors": [
+    "protection_device"
+   ],
+   "sets": {
+    "trip_active": true,
+    "latch": true
+   },
+   "covers": "the latch lives in the protection device, so it is set even while the controller is off"
+  },
+  "trip_condition_gone": {
+   "actors": [
+    "protection_device"
+   ],
+   "sets": {
+    "trip_active": false
+   }
+  },
+  "latch_reset": {
+   "actors": [
+    "local_operator"
+   ]
+  },
+  "proposal": {
+   "actors": [
+    "cloud",
+    "ai_agent",
+    "digital_twin"
+   ],
+   "covers": "advice only; recorded for a person, never acted on (see #19)"
+  },
+  "approved_request": {
+   "actors": [
+    "site_broker"
+   ],
+   "covers": "IF-CTRL-01. Judged by judge_request; may move one setpoint inside fixed limits, never the state"
+  }
+ },
+ "transitions": [
+  {
+   "id": "T01",
+   "from": [
+    "OFF"
+   ],
+   "on": [
+    "power_on"
+   ],
+   "to": "SELF_TEST",
+   "owner": "controls",
+   "evidence_needed": "Controller start-up timing from vendor",
+   "verification": "Bench power cycle"
+  },
+  {
+   "id": "T02",
+   "from": [
+    "SELF_TEST"
+   ],
+   "on": [
+    "self_test_pass"
+   ],
+   "to": "READY",
+   "when": {
+    "latch": false,
+    "trip_active": false
+   },
+   "owner": "controls",
+   "evidence_needed": "Self-test coverage list",
+   "verification": "Fault insertion on each checked item"
+  },
+  {
+   "id": "T03",
+   "from": [
+    "SELF_TEST"
+   ],
+   "on": [
+    "self_test_pass"
+   ],
+   "to": "TRIPPED",
+   "when": {
+    "latch": true
+   },
+   "owner": "controls",
+   "evidence_needed": "Latch retention across power loss",
+   "verification": "Power cycle while latched"
+  },
+  {
+   "id": "T04",
+   "from": [
+    "SELF_TEST"
+   ],
+   "on": [
+    "self_test_fail"
+   ],
+   "to": "TRIPPED",
+   "sets": {
+    "latch": true
+   },
+   "owner": "controls",
+   "evidence_needed": "Failure list and operator message",
+   "verification": "Fault insertion"
+  },
+  {
+   "id": "T05",
+   "from": [
+    "READY"
+   ],
+   "on": [
+    "start_authorised"
+   ],
+   "to": "RUN_AUTO",
+   "when": {
+    "sensors": "good"
+   },
+   "owner": "controls",
+   "evidence_needed": "Permissive list from #14 and #17",
+   "verification": "Attempt start with each permissive false"
+  },
+  {
+   "id": "T06",
+   "from": [
+    "RUN_AUTO"
+   ],
+   "on": [
+    "sensors_bad"
+   ],
+   "to": "FALLBACK",
+   "owner": "controls",
+   "evidence_needed": "Fallback setting and its thermal margin (#17)",
+   "verification": "Disagreement, stale and open-circuit injection"
+  },
+  {
+   "id": "T07",
+   "from": [
+    "FALLBACK"
+   ],
+   "on": [
+    "start_authorised"
+   ],
+   "to": "RUN_AUTO",
+   "when": {
+    "sensors": "good"
+   },
+   "owner": "controls",
+   "evidence_needed": "Return-to-auto procedure",
+   "verification": "Confirm sensors_good alone does not return to auto"
+  },
+  {
+   "id": "T08",
+   "from": [
+    "READY",
+    "RUN_AUTO",
+    "FALLBACK"
+   ],
+   "on": [
+    "manual_on"
+   ],
+   "to": "RUN_MANUAL",
+   "sets": {
+    "manual": true
+   },
+   "owner": "operations",
+   "evidence_needed": "Local selector and access control",
+   "verification": "Selector test with network disconnected"
+  },
+  {
+   "id": "T09",
+   "from": [
+    "RUN_MANUAL"
+   ],
+   "on": [
+    "manual_off"
+   ],
+   "to": "FALLBACK",
+   "sets": {
+    "manual": false
+   },
+   "owner": "operations",
+   "evidence_needed": "Bumpless transfer requirement",
+   "verification": "Transfer with good and bad sensors"
+  },
+  {
+   "id": "T10",
+   "from": [
+    "RUN_AUTO",
+    "FALLBACK",
+    "RUN_MANUAL"
+   ],
+   "on": [
+    "stop"
+   ],
+   "to": "READY",
+   "sets": {
+    "manual": false
+   },
+   "owner": "operations",
+   "evidence_needed": "Safe stop sequence and coast-down (#14)",
+   "verification": "Stop from each running state"
+  },
+  {
+   "id": "T11",
+   "from": [
+    "SELF_TEST",
+    "READY",
+    "RUN_AUTO",
+    "FALLBACK",
+    "RUN_MANUAL"
+   ],
+   "on": [
+    "watchdog_expired"
+   ],
+   "to": "TRIPPED",
+   "sets": {
+    "latch": true,
+    "manual": false
+   },
+   "owner": "controls",
+   "evidence_needed": "External watchdog part, timeout and relay fail direction",
+   "verification": "Halt the CPU; measure time to loss of permissive"
+  },
+  {
+   "id": "T12",
+   "from": [
+    "SELF_TEST",
+    "READY",
+    "RUN_AUTO",
+    "FALLBACK",
+    "RUN_MANUAL"
+   ],
+   "on": [
+    "trip_asserted"
+   ],
+   "to": "TRIPPED",
+   "sets": {
+    "manual": false
+   },
+   "owner": "independent protection",
+   "evidence_needed": "Vendor evidence and qualified owner for each protective device (#5)",
+   "verification": "Trip with the controller powered off"
+  },
+  {
+   "id": "T13",
+   "from": [
+    "TRIPPED"
+   ],
+   "on": [
+    "latch_reset"
+   ],
+   "to": "READY",
+   "when": {
+    "trip_active": false
+   },
+   "sets": {
+    "latch": false
+   },
+   "owner": "operations",
+   "evidence_needed": "Reset authority and inspection checklist",
+   "verification": "Reset refused while the trip condition is present"
+  },
+  {
+   "id": "T14",
+   "from": [
+    "SELF_TEST",
+    "READY",
+    "RUN_AUTO",
+    "FALLBACK",
+    "RUN_MANUAL",
+    "TRIPPED"
+   ],
+   "on": [
+    "power_lost"
+   ],
+   "to": "OFF",
+   "sets": {
+    "manual": false,
+    "sensors": "unknown",
+    "host": false
+   },
+   "owner": "controls",
+   "evidence_needed": "Hold-up time and retained data list",
+   "verification": "Remove supply in every state"
+  }
+ ]
+}

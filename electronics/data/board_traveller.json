@@ -1,0 +1,133 @@
+{
+ "data_class": "synthetic",
+ "description": "One board through inspection, a failed functional test, rework and repeat. Numbers are invented.",
+ "limits": {
+  "max_rework": 2,
+  "released_firmware": [
+   "cp:rel:agg-fw/1.0.0"
+  ],
+  "measurements": {
+   "rail_3v3": {
+    "lo": 3.2,
+    "hi": 3.4,
+    "unit": "V"
+   },
+   "rtd_simulated_25C": {
+    "lo": 24.8,
+    "hi": 25.2,
+    "unit": "Cel"
+   },
+   "isolation_leakage": {
+    "lo": -0.01,
+    "hi": 0.01,
+    "unit": "mA"
+   }
+  }
+ },
+ "fixtures": {
+  "FX-1": {
+   "calibration_due": "2027-06-30T00:00:00Z",
+   "u95": {
+    "rail_3v3": 0.005,
+    "rtd_simulated_25C": 0.05,
+    "isolation_leakage": 0.001
+   },
+   "golden_checks": [
+    {
+     "at": "2026-12-20T06:00:00Z",
+     "good_board_passed": true,
+     "bad_board_failed": true
+    }
+   ]
+  },
+  "FX-2": {
+   "calibration_due": "2026-12-01T00:00:00Z",
+   "u95": {
+    "rail_3v3": 0.005,
+    "rtd_simulated_25C": 0.05,
+    "isolation_leakage": 0.001
+   },
+   "golden_checks": [
+    {
+     "at": "2026-12-20T06:00:00Z",
+     "good_board_passed": true,
+     "bad_board_failed": true
+    }
+   ]
+  }
+ },
+ "registry": {
+  "PB-0000": "fp-0000"
+ },
+ "board": {
+  "serial": "PB-0001",
+  "device_key_fingerprint": "fp-0001",
+  "design_revision": "cp:rev:SYN-PCB-AGG/B",
+  "records": [
+   {
+    "step": "incoming",
+    "at": "2026-12-20T07:00:00Z",
+    "result": "pass"
+   },
+   {
+    "step": "program",
+    "at": "2026-12-20T07:30:00Z",
+    "result": "pass",
+    "release": "cp:rel:agg-fw/1.0.0",
+    "debug_port_locked": true
+   },
+   {
+    "step": "functional",
+    "at": "2026-12-20T08:00:00Z",
+    "fixture": "FX-1",
+    "measurements": {
+     "rail_3v3": {
+      "value": 3.31,
+      "unit": "V"
+     },
+     "rtd_simulated_25C": {
+      "value": 25.9,
+      "unit": "Cel"
+     },
+     "isolation_leakage": {
+      "value": 0.002,
+      "unit": "mA"
+     }
+    }
+   },
+   {
+    "step": "rework",
+    "at": "2026-12-20T09:00:00Z",
+    "result": "pass",
+    "authorised_by": "synthetic-quality-1",
+    "action": "Replace RTD front-end resistor"
+   },
+   {
+    "step": "program",
+    "at": "2026-12-20T09:30:00Z",
+    "result": "pass",
+    "release": "cp:rel:agg-fw/1.0.0",
+    "debug_port_locked": true
+   },
+   {
+    "step": "functional",
+    "at": "2026-12-20T10:00:00Z",
+    "fixture": "FX-1",
+    "measurements": {
+     "rail_3v3": {
+      "value": 3.31,
+      "unit": "V"
+     },
+     "rtd_simulated_25C": {
+      "value": 25.02,
+      "unit": "Cel"
+     },
+     "isolation_leakage": {
+      "value": 0.002,
+      "unit": "mA"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "release_id": "cp:rel:agg-fw/1.1.0",
+  "version": "1.1.0",
+  "security_counter": 2,
+  "target_revisions": [
+    "cp:rev:SYN-PCB-AGG/B"
+  ],
+  "image": {
+    "size_bytes": 21,
+    "sha256": "28c196a9718d7e588be8e901a3f5d6b50d2976d37a02fd28cc1dc63f8d7898ec"
+  },
+  "requires": {
+    "bootloader": "1.0.0"
+  },
+  "health_deadline_s": 120,
+  "key_id": "rel-1"
+}
