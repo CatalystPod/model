@@ -65,8 +65,8 @@
   },
   {
    "id": "RSK-H-006",
-   "title": "Room-air time is a best case",
-   "cause_and_effect": "The time to 30 °C assumes heat transfer to metal that was never measured; a design may count on time it does not have.",
+   "title": "Very short room-air time",
+   "cause_and_effect": "Air may reach 30 °C in about 5 s after total cooling loss; a design may count on time it does not have. Mixed air and running fans are assumed.",
    "likelihood": "high",
    "consequence": "high",
    "treatment": "Measure with a heater step test; design for automatic local action",

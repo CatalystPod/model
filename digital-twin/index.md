@@ -37,7 +37,7 @@ python3 digital-twin/bench/solvers.py
 
 ## Main simulated finding
 
-With all cooling lost, room air in the compact edge module may reach 30 °C in 5 to 29 seconds. The answer depends on how fast metal absorbs heat, which nobody has measured. See [H3](H3.md).
+With all cooling lost, room air in the compact edge module may reach 30 °C in 4.4 to 6.7 seconds. Server airflow limits how much heat the metal can absorb, so the earlier 28 seconds is out of reach. See [H3](H3.md).
 
 ## Three words we keep apart
 
@@ -68,4 +68,4 @@ Every `cp:tst` and `cp:sim` record must carry one of these. The checker refuses 
 | RSK-H-003 | KiCad and STEP use opposite y directions; an unconverted board misses its holes by 7 mm in our fixture | H2 | Controlled by a check, if the check is run |
 | RSK-H-004 | Usable battery energy falls with power, but S2 treats it as fixed | H3, #14 | Open |
 | RSK-H-005 | Search-excerpt sources may be wrong or out of date | Reviewer | Open, see [sources](sources.md) |
-| RSK-H-006 | Room-air times assume heat transfer that nobody has measured; 28 s is a best case | H3, #17 | Open |
+| RSK-H-006 | Room-air time is only about 5 s, and assumes mixed air and running server fans; nothing is measured | H3, #17 | Open |

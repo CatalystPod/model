@@ -53,6 +53,7 @@ class Coupled(unittest.TestCase):
         x = m.values(m.read("s3_room_air")); r = m.s3_times(x)
         self.assertAlmostEqual(r["air_only_s"], 4.59, 2)
         self.assertAlmostEqual(r["perfect_contact_s"], 27.73, 2)
+        self.assertAlmostEqual(m.s3_times({**x, "air_mass_conductance": 3.1})["time_to_limit_s"], 6.3, 1)  # airflow limit
         for h, near in ((1e-6, r["air_only_s"]), (1e6, r["perfect_contact_s"])):
             self.assertAlmostEqual(m.s3_times({**x, "air_mass_conductance": h})["time_to_limit_s"], near, 2)
         self.assertGreater(m.s3(x, 24, 1, False)["exchange_residual_relative"], 1e-3)

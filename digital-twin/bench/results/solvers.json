@@ -18,8 +18,8 @@
  },
  "S3": {
   "code": "scipy 1.18.1 Radau",
-  "air_Cel": 31.679045136793615,
-  "difference_K": 1.7470561886057112e-07,
+  "air_Cel": 41.85216629661485,
+  "difference_K": 3.117717414369281e-05,
   "limit": 0.001,
   "pass": true
  },
