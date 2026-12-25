@@ -1,0 +1,1375 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-B1-001",
+   "rev": 1,
+   "title": "Local service without WAN",
+   "statement": "The site platform shall keep monitoring, alarms, incidents and operator login available with the WAN down.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "SRE lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "continuous local service",
+    "operator": ">=",
+    "threshold": 24,
+    "unit": "h",
+    "conditions": "WAN down, no fleet contact"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B1-002",
+   "rev": 1,
+   "title": "No duplicate effect",
+   "statement": "The receiver shall apply each sync message at most once.",
+   "rationale": "Needed to meet the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "derived",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "messages applied more than once",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "24 h partition with resends and one crash before and one after commit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B1-003",
+   "rev": 1,
+   "title": "Late intent is checked",
+   "statement": "The site shall refuse late intent that is expired, stale, conflicting or addressed to a replaced device.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "invalid intents accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Reconnection after a partition"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B1-004",
+   "rev": 1,
+   "title": "Fleet intent is authenticated end to end",
+   "statement": "The site shall verify a signature on each fleet intent inside the site.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "OT security lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "unsigned intents accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Fleet connection ends in the site DMZ"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B1-005",
+   "rev": 1,
+   "title": "Old intent after a restore",
+   "statement": "The site shall refuse intent written before its last restore until it is approved again.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "SRE lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "old intents accepted after a restore",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Site restored from backup"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-001",
+   "rev": 1,
+   "title": "Local service without WAN: offline model",
+   "verifies": [
+    "REQ-B1-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-002",
+   "rev": 1,
+   "title": "Local service without WAN: test",
+   "verifies": [
+    "REQ-B1-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-003",
+   "rev": 1,
+   "title": "No duplicate effect: offline model",
+   "verifies": [
+    "REQ-B1-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-004",
+   "rev": 1,
+   "title": "No duplicate effect: test",
+   "verifies": [
+    "REQ-B1-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-005",
+   "rev": 1,
+   "title": "Late intent is checked: offline model",
+   "verifies": [
+    "REQ-B1-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-006",
+   "rev": 1,
+   "title": "Late intent is checked: test",
+   "verifies": [
+    "REQ-B1-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-007",
+   "rev": 1,
+   "title": "Fleet intent is authenticated end to end: test",
+   "verifies": [
+    "REQ-B1-004@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No signature scheme yet",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-008",
+   "rev": 1,
+   "title": "Old intent after a restore: offline model",
+   "verifies": [
+    "REQ-B1-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-009",
+   "rev": 1,
+   "title": "Old intent after a restore: test",
+   "verifies": [
+    "REQ-B1-005@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B2-001",
+   "rev": 1,
+   "title": "Replacement voids old trust",
+   "statement": "The registry shall revoke credentials and test status when a mainboard, BMC or controller board is replaced.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-10"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Asset lead",
+   "issue": 10,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "old credentials accepted after replacement",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Replacement under a work order"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B2-002",
+   "rev": 1,
+   "title": "Duplicate serial is held",
+   "statement": "The registry shall hold a unit whose known serial appears with an unknown key.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-10"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Asset lead",
+   "issue": 10,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "duplicate serials enrolled",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Synthetic enrolment cases"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B2-001",
+   "rev": 1,
+   "title": "Replacement voids old trust: offline model",
+   "verifies": [
+    "REQ-B2-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B2.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B2-002",
+   "rev": 1,
+   "title": "Replacement voids old trust: test",
+   "verifies": [
+    "REQ-B2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B2-003",
+   "rev": 1,
+   "title": "Duplicate serial is held: offline model",
+   "verifies": [
+    "REQ-B2-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B2.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B2-004",
+   "rev": 1,
+   "title": "Duplicate serial is held: test",
+   "verifies": [
+    "REQ-B2-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B3-001",
+   "rev": 1,
+   "title": "Bad readings carry no value",
+   "statement": "The gateway shall send a null value for every reading marked BAD.",
+   "rationale": "Needed to meet the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-24"
+   ],
+   "source_class": "derived",
+   "author": "Session 2",
+   "owner_role": "Metering lead",
+   "issue": 24,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "BAD readings with a value",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All mapped protocols"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B3-002",
+   "rev": 1,
+   "title": "Energy balance gates the ratio",
+   "statement": "The platform shall publish an energy ratio only when every meter node balances within tolerance.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-24"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Metering lead",
+   "issue": 24,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "ratios published with an unbalanced node",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Hourly close"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B3-003",
+   "rev": 1,
+   "title": "Gateway is read-only",
+   "statement": "The gateway shall refuse every operation that writes to a plant device.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-24"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "OT security lead",
+   "issue": 24,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "write operations sent",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Redfish, OPC UA and Modbus"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-001",
+   "rev": 1,
+   "title": "Bad readings carry no value: offline model",
+   "verifies": [
+    "REQ-B3-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B3.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-002",
+   "rev": 1,
+   "title": "Bad readings carry no value: test",
+   "verifies": [
+    "REQ-B3-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-003",
+   "rev": 1,
+   "title": "Energy balance gates the ratio: offline model",
+   "verifies": [
+    "REQ-B3-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B3.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-004",
+   "rev": 1,
+   "title": "Energy balance gates the ratio: test",
+   "verifies": [
+    "REQ-B3-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-005",
+   "rev": 1,
+   "title": "Gateway is read-only: offline model",
+   "verifies": [
+    "REQ-B3-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B3.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B3-006",
+   "rev": 1,
+   "title": "Gateway is read-only: test",
+   "verifies": [
+    "REQ-B3-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B4-001",
+   "rev": 1,
+   "title": "Admission respects reserve",
+   "statement": "Placement shall admit work only when fresh electrical and thermal headroom covers it after the reserve.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-25"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 25,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "admissions beyond limit less reserve",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Headroom at most 60 s old"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B4-002",
+   "rev": 1,
+   "title": "Stale headroom defers",
+   "statement": "Placement shall defer work when headroom is stale or not GOOD.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-25"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 25,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "admissions on stale headroom",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Age over 60 s or quality not GOOD"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B4-001",
+   "rev": 1,
+   "title": "Admission respects reserve: offline model",
+   "verifies": [
+    "REQ-B4-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B4.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B4-002",
+   "rev": 1,
+   "title": "Admission respects reserve: test",
+   "verifies": [
+    "REQ-B4-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B4-003",
+   "rev": 1,
+   "title": "Stale headroom defers: offline model",
+   "verifies": [
+    "REQ-B4-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B4.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B4-004",
+   "rev": 1,
+   "title": "Stale headroom defers: test",
+   "verifies": [
+    "REQ-B4-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B5-001",
+   "rev": 1,
+   "title": "Independent verification",
+   "statement": "The incident service shall resolve an incident only after a second person verifies that the condition is CLEAR.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Operations lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "incidents resolved without a second person",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All severities"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B5-002",
+   "rev": 1,
+   "title": "Critical acknowledgement time",
+   "statement": "A person shall acknowledge a SEV1 incident within the agreed time.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Operations lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "time to acknowledge",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "min",
+    "conditions": "SEV1, site staffed or on call. Working value 5 min."
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B5-003",
+   "rev": 1,
+   "title": "Life-safety alarm class",
+   "statement": "The incident service shall give fire, gas, agent, refrigerant and carbon monoxide alarms the highest severity, whatever the sender states.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Safety lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-08",
+    "HZ-09",
+    "HZ-10",
+    "HZ-11",
+    "HZ-12",
+    "HZ-16",
+    "HZ-27"
+   ],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-LOCAL-ALARM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "life-safety alarms below SEV0",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All senders"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B5-004",
+   "rev": 1,
+   "title": "Silent site is attended",
+   "statement": "The fleet service shall call for attendance in person when every contact path to a site is lost.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Operations lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-22",
+    "HZ-25",
+    "HZ-26"
+   ],
+   "components": [
+    "CMP-FLEET",
+    "CMP-CARRIER-LINK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "silent sites without a SEV1",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "WAN and independent path both past the limit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-001",
+   "rev": 1,
+   "title": "Independent verification: offline model",
+   "verifies": [
+    "REQ-B5-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B5.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-002",
+   "rev": 1,
+   "title": "Independent verification: test",
+   "verifies": [
+    "REQ-B5-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-003",
+   "rev": 1,
+   "title": "Critical acknowledgement time: test",
+   "verifies": [
+    "REQ-B5-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Threshold not set",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-004",
+   "rev": 1,
+   "title": "Life-safety alarm class: offline model",
+   "verifies": [
+    "REQ-B5-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B5.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-005",
+   "rev": 1,
+   "title": "Life-safety alarm class: test",
+   "verifies": [
+    "REQ-B5-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-006",
+   "rev": 1,
+   "title": "Silent site is attended: offline model",
+   "verifies": [
+    "REQ-B5-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B5.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-007",
+   "rev": 1,
+   "title": "Silent site is attended: test",
+   "verifies": [
+    "REQ-B5-004@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B6-001",
+   "rev": 1,
+   "title": "No external dependency",
+   "statement": "No essential site service shall depend on a service outside the site.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-27"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "SRE lead",
+   "issue": 27,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "essential services with an external dependency",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Service catalogue, all dependencies followed"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B6-002",
+   "rev": 1,
+   "title": "Restore time",
+   "statement": "The site team shall restore essential services from local media within the agreed time.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-27"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "SRE lead",
+   "issue": 27,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "restore time",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "min",
+    "conditions": "Edge profile, one person. Model gives 180 min."
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B6-003",
+   "rev": 1,
+   "title": "Outbox survives broker loss",
+   "statement": "The platform shall delete an outbox entry only after the final receiver acknowledges it.",
+   "rationale": "Needed to meet the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-27"
+   ],
+   "source_class": "derived",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 27,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "events lost",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Broker lost with unsynced data"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B6-001",
+   "rev": 1,
+   "title": "No external dependency: offline model",
+   "verifies": [
+    "REQ-B6-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B6.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B6-002",
+   "rev": 1,
+   "title": "No external dependency: test",
+   "verifies": [
+    "REQ-B6-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B6-003",
+   "rev": 1,
+   "title": "Restore time: test",
+   "verifies": [
+    "REQ-B6-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Assumed step times only; no rehearsal",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B6-004",
+   "rev": 1,
+   "title": "Outbox survives broker loss: offline model",
+   "verifies": [
+    "REQ-B6-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B6.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B6-005",
+   "rev": 1,
+   "title": "Outbox survives broker loss: test",
+   "verifies": [
+    "REQ-B6-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B7-001",
+   "rev": 1,
+   "title": "Independent WAN paths",
+   "statement": "Two WAN paths claimed as redundant shall share no physical element inside the site survey boundary.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-46"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Network lead",
+   "issue": 46,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-CARRIER-LINK",
+    "CMP-NETWORK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "shared elements",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Surveyed ducts, trays, switches and supplies"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B7-002",
+   "rev": 1,
+   "title": "Guaranteed traffic is kept",
+   "statement": "The network shall give management, storage replication and rebuild their full budget with one leaf lost.",
+   "rationale": "Needed to meet the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-46"
+   ],
+   "source_class": "derived",
+   "author": "Session 2",
+   "owner_role": "Network lead",
+   "issue": 46,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-NETWORK",
+    "CMP-MGMT-NET",
+    "CMP-STORAGE"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "guaranteed classes short of budget",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "One leaf lost during rebuild and tenant burst"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B7-001",
+   "rev": 1,
+   "title": "Independent WAN paths: offline model",
+   "verifies": [
+    "REQ-B7-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic topology with a shared duct. The failure is the expected finding.",
+   "artifact": "validation/evidence/B7.json",
+   "result": "fail",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B7-002",
+   "rev": 1,
+   "title": "Independent WAN paths: test",
+   "verifies": [
+    "REQ-B7-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B7-003",
+   "rev": 1,
+   "title": "Guaranteed traffic is kept: offline model",
+   "verifies": [
+    "REQ-B7-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B7.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B7-004",
+   "rev": 1,
+   "title": "Guaranteed traffic is kept: test",
+   "verifies": [
+    "REQ-B7-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  }
+ ]
+}

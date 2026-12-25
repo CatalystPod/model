@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.recommendation/1.0",
+  "title": "GET /recommendations response. Shadow output only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "site_id", "generated_at", "valid_until", "mode", "policy", "fallback_used", "inputs", "starts", "limits"],
+  "properties": {
+    "schema": {"const": "cp.recommendation/1.0"},
+    "site_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "valid_until": {"type": "string"},
+    "mode": {"const": "SHADOW"},
+    "policy": {"type": "string"},
+    "fallback_used": {"type": "boolean"},
+    "inputs": {"type": "object", "required": ["tariff", "carbon", "forecast"], "additionalProperties": {"enum": ["PRESENT", "MISSING", "STALE"]}},
+    "starts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["job", "hour"],
+      "properties": {"job": {"type": "string"}, "hour": {"type": "integer", "minimum": 0}}}},
+    "limits": {"type": "object", "required": ["reserve_fraction", "ambient_margin_c"]}
+  }
+}

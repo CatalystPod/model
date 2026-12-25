@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.enrollment/1.0",
+  "title": "POST /enrollments request body",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "site_id", "kind", "manufacturer", "model", "part_number", "part_revision",
+               "serial", "location", "source", "components", "observed_at"],
+  "properties": {
+    "schema": {"const": "cp.enrollment/1.0"},
+    "request_id": {"type": "string"},
+    "site_id": {"type": "string"},
+    "kind": {"enum": ["server", "accelerator_system", "switch", "storage", "controller", "gateway", "sensor", "meter", "pdu", "ups", "cooling_unit", "other"]},
+    "manufacturer": {"type": "string", "minLength": 1},
+    "model": {"type": "string"},
+    "part_number": {"type": "string"},
+    "part_revision": {"type": "string"},
+    "serial": {"type": "string", "minLength": 1},
+    "location": {"type": "string", "description": "Installation address, for example site-a/mod-1/rack-04/u12"},
+    "source": {"enum": ["REDFISH", "GATEWAY", "MANUAL"]},
+    "identity_key": {"type": "string", "description": "Fingerprint of a device-held public key. Absent for devices that hold none."},
+    "attestation": {"enum": ["VERIFIED", "FAILED", "UNSUPPORTED"]},
+    "work_order": {"type": "string"},
+    "components": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["role", "serial"],
+      "properties": {"role": {"type": "string"}, "serial": {"type": "string"}, "part_number": {"type": "string"}, "firmware": {"type": "string"}}}},
+    "observed_at": {"type": "string"}
+  }
+}

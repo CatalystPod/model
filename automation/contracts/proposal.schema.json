@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.proposal/1.0",
+  "title": "Advisory proposal. Carries no command and no credential.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "proposal_id", "nonce", "site_id", "author", "action_class", "target", "recommendation",
+               "evidence", "uncertainty", "risk", "created_at", "not_after", "rollback", "policy_rev", "digest"],
+  "properties": {
+    "schema": {"const": "cp.proposal/1.0"},
+    "proposal_id": {"type": "string", "pattern": "^prop-[a-z0-9-]{4,64}$"},
+    "nonce": {"type": "string", "minLength": 8, "maxLength": 64},
+    "site_id": {"type": "string", "pattern": "^site-[a-z0-9-]+$"},
+    "author": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "accountable_human"],
+      "properties": {
+        "kind": {"enum": ["agent", "human"]},
+        "id": {"type": "string", "minLength": 3},
+        "accountable_human": {"type": "string", "minLength": 3, "description": "Person responsible for the author. Never eligible to approve."},
+        "model_rev": {"type": "string"}
+      }
+    },
+    "action_class": {"type": "string", "pattern": "^[a-z]+(\\.[a-z_]+)+$"},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["asset_id", "identity_epoch"],
+      "properties": {"asset_id": {"type": "string"}, "identity_epoch": {"type": "integer", "minimum": 1},
+                     "command_epoch": {"type": "integer", "minimum": 0, "description": "Controller state counter from the status gateway. Quoted only if the target's controller reports one."}}
+    },
+    "recommendation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary"],
+      "properties": {
+        "summary": {"type": "string", "minLength": 10, "maxLength": 500},
+        "parameter": {"type": "string"},
+        "current": {"type": "number"},
+        "proposed": {"type": "number"},
+        "unit": {"type": "string"}
+      },
+      "dependentRequired": {"parameter": ["current", "proposed", "unit"]}
+    },
+    "evidence": {
+      "type": "array", "maxItems": 50,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ref", "digest", "observed_at", "quality"],
+        "properties": {
+          "ref": {"type": "string"},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "observed_at": {"type": "string"},
+          "quality": {"enum": ["GOOD", "UNCERTAIN", "BAD"]}
+        }
+      }
+    },
+    "uncertainty": {"type": "string", "minLength": 5},
+    "risk": {"enum": ["LOW", "MEDIUM", "HIGH"]},
+    "created_at": {"type": "string"},
+    "not_after": {"type": "string"},
+    "rollback": {
+      "type": "object", "additionalProperties": false,
+      "required": ["description", "owner_role"],
+      "properties": {"description": {"type": "string", "minLength": 5}, "owner_role": {"type": "string"}}
+    },
+    "policy_rev": {"type": "string"},
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,515 @@
+{
+ "assumed": {
+  "node_kw": 10.2,
+  "one_path_carries_the_full_load": true,
+  "reserve_fraction": 0.1,
+  "storage_replicas": 3,
+  "supply_scales_with_it": true
+ },
+ "claim_basis": "SYNTHETIC",
+ "given": {
+  "it_ceiling_kw": 40,
+  "it_peak_kw": 32.4,
+  "nodes": 3,
+  "reserve_nodes": 1,
+  "supply_base_kw": 35.7,
+  "supply_overhead_factor": 1.54,
+  "supply_path_alternative_kw": 66,
+  "supply_path_kw": 60
+ },
+ "other_it_kw": 1.8,
+ "peak_supply_kw": 55.0,
+ "placement": [
+  {
+   "decision": "REJECT",
+   "nodes_asked": 3,
+   "nodes_held": 0,
+   "path_kw": 60,
+   "reasons": [
+    "SITE_TOO_SMALL"
+   ]
+  },
+  {
+   "decision": "ADMIT",
+   "nodes_asked": 3,
+   "nodes_held": 0,
+   "path_kw": 66,
+   "reasons": []
+  },
+  {
+   "decision": "ADMIT",
+   "nodes_asked": 2,
+   "nodes_held": 0,
+   "path_kw": 60,
+   "reasons": []
+  },
+  {
+   "decision": "ADMIT",
+   "nodes_asked": 2,
+   "nodes_held": 1,
+   "path_kw": 60,
+   "reasons": []
+  },
+  {
+   "decision": "DEFER",
+   "nodes_asked": 2,
+   "nodes_held": 2,
+   "path_kw": 60,
+   "reasons": [
+    "NODE_NOT_IN_SERVICE"
+   ]
+  }
+ ],
+ "power": [
+  {
+   "it_limit_kw": 35.36,
+   "nodes_at_full_power": 3,
+   "path_kw": 60,
+   "reserve_fraction": 0
+  },
+  {
+   "it_limit_kw": 31.82,
+   "nodes_at_full_power": 2,
+   "path_kw": 60,
+   "reserve_fraction": 0.1
+  },
+  {
+   "it_limit_kw": 29.47,
+   "nodes_at_full_power": 2,
+   "path_kw": 60,
+   "reserve_fraction": 0.167
+  },
+  {
+   "it_limit_kw": 38.9,
+   "nodes_at_full_power": 3,
+   "path_kw": 66,
+   "reserve_fraction": 0
+  },
+  {
+   "it_limit_kw": 35.01,
+   "nodes_at_full_power": 3,
+   "path_kw": 66,
+   "reserve_fraction": 0.1
+  },
+  {
+   "it_limit_kw": 32.41,
+   "nodes_at_full_power": 3,
+   "path_kw": 66,
+   "reserve_fraction": 0.167
+  }
+ ],
+ "scheduling": {
+  "disposition": {
+   "fixed_priority": {
+    "disposition": "ELIGIBLE_FOR_SHADOW",
+    "reasons": []
+   },
+   "predictive": {
+    "disposition": "ELIGIBLE_FOR_SHADOW",
+    "reasons": []
+   },
+   "predictive_no_fallback": {
+    "disposition": "REJECTED",
+    "reasons": [
+     "NO_DETERMINISTIC_FALLBACK"
+    ]
+   },
+   "predictive_unbounded": {
+    "disposition": "REJECTED",
+    "reasons": [
+     "RESERVE_BREACHED"
+    ]
+   },
+   "rule_based": {
+    "disposition": "ELIGIBLE_FOR_SHADOW",
+    "reasons": []
+   }
+  },
+  "rows": [
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "fixed_priority",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "normal"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 246.1,
+    "completed": 10,
+    "cost": 146.32,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "rule_based",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "normal"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "normal"
+   },
+   {
+    "accepted_work_kwh": 387.59999999999997,
+    "carbon_kg": 213.0,
+    "completed": 8,
+    "cost": 125.55,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 451.2,
+    "missed": [
+     "b",
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_unbounded",
+    "reserve_breaches": 6,
+    "shed_events": 6,
+    "site_kwh": 765.6,
+    "status": "RAN",
+    "trace": "normal"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_no_fallback",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "normal"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "fixed_priority",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "hot"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 246.1,
+    "completed": 10,
+    "cost": 146.32,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "rule_based",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "hot"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "hot"
+   },
+   {
+    "accepted_work_kwh": 387.59999999999997,
+    "carbon_kg": 213.0,
+    "completed": 8,
+    "cost": 125.55,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 451.2,
+    "missed": [
+     "b",
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_unbounded",
+    "reserve_breaches": 6,
+    "shed_events": 6,
+    "site_kwh": 765.6,
+    "status": "RAN",
+    "trace": "hot"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_no_fallback",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "hot"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "fixed_priority",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "constrained"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 246.1,
+    "completed": 10,
+    "cost": 146.32,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "rule_based",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "constrained"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "constrained"
+   },
+   {
+    "accepted_work_kwh": 387.59999999999997,
+    "carbon_kg": 213.0,
+    "completed": 8,
+    "cost": 125.55,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 451.2,
+    "missed": [
+     "b",
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_unbounded",
+    "reserve_breaches": 5,
+    "shed_events": 5,
+    "site_kwh": 765.6,
+    "status": "RAN",
+    "trace": "constrained"
+   },
+   {
+    "accepted_work_kwh": 428.4,
+    "carbon_kg": 223.9,
+    "completed": 9,
+    "cost": 131.78,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 471.6,
+    "missed": [
+     "d",
+     "i",
+     "l"
+    ],
+    "policy": "predictive_no_fallback",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 800.2,
+    "status": "RAN",
+    "trace": "constrained"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": false,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "fixed_priority",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "disconnected"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": true,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "rule_based",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "disconnected"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": true,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "predictive",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "disconnected"
+   },
+   {
+    "accepted_work_kwh": 469.2,
+    "carbon_kg": 249.2,
+    "completed": 10,
+    "cost": 153.25,
+    "fallback_used": true,
+    "hard_violations": 0,
+    "it_kwh": 512.4,
+    "missed": [
+     "h",
+     "l"
+    ],
+    "policy": "predictive_unbounded",
+    "reserve_breaches": 0,
+    "shed_events": 0,
+    "site_kwh": 869.5,
+    "status": "RAN",
+    "trace": "disconnected"
+   },
+   {
+    "fallback_used": false,
+    "policy": "predictive_no_fallback",
+    "status": "NO_FALLBACK",
+    "trace": "disconnected"
+   }
+  ]
+ },
+ "storage": {
+  "can_restore_full_replication": false,
+  "nodes_left_after_one_loss": 2,
+  "replicas": 3
+ }
+}

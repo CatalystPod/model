@@ -1,0 +1,54 @@
+{
+  "note": "Synthetic site. 141 GB per accelerator and 10200 W per system are vendor maxima for DGX H200 (source S-NV1). All other values are illustrative.",
+  "now": "2027-01-15T10:00:00Z",
+  "snapshot": {
+    "schema": "cp.capacity.snapshot/1.0", "snapshot_id": "snap-1", "site_id": "site-a", "wan": "UP",
+    "headroom": {
+      "electrical": {
+        "ckt-a": {"limit_w": 14000, "used_w": 4000, "reserve_w": 1400, "observed_at": "2027-01-15T09:59:40Z", "quality": "GOOD"},
+        "ckt-b": {"limit_w": 14000, "used_w": 3000, "reserve_w": 1400, "observed_at": "2027-01-15T09:59:40Z", "quality": "GOOD"},
+        "ckt-g1": {"limit_w": 24000, "used_w": 0, "reserve_w": 2400, "observed_at": "2027-01-15T09:59:40Z", "quality": "GOOD"},
+        "ckt-g2": {"limit_w": 24000, "used_w": 0, "reserve_w": 2400, "observed_at": "2027-01-15T09:59:40Z", "quality": "GOOD"}},
+      "thermal": {"loop-1": {"limit_w": 60000, "used_w": 7000, "reserve_w": 9000, "observed_at": "2027-01-15T09:59:40Z", "quality": "GOOD"}}},
+    "nodes": [
+      {"node": "cpu-01", "rack": "r1", "circuit": "ckt-a", "cooling": "loop-1", "fabric": "eth-1", "state": "IN_SERVICE", "cpu_free": 40, "cpu_total": 64, "memory_free_gb": 200, "memory_total_gb": 512, "scratch_free_gb": 3000, "tenants": ["t-1"], "accelerators_free": 0, "accelerators_total": 0, "accelerator_memory_gb": 0},
+      {"node": "cpu-02", "rack": "r2", "circuit": "ckt-b", "cooling": "loop-1", "fabric": "eth-1", "state": "IN_SERVICE", "cpu_free": 48, "cpu_total": 64, "memory_free_gb": 300, "memory_total_gb": 512, "scratch_free_gb": 3000, "tenants": [], "accelerators_free": 0, "accelerators_total": 0, "accelerator_memory_gb": 0},
+      {"node": "gpu-01", "rack": "g1", "circuit": "ckt-g1", "cooling": "loop-1", "fabric": "ib-1", "state": "IN_SERVICE", "cpu_free": 100, "cpu_total": 112, "memory_free_gb": 1900, "memory_total_gb": 2000, "scratch_free_gb": 25000, "tenants": [], "accelerators_free": 8, "accelerators_total": 8, "accelerator_memory_gb": 141},
+      {"node": "gpu-02", "rack": "g1", "circuit": "ckt-g1", "cooling": "loop-1", "fabric": "ib-1", "state": "IN_SERVICE", "cpu_free": 100, "cpu_total": 112, "memory_free_gb": 1900, "memory_total_gb": 2000, "scratch_free_gb": 25000, "tenants": [], "accelerators_free": 8, "accelerators_total": 8, "accelerator_memory_gb": 141},
+      {"node": "gpu-03", "rack": "g2", "circuit": "ckt-g2", "cooling": "loop-1", "fabric": "ib-1", "state": "IN_SERVICE", "cpu_free": 100, "cpu_total": 112, "memory_free_gb": 1900, "memory_total_gb": 2000, "scratch_free_gb": 25000, "tenants": [], "accelerators_free": 8, "accelerators_total": 8, "accelerator_memory_gb": 141}],
+    "datasets": {"corpus": {"healthy_replicas": 3, "local": true}, "remote-corpus": {"healthy_replicas": 3, "local": false}}
+  },
+  "requests": {
+    "cpu": {"schema": "cp.placement.request/1.0", "request_id": "pl-cpu", "tenant_id": "t-1", "workload_class": "cpu_service", "replicas": 2, "gang": false,
+      "per_replica": {"cpu": 8, "memory_gb": 32, "power_w": 250}, "spread": "rack", "isolation": "shared_node", "priority": 50, "preemptible": false,
+      "duration_s": 86400, "deadline": null, "not_after": "2027-01-15T11:00:00Z", "data": {"dataset": null, "min_replicas": 0}, "requires_wan": false},
+    "inference": {"schema": "cp.placement.request/1.0", "request_id": "pl-inf", "tenant_id": "t-2", "workload_class": "accelerated_inference", "replicas": 1, "gang": false,
+      "per_replica": {"cpu": 16, "memory_gb": 128, "power_w": 2600, "accelerators": 2, "accelerator_memory": {"weights_gb": 140, "kv_cache_gb": 85.9, "runtime_gb": 6, "fragmentation": 0.05}},
+      "spread": "none", "isolation": "dedicated_node", "priority": 70, "preemptible": false, "duration_s": 86400, "deadline": null,
+      "not_after": "2027-01-15T11:00:00Z", "data": {"dataset": "corpus", "min_replicas": 2}, "requires_wan": false},
+    "batch": {"schema": "cp.placement.request/1.0", "request_id": "pl-batch", "tenant_id": "t-3", "workload_class": "distributed_batch", "replicas": 3, "gang": true,
+      "per_replica": {"cpu": 90, "memory_gb": 1000, "power_w": 10200, "accelerators": 8, "accelerator_memory": {"weights_gb": 140, "kv_cache_gb": 0, "runtime_gb": 60, "fragmentation": 0.05}},
+      "spread": "node", "isolation": "dedicated_node", "priority": 30, "preemptible": true, "duration_s": 14400, "deadline": "2027-01-16T00:00:00Z",
+      "not_after": "2027-01-15T11:00:00Z", "data": {"dataset": "corpus", "min_replicas": 2, "scratch_gb": 5000}, "requires_wan": false}
+  },
+  "cases": [
+    {"id": "B4-01", "title": "CPU service on two racks", "request": "cpu", "decision": "ADMIT", "reasons": [], "nodes": ["cpu-01", "cpu-02"]},
+    {"id": "B4-02", "title": "CPU service wants more racks than exist", "request": "cpu", "patch": {"replicas": 5}, "decision": "REJECT", "reasons": ["TOO_FEW_FAILURE_DOMAINS"]},
+    {"id": "B4-03", "title": "CPU replica larger than any node", "request": "cpu", "patch": {"per_replica": {"cpu": 200}}, "decision": "REJECT", "reasons": ["NODE_TOO_SMALL"]},
+    {"id": "B4-04", "title": "Memory-bound inference on two devices", "request": "inference", "decision": "ADMIT", "reasons": [], "nodes": ["gpu-01"]},
+    {"id": "B4-05", "title": "Same model on one device: weights alone nearly fill it", "request": "inference", "patch": {"per_replica": {"accelerators": 1}}, "decision": "REJECT", "reasons": ["ACCELERATOR_MEMORY_EXCEEDED"]},
+    {"id": "B4-06", "title": "Distributed batch needs three nodes at peak power", "request": "batch", "decision": "ADMIT", "reasons": [], "nodes": ["gpu-01", "gpu-02", "gpu-03"]},
+    {"id": "B4-07", "title": "Batch blocked by one held node: none start", "request": "batch", "node_patch": {"gpu-03": {"state": "HELD"}}, "decision": "DEFER", "reasons": ["NODE_NOT_IN_SERVICE"]},
+    {"id": "B4-08", "title": "Batch cannot finish before its deadline", "request": "batch", "patch": {"deadline": "2027-01-15T12:00:00Z"}, "decision": "REJECT", "reasons": ["DEADLINE_INFEASIBLE"]},
+    {"id": "B4-09", "title": "Stale electrical headroom", "request": "inference", "snapshot_patch": {"headroom": {"electrical": {"ckt-g1": {"observed_at": "2027-01-15T09:50:00Z"}, "ckt-g2": {"observed_at": "2027-01-15T09:50:00Z"}}}}, "decision": "DEFER", "reasons": ["ELECTRICAL_HEADROOM_STALE"]},
+    {"id": "B4-10", "title": "Thermal reading marked uncertain", "request": "cpu", "snapshot_patch": {"headroom": {"thermal": {"loop-1": {"quality": "UNCERTAIN"}}}}, "decision": "DEFER", "reasons": ["THERMAL_HEADROOM_STALE"]},
+    {"id": "B4-11", "title": "Dataset replicas unavailable", "request": "inference", "snapshot_patch": {"datasets": {"corpus": {"healthy_replicas": 1}}}, "decision": "DEFER", "reasons": ["DATA_REPLICAS_UNAVAILABLE"]},
+    {"id": "B4-12", "title": "Lost uplink, work needs the WAN", "request": "cpu", "patch": {"requires_wan": true}, "snapshot_patch": {"wan": "DOWN"}, "decision": "DEFER", "reasons": ["WAN_DOWN"]},
+    {"id": "B4-13", "title": "Lost uplink, data is local: documented degraded policy", "request": "inference", "snapshot_patch": {"wan": "DOWN"}, "decision": "ADMIT", "reasons": [], "nodes": ["gpu-01"], "degraded_policy": "LOCAL_DATA_ONLY"},
+    {"id": "B4-14", "title": "Lost uplink, data is remote", "request": "inference", "patch": {"data": {"dataset": "remote-corpus"}}, "snapshot_patch": {"wan": "DOWN"}, "decision": "DEFER", "reasons": ["DATA_NOT_LOCAL"]},
+    {"id": "B4-15", "title": "Loop heat limit reached although circuits have room", "request": "batch", "snapshot_patch": {"headroom": {"thermal": {"loop-1": {"used_w": 25000}}}}, "decision": "DEFER", "reasons": ["THERMAL_HEADROOM_SHORT"]},
+    {"id": "B4-16", "title": "Another tenant holds every accelerated node", "request": "inference", "node_patch": {"gpu-01": {"tenants": ["t-9"]}, "gpu-02": {"tenants": ["t-9"]}, "gpu-03": {"tenants": ["dedicated:t-9"]}}, "decision": "DEFER", "reasons": ["TENANT_ISOLATION"]},
+    {"id": "B4-17", "title": "Request sat in a queue past its expiry", "request": "cpu", "patch": {"not_after": "2027-01-15T09:59:00Z"}, "decision": "REJECT", "reasons": ["REQUEST_EXPIRED"]},
+    {"id": "B4-18", "title": "Gang larger than the site could ever power", "request": "batch", "patch": {"replicas": 3, "per_replica": {"power_w": 11000}}, "decision": "REJECT", "reasons": ["SITE_TOO_SMALL"]}
+  ]
+}

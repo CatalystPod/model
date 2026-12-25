@@ -1,0 +1,28 @@
+{
+  "note": "Synthetic manufacturers, serials and fingerprints.",
+  "location": "site-a/mod-1/rack-04/u12",
+  "base": {
+    "schema": "cp.enrollment/1.0", "request_id": "req-1", "site_id": "site-a", "kind": "server", "manufacturer": "ExampleCo",
+    "model": "EX-2U", "part_number": "EX2U-100", "part_revision": "C", "serial": "SN-1001", "location": "site-a/mod-1/rack-04/u12",
+    "source": "REDFISH", "identity_key": "fp-aaaa", "attestation": "VERIFIED",
+    "components": [{"role": "mainboard", "serial": "MB-1", "firmware": "1.2.0"}, {"role": "bmc", "serial": "BMC-1", "firmware": "7.10"}],
+    "observed_at": "2027-01-10T08:00:00Z"
+  },
+  "expected": [["ExampleCo", "SN-1001", "EX2U-100", "C"], ["ExampleCo", "SN-2002", "EX2U-100", "C"]],
+  "cases": [
+    {"id": "B2-01", "title": "Same request sent twice", "patch": {}, "same_request": true, "status": "ENROLLED", "epoch": 1, "state": "IN_SERVICE"},
+    {"id": "B2-02", "title": "Rediscovery of the same unit in place", "patch": {}, "status": "ALREADY_ENROLLED", "epoch": 1, "state": "IN_SERVICE"},
+    {"id": "B2-03", "title": "Duplicate serial presenting another key", "patch": {"identity_key": "fp-zzzz", "location": "site-a/mod-1/rack-05/u01"}, "status": "DUPLICATE_SERIAL_HELD", "epoch": 1, "state": "HELD"},
+    {"id": "B2-04", "title": "Unit moved under a work order", "patch": {"location": "site-a/mod-1/rack-05/u01", "work_order": "wo-7"}, "status": "MOVED_RETEST_REQUIRED", "epoch": 1, "state": "ENROLLED_UNTESTED"},
+    {"id": "B2-05", "title": "Unit moved with no work order", "patch": {"location": "site-a/mod-1/rack-05/u01"}, "status": "MOVED_WITHOUT_WORK_ORDER", "epoch": 1, "state": "HELD"},
+    {"id": "B2-06", "title": "Mainboard replaced under a work order", "patch": {"identity_key": "fp-bbbb", "work_order": "wo-8", "components": [{"role": "mainboard", "serial": "MB-2"}, {"role": "bmc", "serial": "BMC-2"}]}, "status": "BOARD_REPLACED_NEW_EPOCH", "epoch": 2, "state": "ENROLLED_UNTESTED"},
+    {"id": "B2-07", "title": "Board changed with no work order", "patch": {"components": [{"role": "mainboard", "serial": "MB-2"}, {"role": "bmc", "serial": "BMC-1"}]}, "status": "BOARD_CHANGED_WITHOUT_WORK_ORDER", "epoch": 1, "state": "HELD"},
+    {"id": "B2-08", "title": "Retired unit returns", "retire_first": true, "patch": {}, "status": "IDENTITY_REVOKED", "epoch": 1, "state": "RETIRED"},
+    {"id": "B2-09", "title": "Different unit at the same rack address", "patch": {"serial": "SN-2002", "identity_key": "fp-cccc", "work_order": "wo-9", "components": [{"role": "mainboard", "serial": "MB-9"}]}, "status": "REPLACEMENT_ENROLLED", "epoch": 1, "state": "REMOVED"},
+    {"id": "B2-10", "title": "Same address, no work order", "patch": {"serial": "SN-2002", "identity_key": "fp-cccc"}, "status": "LOCATION_OCCUPIED", "epoch": 1, "state": "IN_SERVICE"},
+    {"id": "B2-11", "title": "Unit nobody ordered", "patch": {"serial": "SN-9999", "identity_key": "fp-dddd", "location": "site-a/mod-1/rack-05/u01"}, "status": "PENDING_REVIEW_UNEXPECTED", "epoch": null, "state": "IN_SERVICE"},
+    {"id": "B2-12", "title": "Known key presented by another serial", "patch": {"serial": "SN-2002", "location": "site-a/mod-1/rack-05/u01"}, "status": "KEY_BOUND_TO_OTHER_SERIAL", "epoch": 1, "state": "IN_SERVICE"},
+    {"id": "B2-13", "title": "Attestation fails", "patch": {"attestation": "FAILED"}, "status": "ATTESTATION_FAILED", "epoch": 1, "state": "IN_SERVICE"},
+    {"id": "B2-14", "title": "Part revision differs from the purchase record", "patch": {"serial": "SN-2002", "identity_key": "fp-cccc", "part_revision": "D", "location": "site-a/mod-1/rack-05/u01"}, "status": "PART_MISMATCH", "epoch": null, "state": "IN_SERVICE"}
+  ]
+}

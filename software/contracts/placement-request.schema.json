@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.placement.request/1.0",
+  "title": "POST /placements request body",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "tenant_id", "workload_class", "replicas", "gang", "per_replica", "spread", "isolation",
+               "priority", "preemptible", "duration_s", "deadline", "not_after", "data", "requires_wan"],
+  "properties": {
+    "schema": {"const": "cp.placement.request/1.0"},
+    "request_id": {"type": "string"},
+    "tenant_id": {"type": "string"},
+    "workload_class": {"enum": ["cpu_service", "accelerated_inference", "distributed_batch"]},
+    "replicas": {"type": "integer", "minimum": 1, "maximum": 1024},
+    "gang": {"type": "boolean", "description": "All replicas start together on one fabric, or none start"},
+    "per_replica": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cpu", "memory_gb", "power_w"],
+      "properties": {
+        "cpu": {"type": "number", "exclusiveMinimum": 0},
+        "memory_gb": {"type": "number", "exclusiveMinimum": 0},
+        "power_w": {"type": "number", "exclusiveMinimum": 0, "description": "Peak electrical draw to reserve, not an average"},
+        "accelerators": {"type": "integer", "minimum": 1},
+        "accelerator_memory": {
+          "type": "object", "additionalProperties": false,
+          "required": ["weights_gb", "kv_cache_gb", "runtime_gb", "fragmentation"],
+          "properties": {"weights_gb": {"type": "number", "minimum": 0}, "kv_cache_gb": {"type": "number", "minimum": 0},
+                         "runtime_gb": {"type": "number", "exclusiveMinimum": 0, "description": "Context, libraries and activations on each device"},
+                         "fragmentation": {"type": "number", "minimum": 0, "maximum": 0.5}}
+        }
+      },
+      "dependentRequired": {"accelerators": ["accelerator_memory"], "accelerator_memory": ["accelerators"]}
+    },
+    "spread": {"enum": ["none", "node", "rack"]},
+    "isolation": {"enum": ["shared_node", "dedicated_node"]},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 100},
+    "preemptible": {"type": "boolean"},
+    "duration_s": {"type": "integer", "minimum": 1},
+    "deadline": {"type": ["string", "null"]},
+    "not_after": {"type": "string"},
+    "data": {"type": "object", "additionalProperties": false, "required": ["dataset", "min_replicas"],
+             "properties": {"dataset": {"type": ["string", "null"]}, "min_replicas": {"type": "integer", "minimum": 0}, "scratch_gb": {"type": "number", "minimum": 0}}},
+    "requires_wan": {"type": "boolean"}
+  }
+}

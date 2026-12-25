@@ -1,0 +1,30 @@
+{
+  "note": "Synthetic. Meter accuracies and losses are illustrative, not datasheet values.",
+  "hour": "2027-01-15T10:00:00Z",
+  "period_s": 300,
+  "max_kw": 150,
+  "base": {"site_id": "site-a", "asset_id": "asset-mtr-main", "identity_epoch": 1, "installation_id": "inst-1", "gateway_id": "gw-1", "epoch": 1, "seq": 1},
+  "protocol_cases": [
+    {"id": "B3-P1", "map": "redfish", "input": {"Reading": 412.5, "ReadingUnits": "W", "ReadingTime": "2027-01-15T10:00:00Z", "Status": {"State": "Enabled"}}, "point": {"signal": "input_power", "kind": "gauge", "unit": "W", "point": "/redfish/v1/Chassis/1/Sensors/InputPower", "mapping_rev": "map-3"}, "quality": "GOOD", "value": 412.5, "reasons": []},
+    {"id": "B3-P2", "map": "redfish", "input": {"Reading": 0.4125, "ReadingUnits": "kW", "ReadingTime": "2027-01-15T10:00:00Z"}, "point": {"signal": "input_power", "kind": "gauge", "unit": "W", "point": "/redfish/v1/Chassis/1/Sensors/InputPower", "mapping_rev": "map-3"}, "quality": "BAD", "value": null, "reasons": ["UNIT_MISMATCH"]},
+    {"id": "B3-P3", "map": "redfish", "input": {"Reading": null, "ReadingUnits": "W"}, "point": {"signal": "input_power", "kind": "gauge", "unit": "W", "point": "p", "mapping_rev": "map-3"}, "quality": "BAD", "value": null, "reasons": ["NO_READING"]},
+    {"id": "B3-P4", "map": "opcua", "input": {"Value": 20.4, "StatusCode": 0, "SourceTimestamp": "2027-01-15T10:00:00Z"}, "point": {"signal": "supply_temperature", "kind": "gauge", "unit": "Cel", "point": "ns=2;s=CDU1.SupplyT", "mapping_rev": "map-3", "range": [-20, 90]}, "quality": "GOOD", "value": 20.4, "reasons": []},
+    {"id": "B3-P5", "map": "opcua", "input": {"Value": 20.4, "StatusCode": 1073741824, "SourceTimestamp": "2027-01-15T10:00:00Z"}, "point": {"signal": "supply_temperature", "kind": "gauge", "unit": "Cel", "point": "ns=2;s=CDU1.SupplyT", "mapping_rev": "map-3"}, "quality": "UNCERTAIN", "value": 20.4, "reasons": ["SOURCE_UNCERTAIN"]},
+    {"id": "B3-P6", "map": "opcua", "input": {"Value": null, "StatusCode": 2147483648}, "point": {"signal": "supply_temperature", "kind": "gauge", "unit": "Cel", "point": "ns=2;s=CDU1.SupplyT", "mapping_rev": "map-3"}, "quality": "BAD", "value": null, "reasons": ["SOURCE_BAD"]},
+    {"id": "B3-P7", "map": "modbus", "input": [1, 57920], "point": {"signal": "energy_total", "kind": "counter", "unit": "kW.h", "point": "unit 3, input 30001-30002", "mapping_rev": "map-3", "type": "uint32", "word_order": "big", "scale": 0.1}, "quality": "GOOD", "value": 12345.6, "reasons": []},
+    {"id": "B3-P8", "map": "modbus", "input": [57920, 1], "point": {"signal": "energy_total", "kind": "counter", "unit": "kW.h", "point": "unit 3, input 30001-30002", "mapping_rev": "map-3", "type": "uint32", "word_order": "big", "scale": 0.1, "range": [0, 10000000]}, "quality": "BAD", "value": null, "reasons": ["OUT_OF_RANGE"]},
+    {"id": "B3-P9", "map": "modbus", "input": null, "point": {"signal": "energy_total", "kind": "counter", "unit": "kW.h", "point": "p", "mapping_rev": "map-3", "type": "uint32", "word_order": "big", "scale": 0.1}, "quality": "BAD", "value": null, "reasons": ["BUS_TIMEOUT"]}
+  ],
+  "balance": {
+    "root": "main",
+    "meters": {
+      "main": {"parent": null, "accuracy": 0.005, "expected_loss_kwh": 0.4, "loss_tolerance_kwh": 0.2},
+      "ups_in": {"parent": "main", "accuracy": 0.005, "expected_loss_kwh": 4.0, "loss_tolerance_kwh": 0.8},
+      "cooling": {"parent": "main", "accuracy": 0.01},
+      "auxiliary": {"parent": "main", "accuracy": 0.01},
+      "it_a": {"parent": "ups_in", "accuracy": 0.01, "it_boundary": true},
+      "it_b": {"parent": "ups_in", "accuracy": 0.01, "it_boundary": true}
+    },
+    "power_kw": {"main": 110.6, "ups_in": 84.3, "cooling": 22.8, "auxiliary": 3.0, "it_a": 42.0, "it_b": 38.0}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.error/1.0",
+  "title": "Error body shared by every endpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "code", "message", "retry", "correlation_id"],
+  "properties": {
+    "schema": {"const": "cp.error/1.0"},
+    "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+    "message": {"type": "string"},
+    "retry": {"enum": ["NEVER", "SAME_REQUEST", "AFTER_REFRESH"]},
+    "retry_after_s": {"type": "integer", "minimum": 0},
+    "correlation_id": {"type": "string"},
+    "details": {"type": "object"}
+  }
+}

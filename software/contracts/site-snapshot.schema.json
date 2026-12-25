@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.site.snapshot/1.0",
+  "title": "GET /sites/{id}/snapshot response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "site_id", "authority_epoch", "taken_at", "clock", "cursors", "objects", "gaps", "quarantine", "digest"],
+  "properties": {
+    "schema": {"const": "cp.site.snapshot/1.0"},
+    "site_id": {"type": "string"},
+    "authority_epoch": {"type": "integer", "minimum": 1},
+    "taken_at": {"type": "string"},
+    "clock": {"enum": ["TRUSTED", "UNTRUSTED"]},
+    "cursors": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "objects": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["object", "rev", "source", "frozen"],
+      "properties": {"object": {"type": "string"}, "rev": {"type": "integer"}, "source": {"enum": ["FLEET", "LOCAL"]},
+                     "spec": {"type": "object"}, "frozen": {"type": "boolean"}}}},
+    "gaps": {"type": "array", "items": {"type": "object", "required": ["from_seq", "through_seq", "reason"]}},
+    "quarantine": {"type": "array", "items": {"type": "object", "required": ["seq", "code"]}},
+    "digest": {"type": "string"}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.workorder/1.0",
+  "title": "POST /work-orders request and record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "work_order_id", "incident_id", "asset_id", "identity_epoch", "task", "requested_by", "access", "isolation", "state", "evidence"],
+  "properties": {
+    "schema": {"const": "cp.workorder/1.0"},
+    "work_order_id": {"type": "string"},
+    "incident_id": {"type": ["string", "null"]},
+    "asset_id": {"type": "string"},
+    "identity_epoch": {"type": "integer", "minimum": 1},
+    "task": {"type": "string", "minLength": 5},
+    "requested_by": {"type": "string"},
+    "access": {"type": "object", "additionalProperties": false, "required": ["approved_by", "valid_from", "valid_to"],
+      "properties": {"approved_by": {"type": ["string", "null"]}, "valid_from": {"type": ["string", "null"]}, "valid_to": {"type": ["string", "null"]}}},
+    "isolation": {"type": "object", "additionalProperties": false, "required": ["required", "permit_ref"],
+      "properties": {"required": {"type": "boolean"}, "permit_ref": {"type": ["string", "null"], "description": "Reference to the site's own permit system. This record is not a permit."}}},
+    "state": {"enum": ["REQUESTED", "ACCESS_APPROVED", "IN_PROGRESS", "WORK_DONE", "VERIFIED", "VERIFICATION_FAILED", "CANCELLED"]},
+    "performed_by": {"type": ["string", "null"]},
+    "verified_by": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["ref", "digest"]}}
+  }
+}

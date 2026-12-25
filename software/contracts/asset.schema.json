@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.asset/1.0",
+  "title": "GET /assets/{id} response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "asset_id", "site_id", "kind", "manufacturer", "serial", "part_number", "part_revision", "identity_epoch",
+               "state", "trust", "test_status", "installations", "credentials", "components", "history"],
+  "properties": {
+    "schema": {"const": "cp.asset/1.0"},
+    "asset_id": {"type": "string"},
+    "site_id": {"type": "string"},
+    "kind": {"type": "string"},
+    "manufacturer": {"type": "string"},
+    "model": {"type": "string"},
+    "serial": {"type": "string"},
+    "part_number": {"type": "string"},
+    "part_revision": {"type": "string"},
+    "identity_key": {"type": ["string", "null"]},
+    "identity_epoch": {"type": "integer", "minimum": 1},
+    "state": {"enum": ["ENROLLED_UNTESTED", "IN_SERVICE", "HELD", "REMOVED", "RETIRED"]},
+    "trust": {"enum": ["ATTESTED", "RECORD_ONLY", "HELD", "REVOKED"]},
+    "test_status": {"enum": ["NONE", "PASSED", "VOID"]},
+    "installations": {"type": "array", "items": {
+      "type": "object", "required": ["installation_id", "location", "from", "to"],
+      "properties": {"installation_id": {"type": "string"}, "location": {"type": "string"}, "from": {"type": "string"}, "to": {"type": ["string", "null"]}}}},
+    "credentials": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["credential_id", "identity_epoch", "state"],
+      "properties": {"credential_id": {"type": "string"}, "identity_epoch": {"type": "integer"},
+                     "state": {"enum": ["ACTIVE", "ROTATING_OUT", "REVOKED"]}}}},
+    "components": {"type": "array"},
+    "history": {"type": "array"}
+  }
+}

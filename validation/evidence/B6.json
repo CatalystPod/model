@@ -1,0 +1,200 @@
+{
+ "broker_loss": [
+  {
+   "clear_on": "broker",
+   "delivered": 960,
+   "lost": [
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599
+   ]
+  },
+  {
+   "clear_on": "receiver",
+   "delivered": 1000,
+   "lost": []
+  }
+ ],
+ "catalog_violations": [],
+ "never_need_cloud_login": [
+  "advisory-analysis",
+  "alarms-and-incidents",
+  "audit",
+  "database",
+  "host-os",
+  "identity",
+  "inventory",
+  "operator-console",
+  "placement",
+  "secrets-and-site-ca",
+  "sync-agent",
+  "telemetry-gateway",
+  "telemetry-store",
+  "time"
+ ],
+ "releases": {
+  "bad_signature": {
+   "log": [
+    "SIGNATURE_REFUSED"
+   ],
+   "running": "1.4.0",
+   "schema": 7
+  },
+  "destructive_migration": {
+   "log": [
+    "ROLLBACK_IMPOSSIBLE"
+   ],
+   "running": "1.4.0",
+   "schema": 7
+  },
+  "healthy": {
+   "log": [
+    "BACKUP_TAKEN",
+    "MIGRATION_EXPANDED",
+    "STARTED",
+    "HEALTHY",
+    "COMMITTED"
+   ],
+   "running": "1.5.0",
+   "schema": 8
+  },
+  "never_healthy": {
+   "log": [
+    "BACKUP_TAKEN",
+    "MIGRATION_EXPANDED",
+    "STARTED",
+    "HEALTH_DEADLINE_MISSED",
+    "ROLLED_BACK"
+   ],
+   "running": "1.4.0",
+   "schema": 8
+  }
+ },
+ "restore": {
+  "essential_critical_path_min": 130,
+  "essential_serial_min": 180,
+  "order": [
+   {
+    "earliest_done_min": 30,
+    "essential": true,
+    "serial_done_min": 30,
+    "service": "host-os"
+   },
+   {
+    "earliest_done_min": 35,
+    "essential": true,
+    "serial_done_min": 35,
+    "service": "time"
+   },
+   {
+    "earliest_done_min": 55,
+    "essential": true,
+    "serial_done_min": 55,
+    "service": "secrets-and-site-ca"
+   },
+   {
+    "earliest_done_min": 65,
+    "essential": true,
+    "serial_done_min": 65,
+    "service": "identity"
+   },
+   {
+    "earliest_done_min": 95,
+    "essential": true,
+    "serial_done_min": 105,
+    "service": "database"
+   },
+   {
+    "earliest_done_min": 100,
+    "essential": true,
+    "serial_done_min": 110,
+    "service": "audit"
+   },
+   {
+    "earliest_done_min": 115,
+    "essential": true,
+    "serial_done_min": 125,
+    "service": "inventory"
+   },
+   {
+    "earliest_done_min": 50,
+    "essential": true,
+    "serial_done_min": 140,
+    "service": "telemetry-gateway"
+   },
+   {
+    "earliest_done_min": 110,
+    "essential": true,
+    "serial_done_min": 155,
+    "service": "telemetry-store"
+   },
+   {
+    "earliest_done_min": 125,
+    "essential": true,
+    "serial_done_min": 165,
+    "service": "alarms-and-incidents"
+   },
+   {
+    "earliest_done_min": 130,
+    "essential": true,
+    "serial_done_min": 170,
+    "service": "operator-console"
+   },
+   {
+    "earliest_done_min": 125,
+    "essential": true,
+    "serial_done_min": 180,
+    "service": "placement"
+   },
+   {
+    "earliest_done_min": 105,
+    "essential": false,
+    "serial_done_min": 190,
+    "service": "sync-agent"
+   },
+   {
+    "earliest_done_min": 140,
+    "essential": false,
+    "serial_done_min": 205,
+    "service": "advisory-analysis"
+   }
+  ]
+ }
+}

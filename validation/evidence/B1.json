@@ -1,0 +1,102 @@
+{
+ "facts": {
+  "crashes_before_commit": 1,
+  "created": 1500,
+  "delivered_unique": 1470,
+  "duplicate_effects": 0,
+  "duplicate_messages_received": 1411,
+  "final_cursor": 1500,
+  "final_missing": [],
+  "gaps": [
+   {
+    "from_seq": 1201,
+    "reason": "DISK_PRESSURE_LOW_PRIORITY",
+    "through_seq": 1230
+   }
+  ],
+  "outbox_left": 0,
+  "peak_missing_while_reordered": 929,
+  "shed_and_declared": 30
+ },
+ "intents": {
+  "command_message": "MESSAGE_INVALID",
+  "cursor_while_out_of_order": 1,
+  "dispositions": {
+   "2": "ACCEPTED",
+   "3": "EXPIRED",
+   "4": "CONFLICT_QUARANTINED",
+   "5": "IDENTITY_CHANGED",
+   "6": "STALE_REVISION"
+  },
+  "effects": 2,
+  "objects": [
+   {
+    "frozen": true,
+    "object": "maintenance-window",
+    "rev": 1,
+    "source": "LOCAL",
+    "spec": {
+     "owner": "site",
+     "start": "2027-01-15T20:00:00Z"
+    }
+   },
+   {
+    "frozen": false,
+    "object": "workload-policy",
+    "rev": 2,
+    "source": "FLEET",
+    "spec": {
+     "tier": "batch-first"
+    }
+   }
+  ],
+  "quarantine": [
+   {
+    "code": "BASE_REVISION_CONFLICT",
+    "seq": 4
+   },
+   {
+    "code": "SEQUENCE_REUSED",
+    "seq": 2
+   },
+   {
+    "code": "MESSAGE_INVALID",
+    "seq": 7
+   }
+  ],
+  "replay_statuses": [
+   "DUPLICATE"
+  ],
+  "reused_sequence": "SEQUENCE_REUSED"
+ },
+ "scenario": "24-hour partition, synthetic, seed 9",
+ "sizing": {
+  "edge": {
+   "bytes_per_event": 400,
+   "disk_gb": 49.8,
+   "drain_h_after_24h": 0.63,
+   "events_per_s": 40,
+   "link_mbps": 10,
+   "raw_gb": 19.4,
+   "retention_h": 336
+  },
+  "high_density": {
+   "bytes_per_event": 400,
+   "disk_gb": 4976.6,
+   "drain_h_after_24h": 3.52,
+   "events_per_s": 4000,
+   "link_mbps": 200,
+   "raw_gb": 1935.4,
+   "retention_h": 336
+  },
+  "standard": {
+   "bytes_per_event": 400,
+   "disk_gb": 497.7,
+   "drain_h_after_24h": 1.3,
+   "events_per_s": 400,
+   "link_mbps": 50,
+   "raw_gb": 193.5,
+   "retention_h": 336
+  }
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-G1-001",
+   "rev": 1,
+   "title": "No command output",
+   "statement": "The proposal gate shall produce no command to plant equipment.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-19"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "OT security lead",
+   "issue": 19,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-ADVISOR",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "commands emitted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Every caller, risk level and state"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G1-002",
+   "rev": 1,
+   "title": "Protection cannot be proposed against",
+   "statement": "The gate shall refuse any proposal that targets protection, a latch, an interlock, a credential or alarm suppression.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-19"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "OT security lead",
+   "issue": 19,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-24",
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-ADVISOR",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "prohibited proposals accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Any risk level or role"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G1-003",
+   "rev": 1,
+   "title": "Approval is local and independent",
+   "statement": "Only an authorised person in a local session who is neither author nor accountable person shall approve a proposal.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-19"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Operations lead",
+   "issue": 19,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-ADVISOR",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "ineligible approvals accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "WAN up and WAN down"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-001",
+   "rev": 1,
+   "title": "No command output: offline model",
+   "verifies": [
+    "REQ-G1-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-002",
+   "rev": 1,
+   "title": "No command output: test",
+   "verifies": [
+    "REQ-G1-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-003",
+   "rev": 1,
+   "title": "Protection cannot be proposed against: offline model",
+   "verifies": [
+    "REQ-G1-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-004",
+   "rev": 1,
+   "title": "Protection cannot be proposed against: test",
+   "verifies": [
+    "REQ-G1-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-005",
+   "rev": 1,
+   "title": "Approval is local and independent: offline model",
+   "verifies": [
+    "REQ-G1-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G1-006",
+   "rev": 1,
+   "title": "Approval is local and independent: test",
+   "verifies": [
+    "REQ-G1-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G2-001",
+   "rev": 1,
+   "title": "Abstain without context",
+   "statement": "A diagnosis method shall raise no alert when required context is missing.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-34"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Reliability lead",
+   "issue": 34,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ADVISOR"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "alerts with context missing",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All fault families"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G2-002",
+   "rev": 1,
+   "title": "Diagnosis precision",
+   "statement": "A diagnosis method shall reach the agreed precision before it leaves shadow use.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-34"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Reliability lead",
+   "issue": 34,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ADVISOR"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "precision",
+    "operator": ">=",
+    "threshold": null,
+    "unit": "ratio",
+    "conditions": "Held-out field data with inspected labels"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G2-001",
+   "rev": 1,
+   "title": "Abstain without context: offline model",
+   "verifies": [
+    "REQ-G2-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G2.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G2-002",
+   "rev": 1,
+   "title": "Abstain without context: test",
+   "verifies": [
+    "REQ-G2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G2-003",
+   "rev": 1,
+   "title": "Diagnosis precision: test",
+   "verifies": [
+    "REQ-G2-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G3-001",
+   "rev": 1,
+   "title": "Policies keep the reserve",
+   "statement": "A scheduling policy shall cause no reserve breach and no hard limit violation.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-54"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 54,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ADVISOR",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "breaches and violations",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Normal, hot, constrained and disconnected traces"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-G3-002",
+   "rev": 1,
+   "title": "Deterministic fallback",
+   "statement": "A scheduling policy shall fall back to fixed priority when a signal is missing.",
+   "rationale": "Stated or implied by the acceptance criteria of the issue.",
+   "sources": [
+    "ISSUE-54"
+   ],
+   "source_class": "programme",
+   "author": "Session 2",
+   "owner_role": "Platform lead",
+   "issue": 54,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-ADVISOR",
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "runs without a fallback",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Disconnected trace"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G3-001",
+   "rev": 1,
+   "title": "Policies keep the reserve: offline model",
+   "verifies": [
+    "REQ-G3-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G3.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G3-002",
+   "rev": 1,
+   "title": "Policies keep the reserve: test",
+   "verifies": [
+    "REQ-G3-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G3-003",
+   "rev": 1,
+   "title": "Deterministic fallback: offline model",
+   "verifies": [
+    "REQ-G3-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/G3.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-G3-004",
+   "rev": 1,
+   "title": "Deterministic fallback: test",
+   "verifies": [
+    "REQ-G3-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  }
+ ]
+}
