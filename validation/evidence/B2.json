@@ -1,0 +1,116 @@
+{
+ "cases": [
+  {
+   "accepted": true,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-01",
+   "status": "ENROLLED",
+   "title": "Same request sent twice"
+  },
+  {
+   "accepted": true,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-02",
+   "status": "ALREADY_ENROLLED",
+   "title": "Rediscovery of the same unit in place"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "HELD",
+   "id": "B2-03",
+   "status": "DUPLICATE_SERIAL_HELD",
+   "title": "Duplicate serial presenting another key"
+  },
+  {
+   "accepted": true,
+   "first_unit_epoch": 1,
+   "first_unit_state": "ENROLLED_UNTESTED",
+   "id": "B2-04",
+   "status": "MOVED_RETEST_REQUIRED",
+   "title": "Unit moved under a work order"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "HELD",
+   "id": "B2-05",
+   "status": "MOVED_WITHOUT_WORK_ORDER",
+   "title": "Unit moved with no work order"
+  },
+  {
+   "accepted": true,
+   "first_unit_epoch": 2,
+   "first_unit_state": "ENROLLED_UNTESTED",
+   "id": "B2-06",
+   "status": "BOARD_REPLACED_NEW_EPOCH",
+   "title": "Mainboard replaced under a work order"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "HELD",
+   "id": "B2-07",
+   "status": "BOARD_CHANGED_WITHOUT_WORK_ORDER",
+   "title": "Board changed with no work order"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "RETIRED",
+   "id": "B2-08",
+   "status": "IDENTITY_REVOKED",
+   "title": "Retired unit returns"
+  },
+  {
+   "accepted": true,
+   "first_unit_epoch": 1,
+   "first_unit_state": "REMOVED",
+   "id": "B2-09",
+   "status": "REPLACEMENT_ENROLLED",
+   "title": "Different unit at the same rack address"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-10",
+   "status": "LOCATION_OCCUPIED",
+   "title": "Same address, no work order"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-11",
+   "status": "PENDING_REVIEW_UNEXPECTED",
+   "title": "Unit nobody ordered"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-12",
+   "status": "KEY_BOUND_TO_OTHER_SERIAL",
+   "title": "Known key presented by another serial"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-13",
+   "status": "ATTESTATION_FAILED",
+   "title": "Attestation fails"
+  },
+  {
+   "accepted": false,
+   "first_unit_epoch": 1,
+   "first_unit_state": "IN_SERVICE",
+   "id": "B2-14",
+   "status": "PART_MISMATCH",
+   "title": "Part revision differs from the purchase record"
+  }
+ ]
+}
