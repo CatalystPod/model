@@ -69,7 +69,7 @@
    "cause_and_effect": "After one node loss there is no spare node to re-replicate to, so data stays under-protected until repair",
    "likelihood": "medium",
    "consequence": "high",
-   "treatment": "Separate storage node or accepted maximum repair time",
+   "treatment": "Proposed: separate storage node (power, space and cost not priced). Fallback: maximum repair time plus off-site copy",
    "owner_role": "platform",
    "issue": 48,
    "status": "open",
