@@ -777,6 +777,7 @@
   {
    "id": "SA-07",
    "action": "Remove heat load on loss of cooling",
+   "limit": "Covers heat from IT equipment only; no credit against a battery cell that heats itself",
    "local_owner": "CMP-THERMAL-LIMITER",
    "manual_means": "Manual rack disconnect",
    "needs_network": false,
