@@ -18,7 +18,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-ADVISOR",
     "CMP-SITE-PLATFORM"
@@ -55,7 +57,10 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-24",
+    "HZ-31"
+   ],
    "components": [
     "CMP-ADVISOR",
     "CMP-SITE-PLATFORM"
@@ -92,7 +97,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-ADVISOR",
     "CMP-SITE-PLATFORM"

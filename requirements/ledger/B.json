@@ -545,7 +545,9 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-TELEMETRY-GW",
     "CMP-FACILITY-CTRL"
@@ -877,7 +879,15 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-08",
+    "HZ-09",
+    "HZ-10",
+    "HZ-11",
+    "HZ-12",
+    "HZ-16",
+    "HZ-27"
+   ],
    "components": [
     "CMP-SITE-PLATFORM",
     "CMP-LOCAL-ALARM"
@@ -914,7 +924,11 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-22",
+    "HZ-25",
+    "HZ-26"
+   ],
    "components": [
     "CMP-FLEET",
     "CMP-CARRIER-LINK"
