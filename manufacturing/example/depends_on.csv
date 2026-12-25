@@ -1,0 +1,2 @@
+from_part,to_part,reason
+EX-WIR-05,EX-PSU-24,Wire size and pull test assume the output current of this supply
