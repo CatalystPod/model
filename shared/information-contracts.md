@@ -20,7 +20,7 @@ Revision 0.1, 2026-12-25. **Proposal.** Issues [#9](https://github.com/CatalystP
 3. **Time carries its error.** Store source time, receive time and clock quality. Never overwrite source time.
 4. **Gaps are recorded, not filled.** An interpolated value is marked as such.
 5. **Replays are harmless.** Asset ID, stream and sequence number identify a record.
-6. **Expired commands are rejected on the asset**, not only at the sender.
+6. **Expired commands are rejected on the asset**, not only at the sender. Queued commands are discarded at link loss (terrestrial, subsea) or at the lost-link limit (orbital, L5).
 7. **Safety events outrank payload data** after a gap.
 
 ## Example

@@ -136,6 +136,7 @@ def main():
             "no saving to erase" if vl is None else "$%.0f" % vl))
         print("  link fixed at %g GB/day: useful %.0f -> %.0f GB/day, pays above $%s per useful GB" % (
             m.cap_gb_day, c["ground"], c["onboard"], "n/a" if c["breakeven_value_gb"] is None else "%.0f" % c["breakeven_value_gb"]))
+        print("  same useful GB by buying contacts: $%.0f" % (m.dl_cost_gb/m.useful))
         lo = (p.annual)/(365.25*(a*(m.dl_cost_gb + m.ground_cost_gb) - m.useful*m.false_discard*m.value_gb))
         print("  break-even raw volume %.0f GB/day" % lo)
     g = general_compute(p)

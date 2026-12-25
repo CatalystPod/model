@@ -5,6 +5,7 @@ Earth observation filtering: raw 300 GB/day
   net against buying contacts $-2.30M/yr (raw contacts cost $0.91M/yr)
   false-discard rate that erases the saving: no saving to erase; value per dropped GB that erases it: no saving to erase
   link fixed at 144 GB/day: useful 48 -> 96 GB/day, pays above $164 per useful GB
+  same useful GB by buying contacts: $25
   break-even raw volume 1450 GB/day
 
 Delayed science processing: raw 1500 GB/day
@@ -12,6 +13,7 @@ Delayed science processing: raw 1500 GB/day
   net against buying contacts $1.44M/yr (raw contacts cost $4.57M/yr)
   false-discard rate that erases the saving: not reached at $20/GB; value per dropped GB that erases it: $5281
   link fixed at 144 GB/day: useful 7 -> 74 GB/day, pays above $118 per useful GB
+  same useful GB by buying contacts: $166
   break-even raw volume 1002 GB/day
 
 General compute, ground-origin: orbit $1471/kWh, ground $0.74/kWh, ratio 1988

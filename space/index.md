@@ -12,7 +12,7 @@ An orbital use case must justify payload mass, power, heat rejection, autonomy, 
 | [L4](L4.md) | #62 | Can the electronics survive and recover? | Recovery route defined. All part evidence missing |
 | [L5](L5.md) | #63 | Do links and autonomy close? | Two missed passes clear in five at 70 % load |
 
-Supporting files: [interfaces](interfaces.md), [risks](risks.md), [evidence](evidence.md), [integration review](../validation/L.md), [information contracts](../shared/information-contracts.md).
+Supporting files: [interfaces](interfaces.md), [risks](risks.md), [evidence](evidence.md), [obligations](obligations.csv), [draft requirements](../requirements/ledger/L.json), [risk data](../risk-register/L.json), [remote re-energisation hazard case](../shared/remote-reenergisation.md), [integration review](../validation/L.md), [information contracts](../shared/information-contracts.md).
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
 ## Reproduce
 
 ```bash
-cd space/models && python3 -m unittest -v test_space
+python3 -m unittest -v tests/test_space.py
 ```
 
 Python 3.10 or later, standard library only. The tests check that the committed result files regenerate exactly, and that L1 uses L2's mass, L3's duty and L5's capacity.

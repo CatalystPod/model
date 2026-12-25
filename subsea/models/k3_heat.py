@@ -89,8 +89,9 @@ def wall_exchange(m: Module, c: Case):
             hi = mid
     film = (lo + hi) / 2
     t_int = c.t_sea + c.sea_rise + film + flux * (c.r_foul + m.r_wall + 1/m.h_int)
-    u_tot = flux / (t_int - c.t_sea)
-    q_out = u_tot * a * (t_int - c.t_sea)
+    local = c.t_sea + c.sea_rise          # U is referred to the water at the module
+    u_tot = flux / (t_int - local)
+    q_out = u_tot * a * (t_int - local)
     aux = m.house_kw + m.circ_kw
     return dict(case=c.name, q_kw=q/1e3, q_out_kw=q_out/1e3, residual_kw=(q - q_out)/1e3,
                 film_k=film, u=u_tot, t_int=t_int, margin_k=m.t_limit - t_int,

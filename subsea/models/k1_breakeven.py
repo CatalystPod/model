@@ -24,7 +24,7 @@ class P:
     land_pue: float = 1.40
     land_om: float = 600.0        # $/kW-yr
     land_ins: float = 0.003       # of capex per year
-    land_down_h: float = 8.8      # h/yr unavailable
+    land_down_h: float = 8.8      # h/yr routine downtime, applied to both options
     # subsea pod
     pod_capex: float = 20000.0    # $/kW IT, module without IT
     pod_pue: float = 1.10
@@ -74,18 +74,19 @@ def coastal(p):
 
 def subsea(p, f):
     pod = p.pod_capex*p.it_kw
-    install = p.mob + p.install_days*scale(p)*p.day_rate
+    install = p.mob + p.install_days*scale(p)*(1 + p.weather)*p.day_rate
     marine = pod + p.cable_km*p.cable_per_km + p.shore_fixed
     c = campaign(p)
     # Decommissioning campaign funded by a sinking payment.
     sink = c*p.rate/((1 + p.rate)**p.life - 1) if p.rate else c/p.life
     outage = p.out_days*24*p.it_kw*p.replace_cost
+    routine = p.land_down_h*p.it_kw*p.replace_cost      # same routine downtime as on land
     return dict(facility=(marine + install + p.permit_capex)*crf(p.rate, p.life),
                 it=p.it_capex*p.it_kw*(1 + p.sealed_spares)*crf(p.rate, p.it_life),
                 energy=p.it_kw*H*p.pod_pue*p.energy, om=p.pod_om*p.it_kw + p.env_monitor,
                 insurance=marine*p.marine_ins, removal=sink,
                 reserve=p.emergency_p*(c + outage),
-                vessels=f*c, refurb=f*p.refurb*pod, downtime=f*outage)
+                vessels=f*c, refurb=f*p.refurb*pod, downtime=f*outage + routine)
 
 
 def total(d):
@@ -165,6 +166,13 @@ def node_compare(n=Node(), p=P()):
                 value_needed_per_tb=None if lost_tb == 0 else (seabed - shore)/lost_tb)
 
 
+def per_1000_jobs(annual_usd_per_kw, node_kw=10.0, tokens_s=0.35*24525, use=0.5, accepted=0.97, tokens=500):
+    """Session 1 job definition: $ per 1,000 accepted jobs for a yearly cost per IT kW.
+    node_kw is our assumption K1-A28; the rest are the comparator's draft inputs."""
+    jobs = tokens_s*use*accepted/tokens*8766*3600
+    return annual_usd_per_kw*node_kw/jobs*1000
+
+
 def main():
     b = P()
     print("BASE, annual $k at f=f_min, planned case")
@@ -187,6 +195,12 @@ def main():
     rows = [(k, g(replace(p, **{k: lo})), g(replace(p, **{k: hi}))) for k, (lo, hi) in RANGES.items()]
     for k, lo, hi in sorted(rows, key=lambda r: -abs(r[2] - r[1])):
         print("  %-14s favourable %8.0f  adverse %8.0f" % (k, lo, hi))
+    print("\nCOMPARATOR CROSS-WALK, subsea premium per 1,000 accepted jobs, case 1 at f_min")
+    for label, q in (("K1 baseline", p), ("comparator terms: 13.87 c/kWh, 10 %, 10 yr", replace(p, energy=0.1387, rate=0.10, life=10.0))):
+        for kw in (250.0, 1000.0, 24000.0):
+            z = replace(q, it_kw=kw)
+            prem = (total(subsea(z, z.f_min)) - total(coastal(z)))/kw
+            print("  %-44s %6.0f kW: $%6.0f/kW-yr = $%.2f" % (label, kw, prem, per_1000_jobs(prem)))
     print("\nOBSERVATION NODE on an existing cable")
     for s in (1.0, 10.0, 40.0):
         r = node_compare(Node(sensor_gbps=s))

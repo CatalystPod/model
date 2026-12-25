@@ -1,0 +1,12 @@
+case,domain,instrument,kind,trigger,applicability,authority_to_confirm,edition,evidence_owner,signatory,blocks_release,access,source
+Any,orbital,ITU advance publication coordination and notification,filing,Any radio use in orbit,Applies - through a national administration not yet chosen,National administration,2023 handbook,UNASSIGNED,UNASSIGNED,yes,search excerpt,L-E06
+US licensed,orbital,FCC space station licence with orbital debris showing,licence,US-licensed spacecraft or US market access,Unconfirmed - depends on operator,FCC,FCC 20-54 and 22-74,UNASSIGNED,UNASSIGNED,yes,search excerpt,L-E07
+ESA mission,orbital,ESA space debris mitigation requirements,contract standard,ESA procurement or participation,Only if ESA is a customer or partner,ESA mission authority,ESSB-ST-U-007 Issue 1,UNASSIGNED,UNASSIGNED,yes,identity only - numbers not seen,L-E08
+Any,orbital,Launch provider payload rules,contract,Launch service agreement,Applies to the contracted provider only. v11 of one guide was read as an example,Launch provider,v11 August 2026,UNASSIGNED,UNASSIGNED,yes,read directly,L-E09
+Any,orbital,Launch and payload review or authorisation,licence,Launch or operation under national space law,Unconfirmed - no operator state chosen,National space authority,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Registration of the space object,filing,Launch into orbit,Likely - through the launching state,Launching state,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Remote-sensing licence,licence,Earth imaging,Only for the Earth-observation mission,National remote-sensing authority,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Ground station and landing rights,licence,Each station in each country,Unconfirmed - no stations chosen,National spectrum authority of each host,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Laser clearance,authorisation,Optical downlink,Only if optical is used,Aviation and space-safety authorities,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Export control on spacecraft encryption and advanced computing,regulation,Transfer of hardware data or remote access across borders,Unconfirmed - needs export counsel,Export counsel,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none
+Any,orbital,Third-party liability insurance,condition,Launch and operation under national law,Unconfirmed,National space authority and insurer,not researched,UNASSIGNED,UNASSIGNED,yes,not researched,none

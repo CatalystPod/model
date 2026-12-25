@@ -3,8 +3,8 @@ case                                 Q kW   aux kW  film K       U  Tint C m2/kW
 clean, temperate, 0.25 m/s          267.5     17.5    2.33   223.2    16.8      0.14  True
 clean, warm season, 0.25 m/s        267.5     17.5    2.33   223.2    29.8      0.24  True
 fouled, warm, 0.10 m/s              267.5     17.5    4.20    74.4    43.0      0.89  True
-stagnant, clean, warm               267.5     17.5    3.55   152.6    32.0      0.26  True
-stagnant, fouled, extreme warm      267.5     17.5    4.20    63.8    51.0      1.54 False
+stagnant, clean, warm               267.5     17.5    3.55   178.0    32.0      0.26  True
+stagnant, fouled, extreme warm      267.5     17.5    4.20    74.4    51.0      1.54 False
 
 PUMPED
 case                                 Q kW   aux kW     L/s     MGD    dT K  Tint C    ok

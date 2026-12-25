@@ -2,8 +2,12 @@ import contextlib
 import io
 import math
 import pathlib
+import sys
 import unittest
 from dataclasses import replace
+
+AREA = pathlib.Path(__file__).resolve().parent.parent/"subsea"
+sys.path.insert(0, str(AREA/"models"))
 
 import k1_breakeven as k1
 import k3_heat as k3
@@ -68,7 +72,7 @@ class K3(unittest.TestCase):
 
 
 class Tables(unittest.TestCase):
-    ROOT = pathlib.Path(__file__).parent.parent
+    ROOT = AREA
 
     def rows(self, name, header):
         lines = (self.ROOT/name).read_text().splitlines()
@@ -105,7 +109,7 @@ class Records(unittest.TestCase):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 mod.main()
-            ref = pathlib.Path(__file__).parent/"results"/(mod.__name__ + ".txt")
+            ref = AREA/"models"/"results"/(mod.__name__ + ".txt")
             self.assertEqual(buf.getvalue(), ref.read_text(), mod.__name__)
 
 

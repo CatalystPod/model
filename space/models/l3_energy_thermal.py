@@ -166,16 +166,19 @@ def main():
             r = simulate(c, e, d)
             print("  %-42s duty %.1f  SoCmin %.2f  Tpay %5.1f..%5.1f C  heat %4.0f W  %s" % (
                 e.name, d, r["soc_min"], r["t_pay_min"], r["t_pay_max"], r["heat_mean_w"], "ok" if r["ok"] else "INFEASIBLE: " + ", ".join(r["why"])))
-    r = simulate(c, COLD, 0, compute_on=False)
-    print("  payload off, cold: T %.1f..%.1f C, SoCmin %.2f, heat %.0f W (thermostat active below %g C)" % (
-        r["t_pay_min"], r["t_pay_max"], r["soc_min"], r["heat_mean_w"], c.heater_on))
+    print("\nPAYLOAD OFF, only bus load and the %g W heater, limit %g C" % (c.heater_w, c.t_min))
+    for a in (1.0, 1.5, 3.0):
+        for e in (COLD, EOL):
+            r = simulate(replace(c, rad_m2=a), e, 0, compute_on=False)
+            print("  radiator %.1f m2, %-42s T %6.1f..%5.1f C  heat %3.0f W  %s" % (
+                a, e.name, r["t_pay_min"], r["t_pay_max"], r["heat_mean_w"], "ok" if r["ok"] else "INFEASIBLE: " + ", ".join(r["why"])))
     print("\nPROFILE, end-of-life eclipse, duty 0.3")
     h = simulate(c, EOL, 0.3)["hist"]
     print("  min   sun run  SoC   Tpay   Trad  heatW")
     for i in range(0, len(h), len(h)//12):
         t, s, ru, so, a, b, q = h[i]
         print("  %4.0f  %3d %3d  %.3f %6.1f %6.1f %6.0f" % (t/60, s, ru, so, a, b, q))
-    print("\nFEASIBLE DUTY RANGE, 5 % grid")
+    print("\nFEASIBLE DUTY RANGE, 5 % grid, idle power still on at zero duty")
     print("  compute W   radiator m2 | hot        cold       end-of-life")
     for w in (250, 500, 1000):
         for a in (1.0, 1.5, 3.0):

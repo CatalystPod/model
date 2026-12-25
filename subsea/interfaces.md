@@ -14,7 +14,7 @@ Revision 0.1, 2026-12-25. Values marked **TBD** need the named owner. A blank is
 | KI-08 | Foundation | Module → seabed | Loads, settlement, scour, removal | TBD under K2-Q06 | Geotechnical |
 | KI-09 | Recovery | Module ↔ vessel | Lift points, drained and flooded mass, sea state | TBD under K2-Q07 | Naval architect |
 | KI-10 | Leak and pressure sensing | Boundary → local trip | Sensors, voting, trip point, proof test | Two-of-three proposed. Values TBD | Safety |
-| KI-11 | Local isolation | Local trip → power | Fail-open, lock-out, no remote override | Behaviour set in K4 states S5 and S6 | Safety |
+| KI-11 | Local isolation | Local trip → power | Fail-open, lock-out, no remote override | Behaviour set in K4 states S2, S5 and S6 | Safety |
 | KI-12 | Status telemetry | Module → shore | Records, rate, gap markers | Uses the [shared contract](../shared/information-contracts.md) | OT operations |
 | KI-13 | Environmental monitoring | Field sensors → regulator | Parameters, rate, trigger | From the consent | Ecologist |
 

@@ -1,7 +1,7 @@
 BASE, annual $k at f=f_min, planned case
-  downtime   coastal         2  subsea        17
+  downtime   coastal         2  subsea        19
   energy     coastal       307  subsea       241
-  facility   coastal       383  subsea      1621
+  facility   coastal       383  subsea      1703
   insurance  coastal        10  subsea       172
   it         coastal       771  subsea       810
   om         coastal       150  subsea       325
@@ -9,37 +9,45 @@ BASE, annual $k at f=f_min, planned case
   removal    coastal         0  subsea        18
   reserve    coastal         0  subsea        49
   vessels    coastal         0  subsea       180
-  TOTAL      coastal      1624  subsea      3483
+  TOTAL      coastal      1624  subsea      3567
 
 BREAK-EVEN recovery frequency per year (forced minimum 0.20)
    IT kW   case    f* base  f* favour  favourable verdict               optimism  parity land $/kW
-     250      1      -1.31       0.70  crossing                            0.83          80075
-     250      2      -0.67       0.24  crossing                            0.96          91011
-    1000      1      -0.75       1.96  crossing                            0.51          39488
-    1000      2      -0.31       0.44  crossing                            0.71          50424
-    5000      1      -0.48       3.13  crossing                            0.33          26821
-    5000      2      -0.17       0.53  crossing                            0.58          37757
-   24000      1      -0.40       3.79  crossing                            0.26          23310
-   24000      2      -0.14       0.55  crossing                            0.53          34246
+     250      1      -1.37       0.67  crossing                            0.84          83073
+     250      2      -0.70       0.23  crossing                            0.97          94322
+    1000      1      -0.82       1.94  crossing                            0.53          41243
+    1000      2      -0.34       0.43  crossing                            0.73          52492
+    5000      1      -0.53       3.11  crossing                            0.34          27780
+    5000      2      -0.19       0.52  crossing                            0.60          39029
+   24000      1      -0.44       3.77  crossing                            0.27          23858
+   24000      2      -0.15       0.55  crossing                            0.54          35107
 
 ONE AT A TIME, 1 MW, case 1: subsea minus coastal, $k/yr at f_min
-  base 2869
-  pod_capex      favourable     1254  adverse     6905
-  cable_km       favourable     2370  adverse     4737
-  land_capex     favourable     1631  adverse     3319
-  cable_per_km   favourable     2495  adverse     3803
-  rate           favourable     2351  adverse     3610
-  marine_ins     favourable     2604  adverse     3531
-  env_monitor    favourable     2719  adverse     3619
-  day_rate       favourable     2419  adverse     3243
-  energy         favourable     2474  adverse     3000
-  permit_capex   favourable     2759  adverse     3252
-  sealed_spares  favourable     2714  adverse     3177
-  weather        favourable     2794  adverse     3240
-  shore_fixed    favourable     2744  adverse     3180
-  land_pue       favourable     2693  adverse     3088
-  emergency_p    favourable     2788  adverse     3171
-  pod_pue        favourable     2842  adverse     2956
+  base 3066
+  pod_capex      favourable     1452  adverse     7103
+  cable_km       favourable     2568  adverse     4934
+  land_capex     favourable     1828  adverse     3516
+  rate           favourable     2498  adverse     3879
+  cable_per_km   favourable     2693  adverse     4000
+  weather        favourable     2879  adverse     4004
+  day_rate       favourable     2503  adverse     3535
+  marine_ins     favourable     2801  adverse     3729
+  env_monitor    favourable     2916  adverse     3816
+  energy         favourable     2672  adverse     3198
+  permit_capex   favourable     2957  adverse     3450
+  sealed_spares  favourable     2912  adverse     3375
+  shore_fixed    favourable     2942  adverse     3378
+  land_pue       favourable     2891  adverse     3285
+  emergency_p    favourable     2986  adverse     3368
+  pod_pue        favourable     3040  adverse     3154
+
+COMPARATOR CROSS-WALK, subsea premium per 1,000 accepted jobs, case 1 at f_min
+  K1 baseline                                     250 kW: $  7774/kW-yr = $0.30
+  K1 baseline                                    1000 kW: $  3066/kW-yr = $0.12
+  K1 baseline                                   24000 kW: $  1110/kW-yr = $0.04
+  comparator terms: 13.87 c/kWh, 10 %, 10 yr      250 kW: $ 10396/kW-yr = $0.40
+  comparator terms: 13.87 c/kWh, 10 %, 10 yr     1000 kW: $  4077/kW-yr = $0.16
+  comparator terms: 13.87 c/kWh, 10 %, 10 yr    24000 kW: $  1444/kW-yr = $0.05
 
 OBSERVATION NODE on an existing cable
   sensor    1 Gb/s: {'seabed': 383730, 'shore': 12992, 'raw_tb_yr': 1972, 'unshippable_tb_yr': 0, 'value_needed_per_tb': None}

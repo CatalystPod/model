@@ -11,7 +11,7 @@ The question is whether submerged compute gives a customer something a coastal b
 | [K3](K3.md) | #57 | Does cooling hold, and at what ecological cost? | Clean yes, fouled marginal, stagnant and fouled no. Ecology unknown |
 | [K4](K4.md) | #58 | Is it safe and recoverable without access? | States and traces defined. Untested |
 
-Supporting files: [interfaces](interfaces.md), [risks](risks.md), [evidence](evidence.md), [integration review](../validation/K.md). Records shared with terrestrial sites are in [information contracts](../shared/information-contracts.md).
+Supporting files: [interfaces](interfaces.md), [risks](risks.md), [evidence](evidence.md), [obligations](obligations.csv), [draft requirements](../requirements/ledger/K.json), [risk data](../risk-register/K.json), [remote re-energisation hazard case](../shared/remote-reenergisation.md), [integration review](../validation/K.md). Records shared with terrestrial sites are in [information contracts](../shared/information-contracts.md).
 
 ## How the packages depend on each other
 
@@ -32,7 +32,7 @@ flowchart LR
 ## Reproduce
 
 ```bash
-cd subsea/models && python3 -m unittest -v test_subsea
+python3 -m unittest -v tests/test_subsea.py
 ```
 
 Python 3.10 or later, standard library only. The tests also check that the committed result files regenerate exactly.
