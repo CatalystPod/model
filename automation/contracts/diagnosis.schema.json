@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.diagnosis/1.0",
+  "title": "POST /diagnoses response. Advice for a person, never an action.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "diagnosis_id", "site_id", "asset_id", "identity_epoch", "family", "method", "result", "reasons", "score", "limit_fraction",
+               "forecast_h_to_limit", "evidence", "window", "claim_basis", "created_at"],
+  "properties": {
+    "schema": {"const": "cp.diagnosis/1.0"},
+    "diagnosis_id": {"type": "string"},
+    "site_id": {"type": "string"},
+    "asset_id": {"type": "string"},
+    "identity_epoch": {"type": "integer", "minimum": 1},
+    "family": {"enum": ["pump_degradation", "sensor_drift", "filter_clogging"]},
+    "method": {"type": "string"},
+    "result": {"enum": ["SUSPECTED", "NOT_SUSPECTED", "ABSTAIN"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "score": {"type": ["number", "null"]},
+    "limit_fraction": {"type": ["number", "null"], "description": "Current residual as a fraction of the functional limit"},
+    "forecast_h_to_limit": {"type": ["array", "null"], "items": {"type": ["number", "null"]}, "minItems": 2, "maxItems": 2, "description": "Earliest and latest hours to limit. Null when the method makes no forecast."},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["signal", "coverage"]}},
+    "window": {"type": "object", "required": ["from", "to"]},
+    "claim_basis": {"enum": ["SYNTHETIC", "FIELD_HELD_OUT"]},
+    "created_at": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"result": {"const": "ABSTAIN"}}}, "then": {"properties": {"score": {"type": "null"}, "reasons": {"minItems": 1}}}}
+  ]
+}

@@ -1,0 +1,481 @@
+{
+ "claim_basis": "SYNTHETIC",
+ "development": {
+  "predictive": {
+   "abstention_rate": {
+    "missing": 0.966,
+    "missing_intermittent": 0.884
+   },
+   "alerts_by_kind": {
+    "benign_context": 0,
+    "benign_cycle": 0,
+    "benign_shift": 73,
+    "benign_transient": 0,
+    "missing": 0,
+    "missing_intermittent": 0,
+    "positive": 90,
+    "positive_abrupt": 0
+   },
+   "episodes_per_kind": 90,
+   "false_alerts_per_asset_day": 0.0312,
+   "fn": 90,
+   "fp": 73,
+   "median_lead_h": 36.7,
+   "precision": 0.552,
+   "recall": 0.5,
+   "tp": 90
+  },
+  "rule": {
+   "abstention_rate": {
+    "missing": 1.0,
+    "missing_intermittent": 0.906
+   },
+   "alerts_by_kind": {
+    "benign_context": 0,
+    "benign_cycle": 0,
+    "benign_shift": 13,
+    "benign_transient": 1,
+    "missing": 0,
+    "missing_intermittent": 0,
+    "positive": 90,
+    "positive_abrupt": 6
+   },
+   "episodes_per_kind": 90,
+   "false_alerts_per_asset_day": 0.0056,
+   "fn": 84,
+   "fp": 14,
+   "median_lead_h": 21.3,
+   "precision": 0.873,
+   "recall": 0.533,
+   "tp": 96
+  }
+ },
+ "examples": [
+  {
+   "example": "positive",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": null,
+   "limit_fraction": 0.922,
+   "method": "rule",
+   "reasons": [
+    "LEVEL_OVER_THRESHOLD"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "positive",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": [
+    10.9,
+    14.7
+   ],
+   "limit_fraction": 0.838,
+   "method": "predictive",
+   "reasons": [
+    "TREND_REACHES_LIMIT"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": null,
+   "limit_fraction": -0.045,
+   "method": "rule",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": [
+    505.6,
+    null
+   ],
+   "limit_fraction": -0.017,
+   "method": "predictive",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "missing",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "rule",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  },
+  {
+   "example": "missing",
+   "family": "pump_degradation",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "predictive",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  },
+  {
+   "example": "positive",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": null,
+   "limit_fraction": 0.864,
+   "method": "rule",
+   "reasons": [
+    "LEVEL_OVER_THRESHOLD"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "positive",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": [
+    9.5,
+    11.7
+   ],
+   "limit_fraction": 0.889,
+   "method": "predictive",
+   "reasons": [
+    "TREND_REACHES_LIMIT"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": null,
+   "limit_fraction": -0.133,
+   "method": "rule",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": [
+    null,
+    null
+   ],
+   "limit_fraction": -0.059,
+   "method": "predictive",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "missing",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "rule",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  },
+  {
+   "example": "missing",
+   "family": "sensor_drift",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "predictive",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  },
+  {
+   "example": "positive",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": null,
+   "limit_fraction": 0.716,
+   "method": "rule",
+   "reasons": [
+    "LEVEL_OVER_THRESHOLD"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "positive",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": [
+    20.3,
+    29.5
+   ],
+   "limit_fraction": 0.711,
+   "method": "predictive",
+   "reasons": [
+    "TREND_REACHES_LIMIT"
+   ],
+   "result": "SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": null,
+   "limit_fraction": 0.038,
+   "method": "rule",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "benign_context",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": [
+    681.8,
+    null
+   ],
+   "limit_fraction": -0.046,
+   "method": "predictive",
+   "reasons": [],
+   "result": "NOT_SUSPECTED"
+  },
+  {
+   "example": "missing",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "rule",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  },
+  {
+   "example": "missing",
+   "family": "filter_clogging",
+   "forecast_h_to_limit": null,
+   "limit_fraction": null,
+   "method": "predictive",
+   "reasons": [
+    "EVIDENCE_COVERAGE"
+   ],
+   "result": "ABSTAIN"
+  }
+ ],
+ "held_out": {
+  "predictive": {
+   "abstention_rate": {
+    "missing": 0.966,
+    "missing_intermittent": 0.878
+   },
+   "alerts_by_kind": {
+    "benign_context": 0,
+    "benign_cycle": 0,
+    "benign_shift": 153,
+    "benign_transient": 0,
+    "missing": 0,
+    "missing_intermittent": 0,
+    "positive": 180,
+    "positive_abrupt": 0
+   },
+   "episodes_per_kind": 180,
+   "false_alerts_per_asset_day": 0.0326,
+   "fn": 180,
+   "fp": 153,
+   "median_lead_h": 31.5,
+   "precision": 0.541,
+   "recall": 0.5,
+   "tp": 180
+  },
+  "rule": {
+   "abstention_rate": {
+    "missing": 1.0,
+    "missing_intermittent": 0.893
+   },
+   "alerts_by_kind": {
+    "benign_context": 0,
+    "benign_cycle": 0,
+    "benign_shift": 28,
+    "benign_transient": 0,
+    "missing": 0,
+    "missing_intermittent": 0,
+    "positive": 180,
+    "positive_abrupt": 10
+   },
+   "episodes_per_kind": 180,
+   "false_alerts_per_asset_day": 0.0056,
+   "fn": 170,
+   "fp": 28,
+   "median_lead_h": 21.5,
+   "precision": 0.872,
+   "recall": 0.528,
+   "tp": 190
+  }
+ },
+ "held_out_by_family": {
+  "filter_clogging": {
+   "predictive": {
+    "abstention_rate": {
+     "missing": 0.966,
+     "missing_intermittent": 0.868
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 49,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 0
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0312,
+    "fn": 60,
+    "fp": 49,
+    "median_lead_h": 29.3,
+    "precision": 0.55,
+    "recall": 0.5,
+    "tp": 60
+   },
+   "rule": {
+    "abstention_rate": {
+     "missing": 1.0,
+     "missing_intermittent": 0.897
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 18,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 4
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0109,
+    "fn": 56,
+    "fp": 18,
+    "median_lead_h": 21.6,
+    "precision": 0.78,
+    "recall": 0.533,
+    "tp": 64
+   }
+  },
+  "pump_degradation": {
+   "predictive": {
+    "abstention_rate": {
+     "missing": 0.966,
+     "missing_intermittent": 0.883
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 51,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 0
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0325,
+    "fn": 60,
+    "fp": 51,
+    "median_lead_h": 33.0,
+    "precision": 0.541,
+    "recall": 0.5,
+    "tp": 60
+   },
+   "rule": {
+    "abstention_rate": {
+     "missing": 1.0,
+     "missing_intermittent": 0.884
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 9,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 3
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0054,
+    "fn": 57,
+    "fp": 9,
+    "median_lead_h": 22.9,
+    "precision": 0.875,
+    "recall": 0.525,
+    "tp": 63
+   }
+  },
+  "sensor_drift": {
+   "predictive": {
+    "abstention_rate": {
+     "missing": 0.966,
+     "missing_intermittent": 0.883
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 53,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 0
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0342,
+    "fn": 60,
+    "fp": 53,
+    "median_lead_h": 35.7,
+    "precision": 0.531,
+    "recall": 0.5,
+    "tp": 60
+   },
+   "rule": {
+    "abstention_rate": {
+     "missing": 1.0,
+     "missing_intermittent": 0.899
+    },
+    "alerts_by_kind": {
+     "benign_context": 0,
+     "benign_cycle": 0,
+     "benign_shift": 1,
+     "benign_transient": 0,
+     "missing": 0,
+     "missing_intermittent": 0,
+     "positive": 60,
+     "positive_abrupt": 3
+    },
+    "episodes_per_kind": 60,
+    "false_alerts_per_asset_day": 0.0006,
+    "fn": 57,
+    "fp": 1,
+    "median_lead_h": 19.5,
+    "precision": 0.984,
+    "recall": 0.525,
+    "tp": 63
+   }
+  }
+ },
+ "held_out_meets_targets": {
+  "predictive": {
+   "false_alerts_per_asset_day": false,
+   "median_lead_h": true,
+   "precision": false,
+   "recall": false
+  },
+  "rule": {
+   "false_alerts_per_asset_day": true,
+   "median_lead_h": false,
+   "precision": false,
+   "recall": false
+  }
+ },
+ "targets": {
+  "false_alerts_per_asset_day": 0.02,
+  "median_lead_h": 24,
+  "precision": 0.9,
+  "recall": 0.9
+ }
+}

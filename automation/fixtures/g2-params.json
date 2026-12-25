@@ -1,0 +1,13 @@
+{
+  "note": "Synthetic. Method parameters, noise and targets were fixed before the first run and have not changed. Scenario set revision 2 added harder cases; see validation/G2.md. Targets are proposals for operations to accept or change.",
+  "families": {
+    "pump_degradation": {"measure": "flow", "context": "pump_speed", "noise": 0.15},
+    "sensor_drift": {"measure": "sensor", "context": "peer_sensor", "noise": 0.10},
+    "filter_clogging": {"measure": "pressure_drop", "context": "fan_speed", "noise": 0.20}
+  },
+  "hours": 240, "first_eval_h": 72, "eval_every_h": 6, "min_coverage": 0.8,
+  "rule": {"window_h": 6, "threshold": 0.7},
+  "predictive": {"window_h": 72, "horizon_h": 72, "z": 2.0},
+  "development_seeds": [0, 30], "held_out_seeds": [30, 90],
+  "proposed_targets": {"precision": 0.9, "recall": 0.9, "false_alerts_per_asset_day": 0.02, "median_lead_h": 24}
+}
