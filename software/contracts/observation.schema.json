@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.observation/1.0",
+  "title": "One measured value. POST /observations accepts an array of these.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "site_id", "asset_id", "identity_epoch", "installation_id", "signal", "kind", "unit", "value", "event_time",
+               "ingest_time", "quality", "reasons", "source", "epoch", "seq", "calibration_rev"],
+  "properties": {
+    "schema": {"type": "string", "pattern": "^cp\\.observation/1\\.[0-9]+$"},
+    "site_id": {"type": "string"},
+    "asset_id": {"type": "string"},
+    "identity_epoch": {"type": "integer", "minimum": 1},
+    "installation_id": {"type": "string"},
+    "signal": {"type": "string"},
+    "kind": {"enum": ["gauge", "counter"]},
+    "unit": {"type": "string", "description": "UCUM code, for example kW.h, Cel, kPa, L/min"},
+    "value": {"type": ["number", "null"]},
+    "raw_value": {"type": ["number", "null"], "description": "What the device reported when the value itself was refused"},
+    "event_time": {"type": "string"},
+    "ingest_time": {"type": "string"},
+    "quality": {"enum": ["GOOD", "UNCERTAIN", "BAD"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["protocol", "gateway_id", "point", "mapping_rev"],
+      "properties": {"protocol": {"enum": ["REDFISH", "OPC_UA", "MODBUS", "MANUAL"]}, "gateway_id": {"type": "string"},
+                     "point": {"type": "string"}, "mapping_rev": {"type": "string"}}
+    },
+    "epoch": {"type": "integer", "minimum": 1, "description": "Gateway epoch. Increments when the gateway loses its sequence state."},
+    "seq": {"type": "integer", "minimum": 1},
+    "calibration_rev": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"quality": {"const": "BAD"}}}, "then": {"properties": {"value": {"type": "null"}, "reasons": {"minItems": 1}}}},
+    {"if": {"properties": {"quality": {"const": "GOOD"}}}, "then": {"properties": {"value": {"type": "number"}}}},
+    {"if": {"properties": {"quality": {"const": "UNCERTAIN"}}}, "then": {"properties": {"reasons": {"minItems": 1}}}}
+  ]
+}

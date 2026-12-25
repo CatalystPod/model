@@ -1,0 +1,166 @@
+{
+ "balance_complete": {
+  "hourly_energy_ratio": 1.3825,
+  "it_kwh": 80.0,
+  "nodes": [
+   {
+    "children_kwh": 110.1,
+    "expected_loss_kwh": 0.4,
+    "metered_kwh": 110.6,
+    "node": "main",
+    "residual_kwh": 0.1,
+    "status": "BALANCED",
+    "tolerance_kwh": 1.432
+   },
+   {
+    "children_kwh": 80.0,
+    "expected_loss_kwh": 4.0,
+    "metered_kwh": 84.3,
+    "node": "ups_in",
+    "residual_kwh": 0.3,
+    "status": "BALANCED",
+    "tolerance_kwh": 2.022
+   }
+  ],
+  "site_kwh": 110.6
+ },
+ "balance_meter_error": {
+  "hourly_energy_ratio": null,
+  "it_kwh": null,
+  "nodes": [
+   {
+    "children_kwh": 105.54,
+    "expected_loss_kwh": 0.4,
+    "metered_kwh": 110.6,
+    "node": "main",
+    "residual_kwh": 4.66,
+    "status": "IMBALANCE",
+    "tolerance_kwh": 1.387
+   },
+   {
+    "children_kwh": 80.0,
+    "expected_loss_kwh": 4.0,
+    "metered_kwh": 84.3,
+    "node": "ups_in",
+    "residual_kwh": 0.3,
+    "status": "BALANCED",
+    "tolerance_kwh": 2.022
+   }
+  ],
+  "site_kwh": 110.6
+ },
+ "balance_missing_child": {
+  "hourly_energy_ratio": null,
+  "it_kwh": null,
+  "nodes": [
+   {
+    "children_kwh": 110.1,
+    "expected_loss_kwh": 0.4,
+    "metered_kwh": 110.6,
+    "node": "main",
+    "residual_kwh": 0.1,
+    "status": "BALANCED",
+    "tolerance_kwh": 1.432
+   },
+   {
+    "missing": [
+     "it_b"
+    ],
+    "node": "ups_in",
+    "status": "UNKNOWN"
+   }
+  ],
+  "site_kwh": 110.6
+ },
+ "hours": {
+  "complete": {
+   "coverage": 1.0,
+   "flags": [],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": 110.6,
+   "lower_bound_kwh": 110.6,
+   "status": "COMPLETE"
+  },
+  "counter_reset": {
+   "coverage": 1.0,
+   "flags": [
+    "COUNTER_RESET"
+   ],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": null,
+   "lower_bound_kwh": 105.991666,
+   "status": "LOWER_BOUND_ONLY"
+  },
+  "missing_boundary_sample": {
+   "coverage": 0.923,
+   "flags": [
+    "BOUNDARY_SAMPLE_MISSING"
+   ],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": null,
+   "lower_bound_kwh": 101.383333,
+   "status": "LOWER_BOUND_ONLY"
+  },
+  "missing_interval_inside_hour": {
+   "coverage": 0.769,
+   "flags": [
+    "GAP_BRIDGED"
+   ],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": 110.6,
+   "lower_bound_kwh": 110.6,
+   "status": "COMPLETE"
+  },
+  "no_samples": {
+   "coverage": 0.0,
+   "flags": [
+    "INSUFFICIENT_SAMPLES"
+   ],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": null,
+   "lower_bound_kwh": null,
+   "status": "UNKNOWN"
+  }
+ },
+ "late_data": [
+  {
+   "coverage": 0.923,
+   "flags": [
+    "BOUNDARY_SAMPLE_MISSING"
+   ],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": null,
+   "lower_bound_kwh": 101.383333,
+   "revision": 1,
+   "stage": "PROVISIONAL",
+   "status": "LOWER_BOUND_ONLY"
+  },
+  {
+   "coverage": 1.0,
+   "flags": [],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": 110.6,
+   "lower_bound_kwh": 110.6,
+   "revision": 2,
+   "stage": "PROVISIONAL",
+   "status": "COMPLETE"
+  },
+  {
+   "coverage": 1.0,
+   "flags": [],
+   "hour": "2027-01-15T10:00:00Z",
+   "kwh": 110.6,
+   "lower_bound_kwh": 110.6,
+   "revision": 2,
+   "stage": "FINAL",
+   "status": "COMPLETE"
+  }
+ ],
+ "naive_sum_of_all_meters_kwh": 300.7,
+ "raw_storage_gb_per_day": {
+  "2000": 2.07,
+  "20000": 20.74,
+  "500": 0.52
+ },
+ "scenario": "one synthetic clock hour, five-minute counters"
+}
