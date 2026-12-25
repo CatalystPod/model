@@ -1,0 +1,11 @@
+assembly,part,revision,qty,unit,service_level
+EX-RACK-100,EX-BND-02,A,2,pc,site
+EX-RACK-100,EX-HAR-200,B,1,pc,site
+EX-RACK-100,EX-CTL-300,C,1,pc,site
+EX-RACK-100,EX-MAN-01,A,2,pc,specialist
+EX-RACK-100,EX-SEL-01,A,4,pc,specialist
+EX-RACK-100,EX-BUS-01,B,1,pc,specialist
+EX-CTL-300,EX-IOM-20,B,2,pc,site
+EX-CTL-300,EX-PSU-24,A,1,pc,site
+EX-CTL-300,EX-CPU-10,D,1,pc,specialist
+EX-CTL-300,EX-FW-21,FW-2.1,1,image,specialist

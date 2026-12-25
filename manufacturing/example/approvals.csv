@@ -1,0 +1,8 @@
+approval,covers,scope,owner
+AP-01,EX-PSU-24,Supply test and data sheet review,Electrical engineer
+AP-02,EX-CTL-300,Controller function and thermal test,Controls engineer
+AP-03,EX-CTL-300,Separation review of protective trip (SR-02),Functional safety engineer
+AP-04,EX-RACK-100,Rack electrical safety test,Quality lead
+AP-05,EX-RACK-100,Rack mass and anchorage check,Structural engineer
+AP-06,EX-HAR-200,Harness pull and continuity test,Quality lead
+AP-07,EX-FRM-01,Frame load certificate,Structural engineer
