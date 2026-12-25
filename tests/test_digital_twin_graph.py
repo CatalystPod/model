@@ -51,10 +51,24 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual((a["as_built"], b["as_built"]), ("cp:rev:SYN-RTD/A", "cp:rev:SYN-RTD/B"))
 
 
+    def test_change_reaches_assemblies_and_neighbours(self):
+        got = g.affected_by(REC, "cp:rev:SYN-MCU/A")
+        self.assertEqual(set(got), {"cp:rev:SYN-PCB-AGG/B", "cp:rev:SYN-ASSY-GW/A", "cp:rev:SYN-GW/A", "cp:rev:SYN-CBL-RTD/A"})
+        self.assertEqual(got["cp:rev:SYN-CBL-RTD/A"], ("cp:rev:SYN-GW/A", "depends_on", "Conductor size chosen for the gateway supply"))
+        loop = REC + [{**next(r for r in REC if r["id"] == "e:dep-cbl-rtd"), "id": "e:back", "from": "cp:rev:SYN-GW/A", "to": "cp:rev:SYN-CBL-RTD/A"}]
+        self.assertEqual(g.validate(loop), [])  # two parts may depend on each other
+        self.assertEqual(set(g.affected_by(loop, "cp:rev:SYN-GW/A")), {"cp:rev:SYN-CBL-RTD/A"})
+
+    def test_approved_substitute_does_not_clear_dependants(self):
+        rec = REC + [{**next(r for r in REC if r["id"] == "e:dep-cbl-rtd"), "id": "e:x", "to": "cp:rev:SYN-RTD/A"}]
+        self.assertIn("cp:rev:SYN-RTD/B", g.allowed_revisions(g.split(g.current(rec))[1], "cp:rev:SYN-RTD/A"))
+        self.assertIn("cp:rev:SYN-CBL-RTD/A", g.affected_by(rec, "cp:rev:SYN-RTD/A"))
+
+
 class Rejection(unittest.TestCase):
     def test_every_invalid_fixture_reports_exactly_its_code(self):
         files = sorted((HERE / "fixtures/invalid").glob("*.json"))
-        self.assertGreaterEqual(len(files), 13)
+        self.assertGreaterEqual(len(files), 14)
         for f in files:
             with self.subTest(f.stem):
                 self.assertEqual({x[0] for x in g.validate(g.load(f)["records"])}, set(json.loads(f.read_text())["expect"]))

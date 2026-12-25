@@ -6,7 +6,7 @@ Status: draft 0.1.0, 2026-12-25. Not reviewed. All data is synthetic. No result 
 
 | Package | Result | Document |
 |---|---|---|
-| #20 H1 | Identifier and revision model, schema, 13 rejected bad cases | [H1](H1.md) |
+| #20 H1 | Identifier and revision model, schema, 14 rejected bad cases | [H1](H1.md) |
 | #35 H2 | Interchange measured on real files; STEP is the baseline, with a checked manifest beside it | [H2](H2.md) |
 | #36 H3 | Two coupled scenarios with closed forms, step study and independent solvers | [H3](H3.md) |
 | #37 H4 | Nine distinct display states, read-only contract, static view | [H4](H4.md) |

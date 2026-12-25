@@ -72,7 +72,7 @@
         "id": {"type": "string", "pattern": "^e:[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"},
         "version": {"type": "integer", "minimum": 1},
         "recorded_at": {"$ref": "#/$defs/time"},
-        "type": {"enum": ["revision_of", "contains", "substitutes", "instance_of", "part_of", "specified_by", "installed_at", "assembled_into", "runs", "configured_by", "member_of", "connects", "measures", "observed_at", "performed_on", "satisfies", "verified_by", "models"]},
+        "type": {"enum": ["revision_of", "contains", "substitutes", "depends_on", "instance_of", "part_of", "specified_by", "installed_at", "assembled_into", "runs", "configured_by", "member_of", "connects", "measures", "observed_at", "performed_on", "satisfies", "verified_by", "models"]},
         "from": {"anyOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/extref"}]},
         "to": {"anyOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/extref"}]},
         "valid_from": {"$ref": "#/$defs/time"},

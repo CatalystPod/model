@@ -17,6 +17,7 @@ EDGES = {
     "revision_of": (DESIGN, {"dsn"}, False),
     "contains": (DESIGN, DESIGN, False),
     "substitutes": (DESIGN, DESIGN, False),
+    "depends_on": (DESIGN, DESIGN, False),
     "instance_of": (UNIT, DESIGN, False),
     "part_of": (PLACE, PLACE, False),
     "specified_by": (PLACE, DESIGN, True),
@@ -90,6 +91,27 @@ def allowed_revisions(edges, revision):
     """The specified revision plus substitutes that carry an approval reference."""
     return {revision} | {e["from"] for e in edges.values()
                          if e["type"] == "substitutes" and e["to"] == revision and e.get("approval")}
+
+
+def affected_by(records, revision):
+    """Revisions whose approval needs a new look when `revision` changes or is substituted.
+
+    Walks up through assemblies and across to dependants, and on from each of
+    those. An approval on a substitutes edge does not shorten the list.
+    Returns {revision: (reached from, edge type, reason)}.
+    """
+    nodes, edges = split(current(records))
+    if revision not in nodes:
+        raise KeyError(revision)
+    out, queue = {}, [revision]
+    while queue:
+        x = queue.pop(0)
+        for e in edges.values():
+            hit = {"contains": e["from"], "depends_on": e["from"]}.get(e["type"]) if e["to"] == x else None
+            if hit and hit != revision and hit not in out:
+                out[hit] = (x, e["type"], e.get("reason"))
+                queue.append(hit)
+    return out
 
 
 def validate(records):
@@ -200,6 +222,10 @@ def validate(records):
         if e["from"] in parents:
             out.append(Finding("MULTIPLE_PARENTS", e["from"], "a position has one parent"))
         parents[e["from"]] = e["to"]
+
+    for e in by("depends_on"):
+        if not e.get("reason", "").strip():
+            out.append(Finding("REASON_MISSING", e["id"], "say why the part depends on the other"))
 
     for e in by("installed_at"):
         for s in by("specified_by"):

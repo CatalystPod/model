@@ -53,6 +53,7 @@
     {"record": "edge", "id": "e:bom-SYN-ASSY-GWA-SYN-PCB-AGGB", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "type": "contains", "from": "cp:rev:SYN-ASSY-GW/A", "to": "cp:rev:SYN-PCB-AGG/B", "quantity": {"value": 1, "unit": "{count}"}},
     {"record": "edge", "id": "e:bom-SYN-PCB-AGGB-SYN-MCUA", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "type": "contains", "from": "cp:rev:SYN-PCB-AGG/B", "to": "cp:rev:SYN-MCU/A", "quantity": {"value": 1, "unit": "{count}"}},
     {"record": "edge", "id": "e:bom-SYN-PCB-AGGB-SYN-CONN-M12A", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "type": "contains", "from": "cp:rev:SYN-PCB-AGG/B", "to": "cp:rev:SYN-CONN-M12/A", "quantity": {"value": 4, "unit": "{count}"}},
+    {"record": "edge", "id": "e:dep-cbl-rtd", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "type": "depends_on", "from": "cp:rev:SYN-CBL-RTD/A", "to": "cp:rev:SYN-GW/A", "reason": "Conductor size chosen for the gateway supply"},
     {"record": "edge", "id": "e:sub-rtd-b", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "type": "substitutes", "from": "cp:rev:SYN-RTD/B", "to": "cp:rev:SYN-RTD/A", "approval": "synthetic-approval-0001"},
     {"record": "node", "id": "cp:pos:s01", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "kind": "facility", "label": "s01"},
     {"record": "node", "id": "cp:pos:s01.c01", "version": 1, "recorded_at": "2027-01-10T09:00:00Z", "kind": "container", "label": "s01.c01"},
