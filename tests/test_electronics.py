@@ -8,6 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1] / "electronics"
 sys.path.insert(0, str(HERE))
+from elec import trip  # noqa: E402
 from elec import control as c, production as p, signals as s, sourcing as src  # noqa: E402
 
 
@@ -182,6 +183,12 @@ class Control(unittest.TestCase):
             self.assertEqual(c.cooling_waits_for({**good, k: None}), [k])
         st, _ = self.drive(*self.RUN, ("power_lost", "field_device"), ("power_on", "field_device"), ("self_test_pass", "plc"))
         self.assertFalse(self.tab["outputs"]["it_heat_permissive"][st["state"]])
+
+    def test_trip_timing_figures_in_f5(self):
+        lo, hi = trip.chain(trip.FLOW_SWITCH, trip.LOGIC, trip.CONTACTOR)
+        self.assertEqual((round(lo, 1), round(hi, 1)), (1.1, 10.1))
+        self.assertAlmostEqual(trip.lagging_rise(6 / 4.588, trip.PROBE_TAU, 4.588), 1.4, 1)
+        self.assertAlmostEqual(trip.lagging_rise(1, 1e-6, 5), 5, 3)  # an instant probe shows the truth
 
     def test_checker_catches_seeded_faults(self):
         def seeded(change):

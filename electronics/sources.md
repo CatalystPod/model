@@ -32,4 +32,10 @@ Most vendor and standards sites were blocked by the working environment's networ
 | RF | [Redfish Sensor schema](https://redfish.dmtf.org/schemas/v1/Sensor.v1_13_0.json) | S | UCUM units, reading time, accuracy |
 | PT | [WIKA on IEC 60751](https://blog.wika.com/en/knowhow/pt100-in-class-b-oder-f-03-what-does-iec-60751-say/) | S | Class A tolerance |
 | NE | [Beckhoff NE43 range](https://infosys.beckhoff.com/content/1033/el3751/1607529995.html) | S | 3.6 and 21 mA fault levels |
+| TW | [ABB thermowell response](https://library.e.abb.com/public/4130143d2896c71785257bf7000776fa/D-TS-V1018-EN_F.pdf) | S | 50 % and 90 % times in water and air. Which ABB file held the table should be confirmed |
+| PR | [AutomationDirect probe](https://cdn.automationdirect.com/static/templates/psrtdprobem12cc.pdf), [Omega HVAC probe](https://assets.omega.com/spec/RTD-HVAC-Probe_spec.PDF) | S | 7 s and 8 s to 63 % |
+| FS | [ABB TS switch](https://library.e.abb.com/public/3b2a3666a957f46185257a280058f573/DS_TS-EN_H.pdf), [ABB IX switch](https://library.e.abb.com/public/a88db3d02473afaf852579c3004d2267/IX%200202-1%20IX%20IM%20datasheet.pdf), [Omega FSW](https://it.omega.com/green/pdf/FSW6000_7000.pdf) | S | Flow switch times |
+| RL | [Phoenix Contact extension relay](https://www.tme.eu/Document/c4689b47575c9a574aca4e518a234c80/1442344.pdf) | S | Release under 20 ms. Which file held the figure should be confirmed |
+| CT | [Eaton DILM115](https://www.eaton.com/dk/da-dk/skuPage.139546.html) | S | Opening and arcing times. Part page should be confirmed |
+| VT | [NTNU spurious trip chapter](https://ntnu.edu/documents/624876/1277046207/SIS+book+-+chapter+12+-+Spurious+trip+rate/ad91f310-f8b2-41f5-a923-3e9e22971f75), [Kenexis voting note](https://kenexis.com/wp-content/uploads/2018/11/Comparison-of-2oo3-voting-and-2oo2-voting.pdf) | S | Voting and false trips |
 | KC | [KiCad 8 command line](https://docs.kicad.org/8.0/en/cli/cli.html) | S | `pcb drc`, exit code 5 on violations |
