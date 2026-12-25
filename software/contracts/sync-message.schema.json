@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.sync.message/1.0",
+  "title": "One entry in a site-to-fleet or fleet-to-site stream",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "site_id", "stream", "epoch", "seq", "event_id", "event_time", "type", "body", "digest"],
+  "properties": {
+    "schema": {"type": "string", "pattern": "^cp\\.sync\\.message/1\\.[0-9]+$"},
+    "site_id": {"type": "string", "pattern": "^site-[a-z0-9-]+$"},
+    "stream": {"enum": ["site.facts", "fleet.intent"]},
+    "epoch": {"type": "integer", "minimum": 1},
+    "seq": {"type": "integer", "minimum": 1},
+    "event_id": {"type": "string"},
+    "event_time": {"type": "string"},
+    "type": {"enum": ["fact.recorded", "gap.declared", "intent.desired_state", "intent.withdrawn"]},
+    "body": {"type": "object"},
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "intent.desired_state"}}},
+     "then": {"properties": {"stream": {"const": "fleet.intent"}, "body": {
+       "type": "object", "additionalProperties": false,
+       "required": ["object", "base_rev", "rev", "not_after", "spec"],
+       "properties": {
+         "object": {"type": "string"},
+         "base_rev": {"type": "integer", "minimum": 0},
+         "rev": {"type": "integer", "minimum": 1},
+         "not_after": {"type": "string"},
+         "asset_id": {"type": "string"},
+         "identity_epoch": {"type": "integer", "minimum": 1},
+         "spec": {"type": "object"}
+       },
+       "dependentRequired": {"asset_id": ["identity_epoch"], "identity_epoch": ["asset_id"]}}}}},
+    {"if": {"properties": {"type": {"const": "intent.withdrawn"}}},
+     "then": {"properties": {"stream": {"const": "fleet.intent"}, "body": {
+       "type": "object", "required": ["object", "rev"], "additionalProperties": false,
+       "properties": {"object": {"type": "string"}, "rev": {"type": "integer", "minimum": 1}}}}}},
+    {"if": {"properties": {"type": {"const": "gap.declared"}}},
+     "then": {"properties": {"body": {
+       "type": "object", "required": ["through_seq", "reason"], "additionalProperties": false,
+       "properties": {"through_seq": {"type": "integer", "minimum": 1}, "reason": {"type": "string"}}}}}},
+    {"if": {"properties": {"type": {"const": "fact.recorded"}}},
+     "then": {"properties": {"stream": {"const": "site.facts"}}}}
+  ]
+}
