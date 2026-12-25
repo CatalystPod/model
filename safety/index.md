@@ -6,7 +6,7 @@ Issue [#76](https://github.com/CatalystPod/model/issues/76) · Revision 0.1, 202
 |---|---|---|---|
 | [CP-M1](M1.md) hazards and safeguards | #5 | 31 hazards, 30 in class H; protection must work alone; reset only at the equipment | Hold |
 | [CP-M2](../regulatory/M2.md) obligations | #7 | Germany and Virginia compared; 7 questions block release | Hold |
-| [CP-M3](../security/M3.md) trust zones | #8 | 12 zones, 22 conduits; no path from tenants to plant or BMC | Hold |
+| [CP-M3](../security/M3.md) trust zones | #8 | 12 zones, 23 conduits; no path from tenants to plant or BMC | Hold |
 | [CP-M4](../supply-chain/M4.md) supply chain and incidents | #23 | A signed fallback can still be refused | Hold |
 
 ## Shared interface
@@ -15,7 +15,7 @@ Issue [#76](https://github.com/CatalystPod/model/issues/76) · Revision 0.1, 202
 |---|---|---|
 | Trip works without network; reset at the equipment | M1 | M3 zone Z0, I4 tests AT-01 and AT-03, N1 alarm AL-03 |
 | Remote staff can only ask for a trip or less load | M1 authority | M3 conduits C19, C11 and C18, N1 alarm AL-06 |
-| Fleet and AI may only request | M1 authority | M3 conduits C10 and C11, N3 replay gate |
+| Fleet services and AI may only advise. A named person starts every plant request | M1 authority | M3 conduits C10, C11, C18 and C23, cases N25 to N28 |
 | Substituted safeguard part loses its approval | M1 SR-19 | M4, I1, I2 |
 | Site silence is a critical event | M1 SC-12 | N1 AL-04 |
 | Fallback must be trusted today | M4 | N3 rollback |
