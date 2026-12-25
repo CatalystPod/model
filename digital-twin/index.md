@@ -53,7 +53,7 @@ Every `cp:tst` and `cp:sim` record must carry one of these. The checker refuses 
 | #6 architecture | `component` (CMP-…) on positions, `interface` (IF-…) on connections | Fields exist; IDs unreviewed |
 | #5, #7 safety and conformity | Part number and revision, serial, substitution approval | Lot and serial-range effectivity not modelled |
 | #10, #32 trust | As-installed firmware through the `runs` edge, manifest digest | Attestation results not modelled |
-| #24 telemetry | Observation fields; `source` assumed to be a stream ID | Assumption to confirm |
+| #24 telemetry | Draft `cp.observation/1.0`, converted by `from_platform` | Meaning of `installation_id` to confirm |
 
 ## Risks
 

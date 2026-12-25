@@ -87,6 +87,24 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(rc.drift([(25.5, 25)], 0.3)["state"], "insufficient_data")
 
 
+    PLATFORM = {"schema": "cp.observation/1.0", "site_id": "s01", "asset_id": "cp:ser:u-rtd-2", "identity_epoch": 1, "installation_id": "in-rtd-2", "signal": "supply_water_temperature",
+                "kind": "gauge", "unit": "Cel", "value": 25.1, "event_time": "2027-03-05T12:00:00Z", "ingest_time": "2027-03-05T12:00:00Z", "quality": "GOOD", "reasons": [],
+                "source": {"protocol": "MODBUS", "gateway_id": "gw-1", "point": "40001", "mapping_rev": "m1"}, "epoch": 1, "seq": 9, "calibration_rev": "cal-7"}
+
+    def test_platform_observation(self):
+        at = "2027-03-05T12:00:10Z"
+        shown = lambda *obs: self.state(at, obs=[rc.from_platform(REC, {**self.PLATFORM, **o}) for o in obs])
+        self.assertEqual((shown({})["state"], shown({})["value"]), ("measured", 25.1))
+        self.assertEqual(shown({"quality": "BAD", "value": None, "reasons": ["open_circuit"]})["note"], "open_circuit")
+        self.assertEqual(shown({"asset_id": "cp:ser:u-rtd-1"})["state"], "identity_conflict")
+        # A restarted gateway counts from zero again; its epoch keeps the order right.
+        self.assertEqual(shown({}, {"epoch": 2, "seq": 0, "value": 25.4})["value"], 25.4)
+        for change, why in [({"installation_id": "in-nope"}, "UNKNOWN_INSTALLATION"), ({"signal": "flow"}, "NO_SINGLE_STREAM"), ({"unit": "K"}, "UNIT_MISMATCH"),
+                            ({"schema": "cp.observation/2.0"}, "SCHEMA_NOT_SUPPORTED"), ({"value": None}, "VALUE_CONTRADICTS_QUALITY"), ({"quality": "BAD"}, "VALUE_CONTRADICTS_QUALITY")]:
+            with self.subTest(why), self.assertRaisesRegex(ValueError, why):
+                rc.from_platform(REC, {**self.PLATFORM, **change})
+
+
 class Api(unittest.TestCase):
     def test_no_write_route(self):
         for method in ("POST", "PUT", "PATCH", "DELETE"):

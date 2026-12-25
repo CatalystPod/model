@@ -10,8 +10,8 @@ MODEL_STATES = ("model_current", "model_stale", "model_uncorrelated", "no_model"
 def stream_state(records, position, observations, at, max_age_s, calibration_due=None):
     """One display state for one position at one instant, most serious first.
 
-    `observations` hold the fields named in issue #24, where `source` is taken to
-    be a cp:str stream (assumption, to confirm there). Values are never invented:
+    `observations` are in the twin's own form, where `source` is a cp:str stream.
+    Use `from_platform` on records from issue #24. Values are never invented:
     every state except measured, uncertain and sensor_replaced returns value None.
     """
     now = g.t(at)
@@ -45,6 +45,32 @@ def stream_state(records, position, observations, at, max_age_s, calibration_due
            and g.t(e["valid_to"]) <= g.t(ins["valid_from"]) for e in edges.values()) and now - g.t(ins["valid_from"]) <= timedelta(days=1):
         return {**got, "state": "sensor_replaced", "note": f"new serial since {ins['valid_from']}; trend is not continuous"}
     return {**got, "state": "measured"}
+
+
+def from_platform(records, obs):
+    """Convert one cp.observation/1.0 record (issue #24, draft) to the twin's form.
+
+    installation_id is taken to be the installed_at edge without its "e:" prefix.
+    That edge gives the position, and the position and signal give the stream.
+    The reported asset is kept as sent, so a wrong serial still shows as a conflict.
+    Raises ValueError when the record cannot be placed; never guesses.
+    """
+    if obs.get("schema") != "cp.observation/1.0":
+        raise ValueError("SCHEMA_NOT_SUPPORTED")
+    nodes, edges = g.split(g.current(records))
+    ins = edges.get("e:" + obs["installation_id"])
+    if ins is None or ins["type"] != "installed_at":
+        raise ValueError("UNKNOWN_INSTALLATION")
+    found = [nodes[e["from"]] for e in edges.values() if e["type"] == "observed_at" and e["to"] == ins["to"] and nodes[e["from"]]["signal"] == obs["signal"]]
+    if len(found) != 1:
+        raise ValueError("NO_SINGLE_STREAM")
+    if obs["unit"] != found[0]["unit"]:
+        raise ValueError("UNIT_MISMATCH")
+    quality = {"GOOD": "good", "UNCERTAIN": "uncertain", "BAD": "bad"}[obs["quality"]]
+    if (quality == "bad") != (obs["value"] is None):
+        raise ValueError("VALUE_CONTRADICTS_QUALITY")
+    return {"asset": obs["asset_id"], "signal": obs["signal"], "value": obs["value"], "unit": obs["unit"], "event_time": obs["event_time"], "ingest_time": obs["ingest_time"],
+            "quality": quality, "reason": ", ".join(obs["reasons"]), "source": found[0]["id"], "sequence": (obs["epoch"], obs["seq"]), "calibration_revision": obs["calibration_rev"]}
 
 
 def model_state(records, sim_id, as_of):
