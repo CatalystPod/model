@@ -67,7 +67,11 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-24",
+    "HZ-25",
+    "HZ-26"
+   ],
    "components": [
     "CMP-BATTERY-TRIP",
     "CMP-EMERGENCY-SWITCH",
@@ -1146,7 +1150,11 @@
    "status": "draft",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-20",
+    "HZ-25",
+    "HZ-31"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1199,7 +1207,11 @@
    "depends_on": [
     "REQ-F5-001@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-06",
+    "HZ-20",
+    "HZ-31"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1253,7 +1265,10 @@
     "REQ-F5-001@1",
     "REQ-F2-002@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-25",
+    "HZ-26"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1306,7 +1321,9 @@
    "depends_on": [
     "REQ-F5-002@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-31"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1410,7 +1427,9 @@
    "status": "held",
    "safety": true,
    "depends_on": [],
-   "hazards": [],
+   "hazards": [
+    "HZ-25"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1464,7 +1483,10 @@
    "depends_on": [
     "REQ-F5-004@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-20",
+    "HZ-31"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1517,7 +1539,10 @@
    "depends_on": [
     "REQ-F5-001@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-09",
+    "HZ-25"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
@@ -1570,7 +1595,10 @@
    "depends_on": [
     "REQ-F5-008@1"
    ],
-   "hazards": [],
+   "hazards": [
+    "HZ-20",
+    "HZ-25"
+   ],
    "components": [
     "CMP-FACILITY-CTRL"
    ],
