@@ -84,6 +84,18 @@ def violations(tab):
     return sorted(out)
 
 
+COOLING_RETURN = {"leak_trip_active": False, "pressure_trip_active": False, "loop_normal": True, "guards_closed": True, "locked_off": False}
+
+
+def cooling_waits_for(facts):
+    """Why pumps and fans may not return by themselves after a power cut. Empty means they may.
+
+    Draft rule for the cooling unit's own local control. A fact that is missing
+    counts against a start. IT load is not covered: it always waits for a person.
+    """
+    return [k for k, need in COOLING_RETURN.items() if facts.get(k) is not need]
+
+
 def next_epoch(epoch, rec):
     """Command epoch, owned and stored by the controller. Any transition makes older approvals useless."""
     return epoch + (rec["result"] == "transition")

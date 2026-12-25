@@ -35,7 +35,7 @@ pip install -r firmware/requirements.txt && python3 -m unittest discover -s test
 | #6 interfaces | Controllers act locally; site software only advises | F1, F5 |
 | #8 trust zones | Gateway sits between OT and site platform, outbound only | F2, F3 |
 | #12, #13 loads and topology | 48 V nominal rack bus, 24 V DC controls | F1-01 to F1-03 |
-| #14 autonomy | No automatic restart after power returns | F5 open question 1 |
+| #14 autonomy | IT load never restarts alone; cooling only under conditions | F5, after a power cut |
 | #17 thermal transient | A fixed fallback setting exists and is safe for a stated time | F5 state FALLBACK |
 | #19 command approval | A proposal reaches a person, never a controller | F5 |
 
@@ -65,7 +65,7 @@ IDs come from the draft architecture (#6) and are unreviewed there too.
 
 | ID | Risk | Owner | State |
 |---|---|---|---|
-| RSK-F-001 | Local restart may leave cooling off with nobody on site | #14, #17, #5 | Open, decision needed |
+| RSK-F-001 | Cooling may stay off after a power cut with nobody on site | #14, #17, #5 | Rule proposed, decision needed |
 | RSK-F-002 | MCUboot documents no key revocation | F3 | Open, needs a provisioning design |
 | RSK-F-003 | Gateway example is listed to 50 °C only and shows no isolated serial port | F1 | Open, needs ambient data |
 | RSK-F-004 | OPC UA support on the example PLC is unclear | F1 | Open, ask vendor by order number |

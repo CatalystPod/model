@@ -174,6 +174,15 @@ class Control(unittest.TestCase):
             bad = json.loads(json.dumps(self.tab)); bad["outputs"][name]["TRIPPED"] = value
             self.assertIn(code, {v[0] for v in c.violations(bad)})
 
+    def test_cooling_returns_alone_only_when_every_condition_is_known_good(self):
+        good = dict(c.COOLING_RETURN)
+        self.assertEqual(c.cooling_waits_for(good), [])
+        for k, v in good.items():
+            self.assertEqual(c.cooling_waits_for({**good, k: not v}), [k])
+            self.assertEqual(c.cooling_waits_for({**good, k: None}), [k])
+        st, _ = self.drive(*self.RUN, ("power_lost", "field_device"), ("power_on", "field_device"), ("self_test_pass", "plc"))
+        self.assertFalse(self.tab["outputs"]["it_heat_permissive"][st["state"]])
+
     def test_checker_catches_seeded_faults(self):
         def seeded(change):
             t = copy.deepcopy(self.tab); change(t); return {v[0] for v in c.violations(t)}

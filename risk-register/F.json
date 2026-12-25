@@ -6,10 +6,10 @@
   {
    "id": "RSK-F-001",
    "title": "Cooling stays off after a power cut",
-   "cause_and_effect": "The controller waits for a person; with nobody on site, IT heat builds.",
+   "cause_and_effect": "Pumps wait for a person or a condition; with nobody on site, heat builds.",
    "likelihood": "medium",
    "consequence": "high",
-   "treatment": "Decide whether cooling alone may restart unattended",
+   "treatment": "Conditional restart proposed; functional safety engineer to decide",
    "owner_role": "Functional-safety owner",
    "issue": 47,
    "status": "open",
