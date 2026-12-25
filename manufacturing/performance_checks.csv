@@ -1,0 +1,10 @@
+id,question_48,stage,characteristic,method,expected_result,limit_proposal
+PT-01,Q1,review,Installed parts and revisions equal the released matrix,Compare every serial with the as-built record,No difference without a record,none
+PT-02,Q3,FAT,Two people can withdraw the deepest node,Withdraw and refit with real mass on the mock-up or unit,"Done within 1,200 mm clear depth with the weather envelope closed","1,200 mm (proposal)"
+PT-03,Q4,FAT,Coincident electrical load,"Measure at rising dummy load, then with auxiliaries",At or below 40 kW,40 kW (proposal); 32.4 kW expected
+PT-04,Q5,FAT,Heat removal with one cooling unit out,"Dummy load, one unit stopped",35.7 kW removed with at least 10% margin,35.7 kW and 10% (proposal)
+PT-05,Q7,FAT,One supply path carries the module,Open the other path at dummy load,Load carried with 20% margin,20% (proposal); demand is a placeholder
+PT-06,Q8,FAT,Second fault during maintenance,"One path isolated for work, then stop the other in steps",Heat load is removed automatically before the thermal limit; no restart by itself,Needs #17
+PT-07,Q10,review,Wrong connector is refused at receiving,Offer planted wrong parts to the receiving check,Every planted part is refused,none
+PT-08,Q11,FAT,Module meters agree with a calibrated reference,Compare at several loads,Inside the approved error,Error limit open (#24)
+PT-09,Q12,FAT,Restart after total power loss without the fleet service,Remove and restore the test supply,Controls and gas ventilation return by themselves; cooling pumps only with no leak or pressure trip and no local lock; IT load and any tripped device wait for a person on site,Sequence open (#47)
