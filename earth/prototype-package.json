@@ -61,6 +61,13 @@
    "state": "proposed"
   },
   {
+   "id": "IF-ELEC-06",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "state": "proposed"
+  },
+  {
    "id": "IF-FLUID-01",
    "rev": 1,
    "owner_role": "thermal engineer",

@@ -18,10 +18,10 @@
   {
    "id": "RSK-J-002",
    "title": "Heat rise after cooling loss is too fast",
-   "cause_and_effect": "Preliminary #17, compact edge: 4.6 s (air only) to 28 s (30% of equipment mass, assumed) from 24 to 30 degC inlet; less with hot-air recirculation, none at 50%",
+   "cause_and_effect": "Preliminary #17, compact edge: 4.6 to 6.4 s from 24 to 30 degC inlet, about 3.7 s at 15% recirculation. Generator start is always too late, so cooling needs uninterrupted power",
    "likelihood": "high",
    "consequence": "high",
-   "treatment": "Independent temperature trip; transient model",
+   "treatment": "Independent trip on loss of flow or airflow, inlet temperature second; battery-backed cooling; transient model",
    "owner_role": "thermal",
    "issue": 17,
    "status": "open",

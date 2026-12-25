@@ -220,6 +220,33 @@
    }
   },
   {
+   "id": "IF-ELEC-06",
+   "rev": 1,
+   "name": "Uninterrupted supply to cooling fans and pumps",
+   "provider": "CMP-POWER-DIST",
+   "consumer": "CMP-AIR-COOLING",
+   "medium": "electrical supply",
+   "states": [
+    "isolated",
+    "normal A and B",
+    "single feed"
+   ],
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "failure_response": "Loss of flow or airflow trips the heat load (SA-07)",
+   "compatibility": "Battery-backed through generator start and transfer; load in kW and ride-through time are open",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "cooling_load_kw": null,
+    "ride_through_s": null
+   }
+  },
+  {
    "id": "IF-FLUID-01",
    "rev": 1,
    "name": "Technology loop to server",

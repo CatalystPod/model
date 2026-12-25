@@ -7,7 +7,7 @@ Issue #64 · revision 1 · proposed. Nothing here is accepted until a human outs
 | [A1](A1.md) Sources and capacity | #1 | Arithmetic confirmed; premises rejected for sizing | Archive inputs missing |
 | [A2](A2.md) Workload envelope | #2 | Four cards; none qualifies for a pilot | Buyer evidence missing |
 | [A3](A3.md) Requirements ledger | #3 | Schema, validator, two traces, seeded defects | Ready for review |
-| [A4](A4.md) Interfaces and authority | #6 | 27 interfaces (one reserved and disabled), twelve safety actions, federated ownership | Waits for #5 |
+| [A4](A4.md) Interfaces and authority | #6 | 28 interfaces (one reserved and disabled), twelve safety actions, federated ownership | Waits for #5 |
 | [A5](A5.md) Economics | #4 | Colocation cheaper throughout | Quotes missing |
 | [A6](A6.md) Agent roles | #45 | Fourteen roles, six access traces | Waits for #19 |
 
