@@ -1,4 +1,5 @@
 """CP-E3: lumped bounding transients. A screen for test planning, never evidence of safe time margin."""
+import math
 
 def capacity_kj_k(i, room_m3, equip_kg):
     return room_m3 * i("air.rho") * i("air.cp") / 1000 + equip_kg * i("tr.cpmetal") * i("tr.serverfrac") / 1000
@@ -8,6 +9,23 @@ def time_to_limit(i, heat_kw, room_m3, equip_kg, start, limit, residual_kw=0.0, 
     net = heat_kw - residual_kw
     if net <= 0: return float("inf")
     return (capacity_kj_k(i, room_m3, equip_kg) + extra_kj_k) * (limit - start) / net
+
+def airflow_kw_k(i, heat_kw):
+    """Heat capacity rate of the server airflow. Metal in the air stream cannot absorb more than this per K of difference."""
+    return heat_kw / i("air.dt")
+
+def two_node_time(i, heat_kw, room_m3, equip_kg, start, limit, ua_kw_k=None):
+    """Seconds for mixed air to reach limit when equipment metal absorbs heat at a finite rate (default: the airflow bound)."""
+    if limit <= start: return 0.0
+    ua = airflow_kw_k(i, heat_kw) if ua_kw_k is None else ua_kw_k
+    ca = capacity_kj_k(i, room_m3, 0); cm = capacity_kj_k(i, room_m3, equip_kg) - ca
+    k, gap = ua * (1 / ca + 1 / cm), heat_kw / ca / (ua * (1 / ca + 1 / cm))
+    rise = lambda s: (heat_kw * s + cm * gap * (1 - math.exp(-k * s))) / (ca + cm)
+    lo, hi = 0.0, (ca + cm) * (limit - start) / heat_kw
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if rise(mid) < limit - start else (lo, mid)
+    return hi
 
 def loop_time(i, kw, limit_rise): 
     """Seconds for the liquid inventory to warm by limit_rise with no rejection."""

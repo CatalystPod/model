@@ -150,6 +150,10 @@ class Transient(unittest.TestCase):
     def test_unknown_margin_fails(self):
         self.assertTrue(t.review(None, 60).startswith("fail")); self.assertTrue(t.review(30, None).startswith("fail")); self.assertTrue(t.review(30, 60).startswith("fail")); self.assertEqual(t.review(90, 60), "pass")
     def test_recirculation_heats_inlet(self): self.assertGreater(t.hot_inlet(I, 24, 0.5)["inlet"], 30)
+    def test_two_node_matches_session4_and_bounds(self):
+        v = ed.cooling_loss(I, 35.7); a = (I, 35.7, v["volume_m3"], ed.mass(I)["it"], 24, 30)
+        for ua, s in ((1, 5.0), (3, 6.2), (10, 16.2), (30, 23.9)): self.assertAlmostEqual(t.two_node_time(*a, ua), s, delta=0.1)
+        self.assertLess(v["air_only_s"], v["airflow_s"]); self.assertLess(v["airflow_s"], v["mixed_s"]); self.assertAlmostEqual(t.two_node_time(*a, 1e6), v["mixed_s"], 2)
     def test_recirculation_limit_is_consistent(self):
         r = t.max_recirc(I, 24, 30); self.assertAlmostEqual(t.hot_inlet(I, 24, r)["inlet"], 30)
     def test_altitude(self): self.assertEqual(t.altitude_limit(35, 1500), 33); self.assertEqual(t.altitude_limit(35, 100), 35)

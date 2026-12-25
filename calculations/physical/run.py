@@ -125,13 +125,11 @@ def compute(i):
     for k, v in mods.items():
         air = v["heat_kw"] - v["liquid_rack_kw"] * i("cap.d2c")
         row = [k, air]
-        for lim in (i("lim.air"), i("lim.allow")):
-            row.append(t.time_to_limit(i, air, vol, v["it_mass_kg"], i("sup.air"), lim))
-        lo = i.at(low=["tr.serverfrac"]); hi = i.at(high=["tr.serverfrac"])
-        row.append(f"{t.time_to_limit(lo, air, vol, v['it_mass_kg'], i('sup.air'), i('lim.allow')):.0f} to {t.time_to_limit(hi, air, vol, v['it_mass_kg'], i('sup.air'), i('lim.allow')):.0f}")
-        row.append(t.buffer_l(i, air, 300, 6)); tr.append(row)
-    R["transient"] = tr
-    T["e3_times"] = table(["Case", "Heat to room air, kW", f"Seconds to {i('lim.air')} C", f"Seconds to {i('lim.allow')} C", "Range on thermal mass, s", "Water buffer for 5 min at 6 K, L"], [[r[0], r[1], f(r[2], 0), f(r[3], 0), r[4], f(r[5], 0)] for r in tr])
+        eq, s0, s1 = v["it_mass_kg"], i("sup.air"), i("lim.allow")
+        row += [t.time_to_limit(i, air, vol, 0, s0, s1), t.two_node_time(i, air, vol, eq, s0, i("lim.air")), t.two_node_time(i, air, vol, eq, s0, s1), t.time_to_limit(i, air, vol, eq, s0, s1), t.buffer_l(i, air, 300, 6), eq]
+        tr.append(row)
+    R["transient"] = [dict(zip(("case", "air_kw", "air_only_s", "airflow_27_s", "airflow_30_s", "instant_30_s", "buffer_l", "equip_kg"), r)) for r in tr]
+    T["e3_times"] = table(["Case", "Heat to room air, kW", "Air alone to 30 C, s", "Airflow-limited to 27 C, s", "**Airflow-limited to 30 C, s**", "Instant absorption to 30 C (best case), s", "Water buffer for 5 min at 6 K, L"], [[r[0], r[1], r[2], r[3], r[4], f(r[5], 0), f(r[6], 0)] for r in tr])
     T["e3_failures"] = table(["Failure", "Initial state", "Measure", "Abort when", "Reference limit"], [[x[q] for q in ("case", "initial", "measure", "abort", "reference")] for x in t.FAILURES])
     R["loop_time"] = t.loop_time(i, 115, 5); R["hot_inlet"] = {x: t.hot_inlet(i, i("sup.air"), x) for x in (0.05, 0.15, 0.5)}
     T["e3_recirc"] = table(["Hot-air recirculation", "Hottest inlet, C", "Room mean, C"], [[f"{a:.0%}", b["inlet"], b["room_mean"]] for a, b in R["hot_inlet"].items()])
@@ -160,17 +158,17 @@ def compute(i):
         [[f"{k}, {q}"] + [x[q] / 1000 for x in v["months"]] + [sum(x[q] for x in v["months"]) / 1000, f"{sum(x[q] for x in v['months']) / sum(x['source'] for x in v['months']):.0%}", sum(x["hp_kwh"] for x in v["months"]) / 1000 if q == "used" else ""] for k, v in hrr.items() for q in ("source", "demand", "used", "rejected")])
     wb = [a for a in e1 if a["evaporative"] and ((a["case"], a["method"]) in (("cpu", "contained air"), ("gpu_liquid", "direct-to-chip")))]
     T["e4_water"] = table(["Case", "Climate", "Withdrawal, m3/yr", "Consumption, m3/yr", "Discharge, m3/yr"], [[f"{a['case']}, {a['method']}", a["site"], a["withdrawal_l"] / 1000, a["consumption_l"] / 1000, a["discharge_l"] / 1000] for a in wb])
-    hot = [(x, t.hot_inlet(i, i("sup.air"), x)["inlet"]) for x in (0.0, 0.05, 0.15, 0.5)]; span = i("lim.allow") - i("sup.air")
-    left = [(x, h, max(0.0, i("lim.allow") - h) / span) for x, h in hot]; edge_s = ed.cooling_loss(i, i("edge.heat_kw"))["mixed_s"]
-    R["hot_start"] = dict(rows=left, max_recirc_allow=t.max_recirc(i, i("sup.air"), i("lim.allow")), max_recirc_recommended=t.max_recirc(i, i("sup.air"), i("lim.air")))
-    T["e3_hotstart"] = table(["Hot-air recirculation", "Hottest inlet at the start, C"] + [f"{r[0]}, s to 30 C" for r in tr] + ["compact edge, s to 30 C"], [[f"{x:.0%}", h] + [f(r[3] * q, 0) for r in tr] + [f(edge_s * q, 0)] for x, h, q in left])
+    hot = [(x, t.hot_inlet(i, i("sup.air"), x)["inlet"]) for x in (0.0, 0.05, 0.15, 0.5)]; lim = i("lim.allow"); eh = i("edge.heat_kw"); ev = ed.cooling_loss(i, eh)["volume_m3"]
+    left = [[x, h] + [t.two_node_time(i, r[1], vol, r[7], h, lim) for r in tr] + [t.two_node_time(i, eh, ev, ed.mass(i)["it"], h, lim)] for x, h in hot]
+    R["hot_start"] = dict(rows=left, max_recirc_allow=t.max_recirc(i, i("sup.air"), lim), max_recirc_recommended=t.max_recirc(i, i("sup.air"), i("lim.air")))
+    T["e3_hotstart"] = table(["Hot-air recirculation", "Hottest inlet at the start, C"] + [f"{r[0]}, s to 30 C" for r in tr] + ["compact edge, s to 30 C"], [[f"{x[0]:.0%}", *x[1:]] for x in left])
     # compact edge
     sp6, sp8, em = ed.space(i), ed.space(i, 800), ed.mass(i); el = [ed.cooling_loss(i, h) for h in (30.6, i("edge.heat_kw"), 40.0)]
     mlo, mhi = (ed.mass(i.at(**{z: ["edge.fit_kg", "edge.plant_kg", "c20hc.tare"]}))["total"] for z in ("low", "high"))
     R["edge"] = dict(space_600=sp6, space_800=sp8, mass=em, mass_range=(mlo, mhi), cooling_loss=el)
     T["edge_space"] = table(["Rack width, mm", "Check", "Need, mm", "Have, mm", "Margin, mm"], [[w, k["check"], k["need_mm"], k["have_mm"], k["margin_mm"]] for w, x in ((600, sp6), (800, sp8)) for k in x["checks"]])
     T["edge_mass"] = table(["Item", "Mass, kg", "Basis"], [["shell", em["parts"]["shell"], "assumption"], ["two racks, three nodes", em["parts"]["racks"], "manufacturer, plus assumed accessories"], ["lining, trays, containment", float(em["parts"]["fit_out"]), "assumption"], ["power and cooling plant, no batteries", float(em["parts"]["plant"]), "assumption"], ["**total (range)**", f"{em['total']:,.0f} ({mlo:,.0f} to {mhi:,.0f})", "calculated"]])
-    T["edge_loss"] = table(["Module heat, kW", "One pass of room air, s", "Air alone to 30 C, s", "Air and 30% of equipment to 30 C, s"], [[x["heat_kw"], x["pass_s"], x["air_only_s"], x["mixed_s"]] for x in el])
+    T["edge_loss"] = table(["Module heat, kW", "One pass of room air, s", "Air alone to 30 C, s", "**Airflow-limited to 30 C, s**", "Instant absorption to 30 C (best case), s"], [[x["heat_kw"], x["pass_s"], x["air_only_s"], x["airflow_s"], x["mixed_s"]] for x in el])
     # envelopes
     T["env"], R["envelopes"] = envelopes(i, mods, unc, e1, sv, pw, R)
     return T, R, (dry, cg["dry"])

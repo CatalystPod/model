@@ -8,7 +8,7 @@ Supports #11, #17, #22, #28, #48 and #50. This is the study case from the Sessio
 
 - Three nodes in two racks fit on assumed clearances, **with 600 mm racks only**. Racks 800 mm wide leave too little exit passage.
 - The 20 ft high cube dimensions are partly assumed, because no carrier sheet for that box was retrieved.
-- **If all cooling stops while the server fans run, warm air can return to the inlets within about 9 s.** Counting the equipment as thermal mass gives about half a minute, but that is not a safe basis for a trip.
+- **If all cooling stops while the server fans run, mixed air reaches 30 C in about 6 s.** The 28 s best case assumes equipment absorbs heat instantly and must not be used for a trip.
 
 ## Space
 
@@ -46,16 +46,17 @@ The heavier rack holds two nodes and weighs 448 kg, below its 1,021 kg dynamic r
 From 24 C supply air to the 30 C DGX H100/H200 inlet maximum.
 
 <!-- table:edge_loss -->
-| Module heat, kW | One pass of room air, s | Air alone to 30 C, s | Air and 30% of equipment to 30 C, s |
-|---|---|---|---|
-| 30.6 | 10.2 | 5.4 | 32.3 |
-| 35.7 | 8.7 | 4.6 | 27.7 |
-| 40.0 | 7.8 | 4.1 | 24.7 |
+| Module heat, kW | One pass of room air, s | Air alone to 30 C, s | **Airflow-limited to 30 C, s** | Instant absorption to 30 C (best case), s |
+|---|---|---|---|---|
+| 30.6 | 10.2 | 5.4 | 7.4 | 32.3 |
+| 35.7 | 8.7 | 4.6 | 6.4 | 27.7 |
+| 40.0 | 7.8 | 4.1 | 5.7 | 24.7 |
 <!-- /table -->
 
 - **One pass** is the time for the servers to draw the whole room volume through once. After that, air already heated by about 11 K is back at the inlets unless containment holds. Less air on the cold side means less time.
 - **Air alone** ignores all equipment mass.
-- **Air and 30% of equipment** is the mixed-room figure used in [E3](../../cooling/E3.md). The share is an assumption and controls the answer.
+- **Airflow-limited** lets 30% of equipment mass absorb heat, but no faster than the airflow can carry it. Use this column. The method is in [E3](../../cooling/E3.md).
+- **Instant absorption** is a best case only.
 
 ## What this does not settle
 

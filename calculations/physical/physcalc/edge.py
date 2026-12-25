@@ -20,4 +20,4 @@ def cooling_loss(i, heat_kw):
     e = g.envelope(i, ENC); vol = e["len"] * e["wid"] * e["hgt"] / 1e9 * 0.8
     a = (i("sup.air"), i("lim.allow"))
     return dict(heat_kw=heat_kw, mixed_s=t.time_to_limit(i, heat_kw, vol, mass(i)["it"], *a), air_only_s=t.time_to_limit(i, heat_kw, vol, 0, *a),
-                pass_s=vol / c.airflow_m3s(i, heat_kw), volume_m3=vol, capacity_kj_k=t.capacity_kj_k(i, vol, mass(i)["it"]))
+                airflow_s=t.two_node_time(i, heat_kw, vol, mass(i)["it"], *a), pass_s=vol / c.airflow_m3s(i, heat_kw), volume_m3=vol, capacity_kj_k=t.capacity_kj_k(i, vol, mass(i)["it"]))
