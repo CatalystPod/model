@@ -1,0 +1,32 @@
+{
+  "note": "Synthetic topology. Port speeds, disk sizes and throttles are illustrative.",
+  "paths": {
+    "wan": [
+      {"name": "carrier-1", "elements": ["duct-north", "router-1", "edge-switch-1", "ups-a"]},
+      {"name": "carrier-2", "elements": ["duct-north", "router-2", "edge-switch-2", "ups-b"]}],
+    "tenant": [
+      {"name": "leaf-1", "elements": ["leaf-1", "tray-east", "ups-a"]},
+      {"name": "leaf-2", "elements": ["leaf-2", "tray-west", "ups-b"]}],
+    "storage": [
+      {"name": "stor-1", "elements": ["leaf-1", "tray-east", "ups-a"]},
+      {"name": "stor-2", "elements": ["leaf-2", "tray-west", "ups-b"]}],
+    "management": [
+      {"name": "oob", "elements": ["oob-switch", "tray-west", "ups-b"]},
+      {"name": "in-band", "elements": ["leaf-1", "tray-east", "ups-a"]}],
+    "control_status": [
+      {"name": "ot-ring-a", "elements": ["ot-switch-1", "tray-plant", "ups-c"]},
+      {"name": "ot-ring-b", "elements": ["ot-switch-2", "tray-plant-2", "ups-c"]}]
+  },
+  "storage": {"nodes": 6, "disks": 8, "disk_tb": 7.68, "replication": 3, "fill_limit": 0.8, "stored_logical_tb": 70, "rebuild_throttle_gbps": 20, "request_tb": 5, "large_request_tb": 15, "request_gbps": 10},
+  "leaf": {
+    "capacity_gbps": 100, "max_utilisation": 0.8,
+    "normal": [["management", 1, true], ["storage_replication", 25, true], ["storage_rebuild", 0, true], ["tenant", 20, false]],
+    "burst_during_rebuild": [["management", 1, true], ["storage_replication", 25, true], ["storage_rebuild", 20, true], ["tenant", 90, false]],
+    "one_leaf_lost_during_rebuild": [["management", 1, true], ["storage_replication", 50, true], ["storage_rebuild", 20, true], ["tenant", 180, false]]
+  },
+  "wan": {
+    "capacity_gbps": 1, "max_utilisation": 0.8,
+    "both_up": [["sync_and_alarms", 0.05, true], ["tenant_committed", 0.6, true], ["backup", 0.3, false]],
+    "one_uplink_lost": [["sync_and_alarms", 0.05, true], ["tenant_committed", 1.2, true], ["backup", 0.6, false]]
+  }
+}

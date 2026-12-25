@@ -1,0 +1,132 @@
+{
+ "admission": {
+  "burst_during_rebuild": {
+   "decision": "DEFER",
+   "reasons": [
+    "LINK_RESERVE_EXHAUSTED"
+   ]
+  },
+  "normal_no_rebuild": {
+   "decision": "ADMIT",
+   "reasons": []
+  },
+  "over_usable_capacity": {
+   "decision": "DEFER",
+   "reasons": [
+    "STORAGE_RESERVE_EXHAUSTED"
+   ]
+  }
+ },
+ "after_duct_north_cut": {
+  "control_status": [
+   "ot-ring-a",
+   "ot-ring-b"
+  ],
+  "management": [
+   "oob",
+   "in-band"
+  ],
+  "storage": [
+   "stor-1",
+   "stor-2"
+  ],
+  "tenant": [
+   "leaf-1",
+   "leaf-2"
+  ],
+  "wan": []
+ },
+ "after_leaf_1_loss": {
+  "control_status": [
+   "ot-ring-a",
+   "ot-ring-b"
+  ],
+  "management": [
+   "oob"
+  ],
+  "storage": [
+   "stor-2"
+  ],
+  "tenant": [
+   "leaf-2"
+  ],
+  "wan": [
+   "carrier-1",
+   "carrier-2"
+  ]
+ },
+ "leaf": {
+  "burst_during_rebuild": {
+   "granted_gbps": {
+    "management": 1,
+    "storage_rebuild": 20,
+    "storage_replication": 25,
+    "tenant": 34.0
+   },
+   "guarantee_broken": [],
+   "spare_gbps": 0.0
+  },
+  "normal": {
+   "granted_gbps": {
+    "management": 1,
+    "storage_rebuild": 0,
+    "storage_replication": 25,
+    "tenant": 20
+   },
+   "guarantee_broken": [],
+   "spare_gbps": 34.0
+  },
+  "one_leaf_lost_during_rebuild": {
+   "granted_gbps": {
+    "management": 1,
+    "storage_rebuild": 20,
+    "storage_replication": 50,
+    "tenant": 9.0
+   },
+   "guarantee_broken": [],
+   "spare_gbps": 0.0
+  }
+ },
+ "rebuild": {
+  "data_tb": 35.0,
+  "hours": 3.89
+ },
+ "shared_elements": {
+  "control_status": [
+   "ups-c"
+  ],
+  "management": [],
+  "storage": [],
+  "tenant": [],
+  "wan": [
+   "duct-north"
+  ]
+ },
+ "storage": {
+  "physical_at_limit_tb": 245.76,
+  "raw_tb": 368.64,
+  "usable_tb": 81.92
+ },
+ "wan": {
+  "both_up": {
+   "granted_gbps": {
+    "backup": 0.15,
+    "sync_and_alarms": 0.05,
+    "tenant_committed": 0.6
+   },
+   "guarantee_broken": [],
+   "spare_gbps": 0.0
+  },
+  "one_uplink_lost": {
+   "granted_gbps": {
+    "backup": 0.0,
+    "sync_and_alarms": 0.05,
+    "tenant_committed": 0.75
+   },
+   "guarantee_broken": [
+    "tenant_committed"
+   ],
+   "spare_gbps": 0.0
+  }
+ }
+}
