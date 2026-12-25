@@ -1,0 +1,24 @@
+{
+  "schema": "cp.service.catalog/1.0",
+  "profile": "edge",
+  "note": "Restore minutes are planning assumptions, not measured results.",
+  "services": [
+    {"name": "host-os", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": [], "restore_min": 30, "rpo": "rebuilt from signed media", "language": "vendor"},
+    {"name": "time", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["host-os"], "degrades_without": ["public-time"], "restore_min": 5, "rpo": "none", "language": "vendor"},
+    {"name": "secrets-and-site-ca", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["host-os", "time"], "restore_min": 20, "rpo": "last credential change", "language": "vendor"},
+    {"name": "identity", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["secrets-and-site-ca"], "degrades_without": ["cloud-login"], "restore_min": 10, "rpo": "last account change", "language": "vendor"},
+    {"name": "database", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["host-os", "secrets-and-site-ca"], "restore_min": 40, "rpo": "5 min", "language": "vendor"},
+    {"name": "audit", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["database"], "restore_min": 5, "rpo": "5 min", "language": "Go"},
+    {"name": "inventory", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["database", "identity", "audit"], "restore_min": 15, "rpo": "5 min", "language": "Go"},
+    {"name": "telemetry-gateway", "zone": "Z2-ot-supervisory", "location": "SITE", "essential": true, "depends_on": ["host-os", "time"], "restore_min": 15, "rpo": "local buffer", "language": "Go"},
+    {"name": "telemetry-store", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["database", "telemetry-gateway"], "restore_min": 15, "rpo": "24 h of raw samples", "language": "vendor"},
+    {"name": "alarms-and-incidents", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["inventory", "telemetry-gateway"], "restore_min": 10, "rpo": "5 min", "language": "Go"},
+    {"name": "operator-console", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["identity", "alarms-and-incidents"], "restore_min": 5, "rpo": "none", "language": "TypeScript"},
+    {"name": "placement", "zone": "Z3-site-management", "location": "SITE", "essential": true, "depends_on": ["inventory", "telemetry-store"], "restore_min": 10, "rpo": "rebuilt from running state", "language": "Go"},
+    {"name": "sync-agent", "zone": "Z3-site-management", "location": "SITE", "essential": false, "depends_on": ["database", "identity"], "degrades_without": ["fleet-api"], "restore_min": 10, "rpo": "5 min", "language": "Go"},
+    {"name": "advisory-analysis", "zone": "Z3-site-management", "location": "SITE", "essential": false, "depends_on": ["telemetry-store", "alarms-and-incidents"], "restore_min": 15, "rpo": "24 h", "language": "Python"},
+    {"name": "fleet-api", "zone": "Z6-fleet", "location": "EXTERNAL", "essential": false, "depends_on": ["cloud-login"], "restore_min": 0, "rpo": "fleet plan", "language": "Go"},
+    {"name": "cloud-login", "zone": "Z6-fleet", "location": "EXTERNAL", "essential": false, "depends_on": [], "restore_min": 0, "rpo": "fleet plan", "language": "vendor"},
+    {"name": "public-time", "zone": "Z6-fleet", "location": "EXTERNAL", "essential": false, "depends_on": [], "restore_min": 0, "rpo": "none", "language": "vendor"}
+  ]
+}

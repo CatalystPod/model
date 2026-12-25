@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.service.catalog/1.0",
+  "title": "Services, dependencies and recovery objectives for one site profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile", "services"],
+  "properties": {
+    "schema": {"const": "cp.service.catalog/1.0"},
+    "profile": {"type": "string"},
+    "note": {"type": "string"},
+    "services": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "zone", "location", "essential", "depends_on", "restore_min", "rpo", "language"],
+      "properties": {
+        "name": {"type": "string"},
+        "zone": {"enum": ["Z1-controllers", "Z2-ot-supervisory", "Z3-site-management", "Z4-hardware-management", "Z5-tenant", "Z6-fleet"]},
+        "location": {"enum": ["SITE", "EXTERNAL"]},
+        "essential": {"type": "boolean", "description": "Must keep working with the WAN down"},
+        "depends_on": {"type": "array", "items": {"type": "string"}},
+        "degrades_without": {"type": "array", "items": {"type": "string"}, "description": "Optional inputs. Loss reduces function but does not stop the service."},
+        "restore_min": {"type": "integer", "minimum": 0},
+        "rpo": {"type": "string"},
+        "language": {"type": "string"}
+      }}}
+  }
+}
