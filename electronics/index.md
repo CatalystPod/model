@@ -39,6 +39,10 @@ pip install -r firmware/requirements.txt && python3 -m unittest discover -s test
 | #17 thermal transient | A fixed fallback setting exists and is safe for a stated time | F5 state FALLBACK |
 | #19 command approval | A proposal reaches a person, never a controller | F5 |
 
+## Two draft load cases disagree
+
+The architecture draft uses 32.4 kW IT for a module. The physical engineering draft uses peaks of 94 to 144 kW. #6 and #12 must settle this before F1 ratings mean anything. Neither figure is reviewed.
+
 ## Interfaces
 
 IDs come from the draft architecture (#6) and are unreviewed there too.
@@ -47,8 +51,10 @@ IDs come from the draft architecture (#6) and are unreviewed there too.
 |---|---|---|---|
 | IF-DATA-05 | Facility controller to telemetry gateway | Read only. Fields in [F2](F2.md#gateway-mapping) | Point list from the selected controller |
 | IF-CTRL-01 | Site platform to facility controller | Approved requests only; the controller may refuse. [F5](F5.md#approved-requests-if-ctrl-01) | Setpoint limits, #19 message format |
-| IF-SAFE-01 | Safety trip to power distribution | Hard-wired, opens on loss of signal | Device, response time |
-| IF-SAFE-02 | Safety trip to cooling unit | Hard-wired, opens on loss of signal | Safe direction for pumps, response time |
+| IF-SAFE-01 | Emergency switch to power distribution | Hard-wired, opens on loss of signal | Device, response time |
+| IF-SAFE-02 | Leak trip to cooling unit | Hard-wired, opens on loss of signal | Safe direction for pumps, response time |
+| IF-SAFE-05 | Battery trip to UPS | Vendor's certified battery system | Vendor evidence |
+| IF-SAFE-07 | Thermal limiter to power distribution | Hard-wired, opens on loss of signal | Setting, response time |
 
 ## Risks
 

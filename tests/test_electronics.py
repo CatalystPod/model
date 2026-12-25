@@ -62,6 +62,12 @@ class Signals(unittest.TestCase):
         self.assertAlmostEqual(k["loop_heat_relative"]["matched_rss"], 0.0091, 4)
         self.assertAlmostEqual(s.rtu_cycle_ms(8, 10, 19200, 20), 343.33, 2)
 
+    def test_wider_span_and_glycol_figures(self):
+        k = s.combine({"rtd": s.rtd_class_a(52), "tx": 0.1, "card": 0.002 * 80, "adc": s.quantisation(80, 12), "ambient": 0.05})
+        self.assertAlmostEqual(k["rss"], 0.320, 3)
+        self.assertAlmostEqual(k["worst"], 0.574, 3)
+        self.assertAlmostEqual(s.WATER_RHO * s.WATER_CP / (1015 * 3900) - 1, 0.053, 3)
+
     def test_heat_error_against_direct_perturbation(self):
         """First-order formula against a brute-force corner search."""
         q0 = s.heat(60, 10)
