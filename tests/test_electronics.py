@@ -144,15 +144,35 @@ class Control(unittest.TestCase):
     def test_approved_request(self):
         plant, _ = self.drive(*self.RUN)
         lim = {"supply_temperature": {"unit": "Cel", "lo": 20, "hi": 30, "current": 25, "max_step": 1}}
-        good = {"actor": "site_broker", "proposed_by": "agent-1", "approved_by": "person-1", "sequence": 8, "issued_s": 100, "expires_s": 160, "setpoint": "supply_temperature", "value": 25.5, "unit": "Cel"}
-        judge = lambda p=plant, now=120, **k: c.judge_request(p, {**good, **k}, now, lim, 7)
+        good = {"actor": "site_broker", "proposed_by": "agent-1", "approved_by": "person-1", "epoch": 4, "sequence": 8, "issued_s": 100, "expires_s": 160, "setpoint": "supply_temperature", "value": 25.5, "unit": "Cel"}
+        judge = lambda p=plant, now=120, **k: c.judge_request(p, {**good, **k}, now, lim, 7, 4)
         self.assertEqual(judge(), (True, "accepted"))
         for k, why in [({"actor": "ai_agent"}, "actor_not_authorised"), ({"approved_by": "agent-1"}, "no_independent_approval"), ({"approved_by": None}, "no_independent_approval"),
-                       ({"sequence": 7}, "replayed"), ({"now": 160}, "expired_or_future"), ({"now": 99}, "expired_or_future"), ({"setpoint": "trip_limit"}, "setpoint_not_writable"),
+                       ({"sequence": 7}, "replayed"), ({"epoch": 3}, "approved_for_earlier_state"), ({"epoch": None}, "approved_for_earlier_state"), ({"now": 160}, "expired_or_future"), ({"now": 99}, "expired_or_future"), ({"setpoint": "trip_limit"}, "setpoint_not_writable"),
                        ({"unit": "[degF]"}, "wrong_unit"), ({"value": 31}, "outside_limits"), ({"value": 27}, "step_too_large"), ({"value": float("nan")}, "outside_limits"),
                        ({"p": {**plant, "manual": True}}, "manual_override_active"), ({"p": {**plant, "sensors": "bad"}}, "state_does_not_allow"), ({"p": {**plant, "state": "TRIPPED", "latch": True}}, "state_does_not_allow")]:
             with self.subTest(why, k=k):
                 self.assertEqual(judge(**k), (False, why))
+
+    def test_approval_does_not_survive_a_trip_or_restart(self):
+        st, epoch = c.initial(self.tab), 0
+        back = [("trip_asserted", "protection_device"), ("trip_condition_gone", "protection_device"), ("latch_reset", "local_operator"), ("start_authorised", "local_operator")]
+        seen = {}
+        for ev, who in [*self.RUN, *back, ("supervisor_lost", "plc")]:
+            st, rec = c.step(self.tab, st, ev, who)
+            new = c.next_epoch(epoch, rec)
+            seen[ev], epoch = new - epoch, new
+        self.assertEqual(st["state"], "RUN_AUTO")
+        self.assertEqual((seen["trip_asserted"], seen["latch_reset"], seen["supervisor_lost"]), (1, 1, 0))
+        self.assertEqual(epoch, 6)
+
+    def test_trip_removes_heat_and_leaves_cooling(self):
+        o = self.tab["outputs"]
+        for s in ("TRIPPED", "OFF", "SELF_TEST", "READY"):
+            self.assertEqual((o["it_heat_permissive"][s], o["cooling"][s], o["gas_ventilation"][s]), (False, "hold", "hold"))
+        for name, value, code in [("cooling", "off", "COOLING_OR_VENTILATION_SWITCHED_OFF"), ("it_heat_permissive", True, "IT_HEAT_ALLOWED_WHEN_STOPPED")]:
+            bad = json.loads(json.dumps(self.tab)); bad["outputs"][name]["TRIPPED"] = value
+            self.assertIn(code, {v[0] for v in c.violations(bad)})
 
     def test_checker_catches_seeded_faults(self):
         def seeded(change):

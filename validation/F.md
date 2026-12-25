@@ -10,7 +10,7 @@ Status: draft 0.1.0, 2026-12-25. Author's own review. **An independent reviewer 
 | #31 F2 | [F2](F2.md) | Accept after datasheet limits are read | No |
 | #32 F3 | [F3](F3.md) | Accept as concept; prototype needed | No |
 | #33 F4 | [F4](F4.md) | Keep dormant until F1-09 leaves hold | No |
-| #47 F5 | [F5](F5.md) | Do not accept until #5 rules on restart and pump trip | No |
+| #47 F5 | [F5](F5.md) | Do not accept until a functional safety engineer rules on restart and per-load effects | No |
 
 ## Normal case
 
@@ -38,7 +38,7 @@ Both run in `tests/test_epic_traces.py` on synthetic data. They show that the pa
 ## Findings from the integration review
 
 1. **Restart after a power cut is unresolved.** F5 waits for a person; #17 may show that this lets heat build. It blocks acceptance of F5.
-2. **Trip direction for pumps is unresolved.** De-energise to trip suits power distribution and may be wrong for cooling.
+2. **Trips remove IT heat and leave cooling running.** This is the safety draft's proposal. It needs a functional safety engineer and pumps that run without the controller.
 3. **Every board and bought controller has an interface, trust owner, qualification scope and service path** in `modules.json`. The trust owner is a role, not a named person.
 4. F4 applies only if the custom board goes ahead.
 

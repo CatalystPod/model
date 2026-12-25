@@ -71,6 +71,12 @@ def violations(tab):
             out.add(("AUTO_ON_BAD_SENSORS", s["state"], ""))
         if s["state"] not in tab["states"]:
             out.add(("UNKNOWN_STATE", s["state"], ""))
+    for name in tab["states"]:
+        o = tab["outputs"]
+        if o["it_heat_permissive"][name] and name not in run:
+            out.add(("IT_HEAT_ALLOWED_WHEN_STOPPED", name, ""))
+        if "off" in (o["cooling"][name], o["gas_ventilation"][name]):
+            out.add(("COOLING_OR_VENTILATION_SWITCHED_OFF", name, ""))
     unreached = set(tab["states"]) - {s["state"] for s in states}
     out |= {("UNREACHABLE", x, "") for x in unreached}
     used = {rec["id"] for *_, rec in edges if rec["result"] == "transition"}
@@ -78,7 +84,12 @@ def violations(tab):
     return sorted(out)
 
 
-def judge_request(plant, req, now_s, limits, last_sequence):
+def next_epoch(epoch, rec):
+    """Command epoch, owned and stored by the controller. Any transition makes older approvals useless."""
+    return epoch + (rec["result"] == "transition")
+
+
+def judge_request(plant, req, now_s, limits, last_sequence, epoch):
     """IF-CTRL-01: the controller's own decision on a request the site broker sent.
 
     Returns (accepted, reason). Accepting changes one setpoint inside fixed
@@ -87,6 +98,7 @@ def judge_request(plant, req, now_s, limits, last_sequence):
     checks = [
         (req.get("actor") == "site_broker", "actor_not_authorised"),
         (bool(req.get("approved_by")) and req.get("approved_by") != req.get("proposed_by"), "no_independent_approval"),
+        (req.get("epoch") == epoch, "approved_for_earlier_state"),
         (req.get("sequence", -1) > last_sequence, "replayed"),
         (req.get("issued_s", now_s + 1) <= now_s < req.get("expires_s", 0), "expired_or_future"),
         (not plant["manual"], "manual_override_active"),

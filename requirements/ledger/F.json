@@ -1361,7 +1361,7 @@
    "acceptance": {
     "metric": "Planted faults found",
     "operator": ">=",
-    "threshold": 6,
+    "threshold": 8,
     "unit": "{count}",
     "conditions": "Synthetic fixtures at the commit under review"
    },
@@ -1432,6 +1432,112 @@
    "configuration": "Not defined; no physical set-up exists",
    "artifact": null,
    "result": "planned",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-007",
+   "rev": 1,
+   "title": "Command epoch",
+   "statement": "The design shall void every earlier approval after a trip, stop or restart.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [
+    "REQ-F5-004@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Earlier approvals accepted after a state change",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-007",
+   "rev": 1,
+   "title": "Check of command epoch",
+   "verifies": [
+    "REQ-F5-007@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-008",
+   "rev": 1,
+   "title": "Heat off, cooling on",
+   "statement": "The design shall remove IT heat, and not cooling or ventilation, when stopped or tripped.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [
+    "REQ-F5-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "States that allow heat when stopped or switch cooling off",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-008",
+   "rev": 1,
+   "title": "Check of heat off, cooling on",
+   "verifies": [
+    "REQ-F5-008@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/F5.md",
+   "result": "pass",
    "author": "Claude Code session 4 (AI agent)"
   }
  ]

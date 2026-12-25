@@ -35,7 +35,7 @@
    "outputs": "no start permissive"
   },
   "READY": {
-   "outputs": "no equipment running; permissive true; waits for a person on site"
+   "outputs": "IT heat not permitted; cooling holds; waits for a person on site"
   },
   "RUN_AUTO": {
    "outputs": "local closed loop on good sensors"
@@ -47,7 +47,7 @@
    "outputs": "local operator sets output within hardware limits; trips stay active"
   },
   "TRIPPED": {
-   "outputs": "run permissive removed; the protection device has already acted by its own hard-wired path"
+   "outputs": "IT heat permissive removed, cooling holds; the protection device has already acted by its own hard-wired path"
   }
  },
  "events": {
@@ -412,5 +412,35 @@
    "evidence_needed": "Hold-up time and retained data list",
    "verification": "Remove supply in every state"
   }
- ]
+ ],
+ "outputs": {
+  "note": "Draft proposal, pending functional-safety decision. hold = the load's own local control keeps it as it was; the controller does not switch it off.",
+  "it_heat_permissive": {
+   "OFF": false,
+   "SELF_TEST": false,
+   "READY": false,
+   "RUN_AUTO": true,
+   "FALLBACK": true,
+   "RUN_MANUAL": true,
+   "TRIPPED": false
+  },
+  "cooling": {
+   "OFF": "hold",
+   "SELF_TEST": "hold",
+   "READY": "hold",
+   "RUN_AUTO": "run",
+   "FALLBACK": "run",
+   "RUN_MANUAL": "run",
+   "TRIPPED": "hold"
+  },
+  "gas_ventilation": {
+   "OFF": "hold",
+   "SELF_TEST": "hold",
+   "READY": "hold",
+   "RUN_AUTO": "hold",
+   "FALLBACK": "hold",
+   "RUN_MANUAL": "hold",
+   "TRIPPED": "hold"
+  }
+ }
 }
