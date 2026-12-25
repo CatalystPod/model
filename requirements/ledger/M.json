@@ -1,0 +1,1417 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-M1-001",
+   "rev": 1,
+   "title": "Trip works alone",
+   "statement": "A safety function shall reach its safe state, and hold it without a time limit, with the network, site controller, gateway and every remote service absent. Where holding needs stored energy, the design shall state the worst case it is sized for.",
+   "rationale": "SR-01 in safety/requirements.csv. Needed for HZ-26, HZ-31.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-26",
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER",
+    "CMP-EMERGENCY-SWITCH"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "demands without a trip, all links removed",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Remove each one, then all together, and demand the function at the terminals"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-002",
+   "rev": 1,
+   "title": "Trip shares nothing unreviewed",
+   "statement": "A protective trip shall use its own sensor, logic, supply and final element, or a review shall accept each shared part by name.",
+   "rationale": "SR-02 in safety/requirements.csv. Needed for HZ-25, HZ-26.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25",
+    "HZ-26"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "shared parts without a signed exception",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Separation review against drawings; fault tree FT-1"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-003",
+   "rev": 1,
+   "title": "Reset only at the equipment",
+   "statement": "Reset of a protective trip shall be possible only at the equipment.",
+   "rationale": "SR-03 in safety/requirements.csv. Needed for HZ-06, HZ-20, HZ-31.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-06",
+    "HZ-20",
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER",
+    "CMP-EMERGENCY-SWITCH"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "resets accepted from a remote interface",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Attempt reset from every remote interface"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "ot security"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-004",
+   "rev": 1,
+   "title": "No remote close, reset or inhibit",
+   "statement": "No remote, fleet, tenant or model-generated command shall close a source, reset a trip or inhibit a safeguard.",
+   "rationale": "SR-04 in safety/requirements.csv. Needed for HZ-06, HZ-31.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "control network design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-06",
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET",
+    "CMP-ADVISOR"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "forbidden remote commands that act",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Negative test at interface and terminals"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "ot security"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-005",
+   "rev": 1,
+   "title": "Command checks",
+   "statement": "A command shall carry target, sequence, expiry and required plant state; a site shall reject a command that fails any check.",
+   "rationale": "SR-05 in safety/requirements.csv. Needed for HZ-31.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "control network design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-31"
+   ],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "invalid commands accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Replay, expired, wrong-site and wrong-state cases"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "ot security"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-006",
+   "rev": 1,
+   "title": "Isolation of every source",
+   "statement": "Each electrical source shall have a lockable isolation point, and the as-built source list shall be posted at the equipment and kept offline. The design shall provide points for temporary earthing and short-circuiting where the electrical specialist requires them.",
+   "rationale": "SR-06 in safety/requirements.csv. Needed for HZ-01, HZ-06, HZ-24.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-01",
+    "HZ-06",
+    "HZ-24"
+   ],
+   "components": [
+    "CMP-POWER-ENTRY",
+    "CMP-UPS",
+    "CMP-STANDBY"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "sources without a lockable isolation point",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Walk each source on the as-built unit"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-007",
+   "rev": 1,
+   "title": "Emergency switching by consequence",
+   "statement": "Emergency switching shall be divided by consequence. The study shall state for each load whether it trips or stays on, including gas ventilation and required cooling.",
+   "rationale": "SR-07 in safety/requirements.csv. Needed for HZ-09, HZ-25.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-09",
+    "HZ-25"
+   ],
+   "components": [
+    "CMP-EMERGENCY-SWITCH"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "loads that differ from the approved matrix",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Cause-and-effect review and test"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-008",
+   "rev": 1,
+   "title": "Live battery parts identified",
+   "statement": "Battery documentation shall identify the parts that remain energised after isolation.",
+   "rationale": "SR-08 in safety/requirements.csv. Needed for HZ-02, HZ-08.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "power design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-02",
+    "HZ-08"
+   ],
+   "components": [
+    "CMP-UPS"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "live parts not named",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Review with battery specialist"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "battery specialist"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-009",
+   "rev": 1,
+   "title": "Battery arrangement tested",
+   "statement": "Battery separation and siting shall rest on a test report for the installed configuration, or the battery shall be excluded.",
+   "rationale": "SR-09 in safety/requirements.csv. Needed for HZ-08, HZ-09, HZ-10.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "fire system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-08",
+    "HZ-09",
+    "HZ-10"
+   ],
+   "components": [
+    "CMP-UPS"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "differences from the tested arrangement",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Compare report configuration with drawing"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "battery specialist"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-010",
+   "rev": 1,
+   "title": "One gas and agent strategy",
+   "statement": "The gas-control and agent strategy shall be resolved as one design before battery and IT share an enclosed volume.",
+   "rationale": "SR-10 in safety/requirements.csv. Needed for HZ-09, HZ-12.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "fire system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-09",
+    "HZ-12"
+   ],
+   "components": [
+    "CMP-GAS-DETECT",
+    "CMP-FIRE-PANEL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "open conflicts in the strategy",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Fire and explosion-control review"
+   },
+   "method": "inspection",
+   "specialist_reviews": [
+    "battery specialist"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-011",
+   "rev": 1,
+   "title": "Exit without power",
+   "statement": "Every occupied compartment shall have an exit that opens from inside without power, badge or network. A dead end shall be used only if the fire authority or its accepted engineer agrees in writing.",
+   "rationale": "SR-11 in safety/requirements.csv. Needed for HZ-22.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "fire system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-22"
+   ],
+   "components": [
+    "CMP-EGRESS"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "failed exits with all power removed",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Exit test with all power removed"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-012",
+   "rev": 1,
+   "title": "Relief on every section",
+   "statement": "Every liquid section that can be isolated shall have pressure relief that the same isolation cannot defeat.",
+   "rationale": "SR-12 in safety/requirements.csv. Needed for HZ-14.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "cooling design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-14"
+   ],
+   "components": [
+    "CMP-RELIEF-DEVICE",
+    "CMP-CDU"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "isolable sections without relief",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "P&ID walk of all valve combinations"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "pressure equipment engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-013",
+   "rev": 1,
+   "title": "Liquid away from live parts",
+   "statement": "Liquid joints shall not sit above exposed live parts unless a barrier and drain are shown.",
+   "rationale": "SR-13 in safety/requirements.csv. Needed for HZ-17.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "mechanical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-17"
+   ],
+   "components": [
+    "CMP-CDU",
+    "CMP-RACK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "joints above live parts without a barrier",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Drawing review and leak test"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-014",
+   "rev": 1,
+   "title": "Limiter acts in time",
+   "statement": "The thermal design shall state the time from loss of cooling to each limit, and the limiter shall act inside that time.",
+   "rationale": "SR-14 in safety/requirements.csv. Needed for HZ-25.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "thermal design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "time from cooling loss to load removal",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "s",
+    "conditions": "Transient model, then measured test"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-015",
+   "rev": 1,
+   "title": "Local alarm on lost readings",
+   "statement": "Loss or staleness of a safety-relevant reading shall raise a local alarm that does not use the site network.",
+   "rationale": "SR-15 in safety/requirements.csv. Needed for HZ-26.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-26"
+   ],
+   "components": [
+    "CMP-LOCAL-ALARM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "time from lost reading to local alarm",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "s",
+    "conditions": "Freeze, disconnect and power-off cases"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-016",
+   "rev": 1,
+   "title": "Mass measured before a lift",
+   "statement": "Module mass, centre of gravity and lifting points shall be measured on the built unit before a lift.",
+   "rationale": "SR-16 in safety/requirements.csv. Needed for HZ-18.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "enclosure design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-18"
+   ],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "lifts without a weighing record",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Weighing record"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "structural engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-017",
+   "rev": 1,
+   "title": "Bypass record",
+   "statement": "Work on a safeguard shall need a bypass record with owner, end time and compensating measure.",
+   "rationale": "SR-17 in safety/requirements.csv. Needed for HZ-24.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "site operations",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-24"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER",
+    "CMP-EMERGENCY-SWITCH"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "bypasses without owner, end time or measure",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Sample audit"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-018",
+   "rev": 1,
+   "title": "No powered robot in occupied space",
+   "statement": "The first configuration shall contain no powered robot in a space that a person can enter.",
+   "rationale": "SR-18 in safety/requirements.csv. Needed for HZ-21.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "mechanical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-21"
+   ],
+   "components": [
+    "CMP-ENCLOSURE"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "powered robots in occupied space",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Bill of materials review"
+   },
+   "method": "inspection",
+   "specialist_reviews": [
+    "machinery safety"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-019",
+   "rev": 1,
+   "title": "Substitution voids approval",
+   "statement": "A new, substituted or modified part in a safeguard shall void the affected approval until it is reviewed.",
+   "rationale": "SR-19 in safety/requirements.csv. Needed for HZ-24.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "manufacturing",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-24"
+   ],
+   "components": [
+    "CMP-THERMAL-LIMITER",
+    "CMP-EMERGENCY-SWITCH"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "substituted safeguard parts not reviewed",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Substitution case"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-020",
+   "rev": 1,
+   "title": "Witnessed test before energising",
+   "statement": "The site shall energise, first for limited testing, only after earthing, protection settings and independent trips pass a witnessed test on site. It shall enter service only after the energised site tests pass.",
+   "rationale": "SR-20 in safety/requirements.csv. Needed for HZ-01, HZ-04, HZ-07.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-01",
+    "HZ-04",
+    "HZ-07"
+   ],
+   "components": [
+    "CMP-POWER-ENTRY",
+    "CMP-POWER-DIST"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "tests open at each site hold point",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Site acceptance test"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-021",
+   "rev": 1,
+   "title": "Alarm is never the only protection",
+   "statement": "Alarm priority and response time shall not be used as the only protection for a class H hazard.",
+   "rationale": "SR-21 in safety/requirements.csv. Needed for HZ-25, HZ-26.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "trip system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25",
+    "HZ-26"
+   ],
+   "components": [
+    "CMP-LOCAL-ALARM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "class H hazards that rest on an alarm alone",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Compare the alarm list with the hazard register"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-022",
+   "rev": 1,
+   "title": "Fluid release assessed",
+   "statement": "Refrigerant and cooling fluid shall be assessed for release into the smallest occupied volume before selection.",
+   "rationale": "SR-22 in safety/requirements.csv. Needed for HZ-15, HZ-16.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "cooling design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-15",
+    "HZ-16"
+   ],
+   "components": [
+    "CMP-CDU",
+    "CMP-AIR-COOLING",
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "concentration in the smallest occupied volume",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "fraction of exposure limit",
+    "conditions": "Release calculation"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-023",
+   "rev": 1,
+   "title": "Stored charge",
+   "statement": "Equipment that stores charge shall state its discharge time at the cover, and the cover shall need a tool to open.",
+   "rationale": "SR-23 in safety/requirements.csv. Needed for HZ-03.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-03"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-RACK-PDU"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "time to a safe voltage",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "s",
+    "conditions": "Label and discharge-time check on the exact model"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-024",
+   "rev": 1,
+   "title": "DC interruption rating",
+   "statement": "Each DC interrupting device shall be rated for the real voltage, fault current and time constant, and a DC connector shall not open under load.",
+   "rationale": "SR-24 in safety/requirements.csv. Needed for HZ-05.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-05"
+   ],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE",
+    "CMP-POWER-DIST"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "devices rated below the fault study",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Compare ratings with the DC fault study"
+   },
+   "method": "inspection",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-025",
+   "rev": 1,
+   "title": "Fire alarm without network",
+   "statement": "Fire detection and local alarm shall work without the site network and controller; the fire authority or its accepted engineer shall accept the cause-and-effect matrix.",
+   "rationale": "SR-25 in safety/requirements.csv. Needed for HZ-11.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "fire system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-11"
+   ],
+   "components": [
+    "CMP-FIRE-PANEL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "failed alarm functions with the network off",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Function test with network and controller removed"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-026",
+   "rev": 1,
+   "title": "Hot surfaces and liquid joints",
+   "statement": "Hot surfaces within reach shall be guarded, and a liquid joint shall be opened only after local proof that it is isolated, drained and cool.",
+   "rationale": "SR-26 in safety/requirements.csv. Needed for HZ-13.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "mechanical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-13"
+   ],
+   "components": [
+    "CMP-CDU",
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "surface temperature within reach",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "degC",
+    "conditions": "Surface survey at maximum load; isolation trial"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "pressure equipment engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-027",
+   "rev": 1,
+   "title": "Rack stability",
+   "statement": "A rack shall stay stable in every service position, and shall be anchored before equipment is loaded or extended.",
+   "rationale": "SR-27 in safety/requirements.csv. Needed for HZ-19.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "enclosure design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-19"
+   ],
+   "components": [
+    "CMP-RACK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "racks that tip or move in the approved test",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Stability calculation and pull test"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "structural engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-028",
+   "rev": 1,
+   "title": "Intrusion alarm without network",
+   "statement": "The physical barrier and local intrusion alarm shall work without the site network, and a site shall be inspected after an intrusion before anyone resumes work.",
+   "rationale": "SR-28 in safety/requirements.csv. Needed for HZ-23.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "site operations",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-23"
+   ],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-LOCAL-ALARM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "forced entries without a local alarm",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Forced-entry signal with the network off"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-029",
+   "rev": 1,
+   "title": "Exhaust and fuel",
+   "statement": "Generator exhaust shall not reach occupied spaces or air intakes, and a fuel leak shall be contained and detected.",
+   "rationale": "SR-29 in safety/requirements.csv. Needed for HZ-27.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "cooling design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-27"
+   ],
+   "components": [
+    "CMP-STANDBY",
+    "CMP-GAS-DETECT"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "carbon monoxide at intakes and in occupied space",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "ppm",
+    "conditions": "Siting study; detector and containment test"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-030",
+   "rev": 1,
+   "title": "No unprotected work at height",
+   "statement": "Routine service shall need no unprotected work at height.",
+   "rationale": "SR-30 in safety/requirements.csv. Needed for HZ-28.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "site operations",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-28"
+   ],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "routine tasks that need it",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Walk each service task in the model or mock-up"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-031",
+   "rev": 1,
+   "title": "Site structure and anchorage",
+   "statement": "Structure and anchorage shall be verified for the wind, snow, earthquake, flood and heat data of the actual site.",
+   "rationale": "SR-31 in safety/requirements.csv. Needed for HZ-30.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "enclosure design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-30"
+   ],
+   "components": [
+    "CMP-SITE-WORKS",
+    "CMP-ENCLOSURE"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "site load cases above capacity",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Site-specific calculation checked by a second engineer"
+   },
+   "method": "inspection",
+   "specialist_reviews": [
+    "structural engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-032",
+   "rev": 1,
+   "title": "Agent lock-off and warning",
+   "statement": "A release of suppression agent shall be locked off while people are inside unless the approved design justifies it, and a warning shall sound early enough to leave.",
+   "rationale": "SR-32 in safety/requirements.csv. Needed for HZ-12.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "fire system design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-12"
+   ],
+   "components": [
+    "CMP-FIRE-PANEL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "releases signalled while occupied",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Occupied-state and warning test with the agent containers disconnected"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-033",
+   "rev": 1,
+   "title": "Guards on moving parts",
+   "statement": "Moving parts within reach shall have a fixed guard or an interlock that stops them and prevents an automatic start while the guard is open.",
+   "rationale": "SR-33 in safety/requirements.csv. Needed for HZ-20.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "mechanical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-20"
+   ],
+   "components": [
+    "CMP-AIR-COOLING",
+    "CMP-CDU"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "starts with an open guard",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Open each guard while running and demand a start"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "machinery safety"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-034",
+   "rev": 1,
+   "title": "DC insulation and isolation",
+   "statement": "DC buses and battery strings shall have insulation monitoring, finger-safe covers and an isolation device close to the cells.",
+   "rationale": "SR-34 in safety/requirements.csv. Needed for HZ-02.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-02"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-BATTERY-TRIP"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "live DC parts within reach",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Test the monitor with a test resistance; walk covers and isolation with a battery specialist"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering",
+    "battery specialist"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-035",
+   "rev": 1,
+   "title": "Water exclusion",
+   "statement": "The finished enclosure shall keep driving rain and the design flood level of the site away from live equipment.",
+   "rationale": "SR-35 in safety/requirements.csv. Needed for HZ-17, HZ-30.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "mechanical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-17",
+    "HZ-30"
+   ],
+   "components": [
+    "CMP-ENCLOSURE",
+    "CMP-SITE-WORKS"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "water found at live equipment",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Water test of the final configuration; compare floor level with flood data"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-036",
+   "rev": 1,
+   "title": "Fault protection in every mode",
+   "statement": "In every supply mode, including battery inverter, generator and bypass, protection shall disconnect an earth fault within the time set by the approved study, with one defined neutral-to-earth connection.",
+   "rationale": "SR-36 in safety/requirements.csv. Needed for HZ-01, HZ-04, HZ-07.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "electrical design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-01",
+    "HZ-04",
+    "HZ-07"
+   ],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE",
+    "CMP-UPS",
+    "CMP-STANDBY"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "supply modes that miss the study's trip time",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Fault study for each mode; loop and relay test on site"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-M1-037",
+   "rev": 1,
+   "title": "Cooling rides through a transfer",
+   "statement": "Cooling fans and pumps shall keep running through every supply transfer, or the IT load shall be removed automatically before any equipment limit is reached. Loss of the backed-up cooling supply shall also remove the IT load, even while the utility still feeds it.",
+   "rationale": "SR-37 in safety/requirements.csv. Needed for HZ-25.",
+   "sources": [
+    "ISSUE-5"
+   ],
+   "source_class": "derived",
+   "author": "Session 5 (AI agent)",
+   "owner_role": "thermal design",
+   "issue": 5,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-CDU",
+    "CMP-AIR-COOLING",
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "transfers where cooling stops while IT load stays on",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Transfer test at dummy load with each source lost in turn; compare transfer time with the reviewed time to limit"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  }
+ ]
+}

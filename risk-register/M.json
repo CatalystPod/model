@@ -1,0 +1,79 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "Consequence S1 to S4 as in safety/M1.md, or the kind of loss. Likelihood is unknown: no data exists.",
+ "risks": [
+  {
+   "id": "RSK-M-001",
+   "title": "Heat outruns people",
+   "cause_and_effect": "Draft figures show the limit about 6 s after total cooling loss, so a missing or shared limiter means harm or fire",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Independent automatic limiter; no credit for alarms",
+   "owner_role": "functional safety",
+   "issue": 5,
+   "status": "open",
+   "reentry_or_close": "Trip point and separation reviewed and tested"
+  },
+  {
+   "id": "RSK-M-002",
+   "title": "Agent retention against gas venting",
+   "cause_and_effect": "One enclosed volume cannot hold agent and vent battery gas",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "No lithium-ion battery in the IT volume",
+   "owner_role": "fire protection",
+   "issue": 5,
+   "status": "open",
+   "reentry_or_close": "Signed strategy for the exact arrangement"
+  },
+  {
+   "id": "RSK-M-003",
+   "title": "Fault not cleared on battery supply",
+   "cause_and_effect": "An inverter may feed too little current to trip protection",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Study of every supply mode",
+   "owner_role": "electrical protection",
+   "issue": 5,
+   "status": "open",
+   "reentry_or_close": "Approved study and site test"
+  },
+  {
+   "id": "RSK-M-004",
+   "title": "No site, seller or signatory",
+   "cause_and_effect": "Obligations cannot be confirmed",
+   "likelihood": "unknown",
+   "consequence": "legal",
+   "treatment": "Release hold on RQ-1 to RQ-7",
+   "owner_role": "project owner",
+   "issue": 7,
+   "status": "open",
+   "reentry_or_close": "Site and company named; counsel review"
+  },
+  {
+   "id": "RSK-M-005",
+   "title": "Security policy untested",
+   "cause_and_effect": "Real devices may not follow the written zones",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Bench test before any fleet link",
+   "owner_role": "OT security",
+   "issue": 8,
+   "status": "open",
+   "reentry_or_close": "Authorised bench test passes"
+  },
+  {
+   "id": "RSK-M-006",
+   "title": "Signed but flawed fallback",
+   "cause_and_effect": "A rollback can restore a known weakness",
+   "likelihood": "unknown",
+   "consequence": "S3",
+   "treatment": "Fallback must be trusted today",
+   "owner_role": "product security",
+   "issue": 23,
+   "status": "open",
+   "reentry_or_close": "Tabletop held with real people"
+  }
+ ]
+}
