@@ -1,0 +1,6 @@
+lot,part,quantity,location,channel,state,certificate
+L-01,EX-IOM-20,40,Depot,authorised,good,matched
+L-02,EX-IOM-20,25,Depot,broker,good,not matched
+L-03,EX-IOM-20,6,Site A,authorised,installed,matched
+L-04,EX-IOM-20,4,Site B,broker,installed,not matched
+L-05,EX-IOM-20,3,Site C,unknown,installed,missing
