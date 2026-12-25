@@ -1,0 +1,19 @@
+step,item,kind,event,from_custodian,to_custodian,quantity,unit,receipt,note
+1,SRV-0501,server,retired,Site A,Site A store,1,pc,R-001,Reason: end of support
+2,SRV-0501,server,credential-revoked,Site A store,Site A store,1,pc,R-002,"Host, BMC and inventory identities"
+2a,SRV-0501,server,old-credential-refused,Site A store,Site A store,1,pc,R-002a,"Host, BMC and inventory logins tried and refused"
+3,SRV-0501,server,media-removed,Site A store,Site A store,2,pc,R-003,"Drives M-1 and M-2, serials recorded"
+4,M-1,media,sanitized,Site A store,Site A store,1,pc,R-004,Purge method verified by a second person
+5,M-2,media,destroyed,Site A store,Disposal firm,1,pc,R-005,"Purge failed, so destroyed under witness"
+6,M-1,media,reuse-approved,Site A store,Spare stock,1,pc,R-006,Health test and new record
+7,SRV-0501,server,received,Site A store,Recycler,1,pc,R-007,Mass on arrival 82.0 kg
+8,SRV-0501,server,treated,Recycler,Recycler,82.0,kg,R-008,Steel 45.0; aluminium 18.0; copper 6.5; boards 10.0; residue 2.5
+9,BAT-0701,battery,retired,Site A,Site A,1,pc,R-101,Specialist report; no damage found
+10,BAT-0701,battery,credential-revoked,Site A,Site A,1,pc,R-102,Battery monitor certificate
+10a,BAT-0701,battery,old-credential-refused,Site A,Site A,1,pc,R-102a,Old certificate tried and refused
+11,BAT-0701,battery,received,Site A,Battery treatment firm,1,pc,R-103,Mass on arrival 400.0 kg
+12,BAT-0701,battery,treated,Battery treatment firm,Battery treatment firm,400.0,kg,R-104,Metal and cable 120.0; cell material to recovery 255.0; residue 25.0
+13,FLD-0901,fluid,drained,Site A,Site A tank,500.0,L,R-201,Start volume in loop record 510.0 L
+14,FLD-0901,fluid,sampled,Site A tank,Site A tank,2.0,L,R-202,Laboratory classification
+15,FLD-0901,fluid,received,Site A tank,Waste firm,498.0,L,R-203,Waste document number held privately
+16,FLD-0901,fluid,treated,Waste firm,Waste firm,498.0,L,missing,Treatment certificate not returned
