@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "low, medium, high: judgement, not calculated",
+ "risks": [
+  {
+   "id": "RSK-J-001",
+   "title": "Wide module needs special transport",
+   "cause_and_effect": "A 3.2 m enclosure exceeds ordinary road width in many places",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Route survey; compare split or walk-up designs",
+   "owner_role": "transport",
+   "issue": 28,
+   "status": "open",
+   "reentry_or_close": "Permitted route in writing"
+  },
+  {
+   "id": "RSK-J-002",
+   "title": "Heat rise after cooling loss is too fast",
+   "cause_and_effect": "Small air volume at about 36 kW",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Independent temperature trip; transient model",
+   "owner_role": "thermal",
+   "issue": 17,
+   "status": "open",
+   "reentry_or_close": "Correlated transient test"
+  },
+  {
+   "id": "RSK-J-003",
+   "title": "Utility data arrives late",
+   "cause_and_effect": "Fault level and capacity depend on the utility",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Request early; no rating without it",
+   "owner_role": "electrical",
+   "issue": 40,
+   "status": "open",
+   "reentry_or_close": "Utility letter"
+  },
+  {
+   "id": "RSK-J-004",
+   "title": "Pilot too short to prove reliability",
+   "cause_and_effect": "One unit needs about 420 failure-free days for a 4,300 h bound",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Set the window up front or pool identical units",
+   "owner_role": "reliability",
+   "issue": 51,
+   "status": "open",
+   "reentry_or_close": "Bound met"
+  },
+  {
+   "id": "RSK-J-005",
+   "title": "Six modules share one failure",
+   "cause_and_effect": "Common utility, heat rejection or software update",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Separate feeds and staged updates; model common cause",
+   "owner_role": "reliability",
+   "issue": 51,
+   "status": "open",
+   "reentry_or_close": "Common-cause review"
+  }
+ ]
+}

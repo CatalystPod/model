@@ -1,0 +1,158 @@
+{
+ "rack 1200 mm deep": {
+  "edge-3": {
+   "name": "Compact edge, purpose-built width 3.2 m",
+   "nodes": 3,
+   "racks": 2,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 32.4,
+   "heat_design_kw": 35.7,
+   "airflow_m3_s": 2.27,
+   "it_equipment_kg": 645,
+   "width_left_mm": 0,
+   "length_left_mm": 400,
+   "capacity_share_lost_with_one_node": 0.333,
+   "upfront_usd": 2182500,
+   "owned_usd_per_1000_jobs_50pct": 1.54,
+   "premium_over_colocation": 0.438,
+   "vetoes": [],
+   "conditions": []
+  },
+  "20ft-6": {
+   "name": "20 ft ISO",
+   "nodes": 6,
+   "racks": 3,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 64.8,
+   "heat_design_kw": 71.4,
+   "airflow_m3_s": 4.53,
+   "it_equipment_kg": 1164,
+   "width_left_mm": -650,
+   "length_left_mm": 1467,
+   "capacity_share_lost_with_one_node": 0.167,
+   "upfront_usd": 3790000,
+   "owned_usd_per_1000_jobs_50pct": 1.0,
+   "premium_over_colocation": 0.273,
+   "vetoes": [
+    "cannot withdraw a node inside: 1150 mm in front, 1200 mm needed"
+   ],
+   "conditions": []
+  },
+  "40ft-12": {
+   "name": "40 ft high-cube ISO",
+   "nodes": 12,
+   "racks": 6,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 129.6,
+   "heat_design_kw": 142.8,
+   "airflow_m3_s": 9.07,
+   "it_equipment_kg": 2327,
+   "width_left_mm": -648,
+   "length_left_mm": 5232,
+   "capacity_share_lost_with_one_node": 0.083,
+   "upfront_usd": 6818700,
+   "owned_usd_per_1000_jobs_50pct": 0.79,
+   "premium_over_colocation": 0.157,
+   "vetoes": [
+    "cannot withdraw a node inside: 1152 mm in front, 1200 mm needed"
+   ],
+   "conditions": []
+  },
+  "pb-12": {
+   "name": "Purpose-built, 3.2 m wide, 12 nodes",
+   "nodes": 12,
+   "racks": 6,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 129.6,
+   "heat_design_kw": 142.8,
+   "airflow_m3_s": 9.07,
+   "it_equipment_kg": 2327,
+   "width_left_mm": 0,
+   "length_left_mm": 4200,
+   "capacity_share_lost_with_one_node": 0.083,
+   "upfront_usd": 7143000,
+   "owned_usd_per_1000_jobs_50pct": 0.81,
+   "premium_over_colocation": 0.193,
+   "vetoes": [],
+   "conditions": []
+  }
+ },
+ "rack 1100 mm deep": {
+  "edge-3": {
+   "name": "Compact edge, purpose-built width 3.2 m",
+   "nodes": 3,
+   "racks": 2,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 32.4,
+   "heat_design_kw": 35.7,
+   "airflow_m3_s": 2.27,
+   "it_equipment_kg": 645,
+   "width_left_mm": 100,
+   "length_left_mm": 400,
+   "capacity_share_lost_with_one_node": 0.333,
+   "upfront_usd": 2182500,
+   "owned_usd_per_1000_jobs_50pct": 1.54,
+   "premium_over_colocation": 0.438,
+   "vetoes": [],
+   "conditions": []
+  },
+  "20ft-6": {
+   "name": "20 ft ISO",
+   "nodes": 6,
+   "racks": 3,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 64.8,
+   "heat_design_kw": 71.4,
+   "airflow_m3_s": 4.53,
+   "it_equipment_kg": 1164,
+   "width_left_mm": -550,
+   "length_left_mm": 1467,
+   "capacity_share_lost_with_one_node": 0.167,
+   "upfront_usd": 3790000,
+   "owned_usd_per_1000_jobs_50pct": 1.0,
+   "premium_over_colocation": 0.273,
+   "vetoes": [],
+   "conditions": [
+    "rear service only through external doors"
+   ]
+  },
+  "40ft-12": {
+   "name": "40 ft high-cube ISO",
+   "nodes": 12,
+   "racks": 6,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 129.6,
+   "heat_design_kw": 142.8,
+   "airflow_m3_s": 9.07,
+   "it_equipment_kg": 2327,
+   "width_left_mm": -548,
+   "length_left_mm": 5232,
+   "capacity_share_lost_with_one_node": 0.083,
+   "upfront_usd": 6818700,
+   "owned_usd_per_1000_jobs_50pct": 0.79,
+   "premium_over_colocation": 0.157,
+   "vetoes": [],
+   "conditions": [
+    "rear service only through external doors"
+   ]
+  },
+  "pb-12": {
+   "name": "Purpose-built, 3.2 m wide, 12 nodes",
+   "nodes": 12,
+   "racks": 6,
+   "nodes_per_rack": 2,
+   "it_peak_kw": 129.6,
+   "heat_design_kw": 142.8,
+   "airflow_m3_s": 9.07,
+   "it_equipment_kg": 2327,
+   "width_left_mm": 100,
+   "length_left_mm": 4200,
+   "capacity_share_lost_with_one_node": 0.083,
+   "upfront_usd": 7143000,
+   "owned_usd_per_1000_jobs_50pct": 0.81,
+   "premium_over_colocation": 0.193,
+   "vetoes": [],
+   "conditions": []
+  }
+ }
+}

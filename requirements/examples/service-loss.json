@@ -1,0 +1,139 @@
+{
+ "schema_version": "1.0",
+ "synthetic": true,
+ "note": "Service loss traced: requirement, parts, test, operations. Expected to pass.",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-B1-901",
+   "rev": 1,
+   "title": "Local service in a WAN outage",
+   "statement": "The site shall keep serving local jobs for 24 h without WAN.",
+   "rationale": "Synthetic example.",
+   "sources": [
+    "ISSUE-3"
+   ],
+   "source_class": "programme",
+   "author": "analyst-a",
+   "owner_role": "example owner",
+   "issue": 3,
+   "status": "verified",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-CARRIER-LINK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "local service",
+    "operator": ">=",
+    "threshold": 24,
+    "unit": "h",
+    "conditions": "Both carriers off"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-N1-901",
+   "rev": 1,
+   "title": "Operator action on WAN loss",
+   "statement": "The runbook shall tell the local operator to confirm local service within 15 min of a WAN alarm.",
+   "rationale": "Synthetic example.",
+   "sources": [
+    "ISSUE-3"
+   ],
+   "source_class": "programme",
+   "author": "analyst-a",
+   "owner_role": "example owner",
+   "issue": 3,
+   "status": "accepted",
+   "safety": false,
+   "depends_on": [
+    "REQ-B1-901@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "confirmation time",
+    "operator": "<=",
+    "threshold": 15,
+    "unit": "min",
+    "conditions": "Staffed hours"
+   },
+   "method": "demonstration"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-901",
+   "rev": 1,
+   "title": "Synthetic check",
+   "verifies": [
+    "REQ-B1-901@1"
+   ],
+   "method": "test",
+   "evidence_kind": "physical",
+   "configuration": "synthetic-config@1",
+   "artifact": "synthetic://wan-loss-record",
+   "result": "pass",
+   "author": "analyst-a"
+  },
+  {
+   "type": "verification",
+   "id": "VER-N1-901",
+   "rev": 1,
+   "title": "Synthetic check",
+   "verifies": [
+    "REQ-N1-901@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "synthetic-config@1",
+   "artifact": null,
+   "result": "planned",
+   "author": "analyst-a"
+  },
+  {
+   "type": "review",
+   "id": "REV-B1-901",
+   "subject": "REQ-B1-901@1",
+   "reviewer": "reviewer-b",
+   "reviewer_role": "reliability engineering",
+   "reviewer_kind": "human",
+   "disposition": "accept",
+   "date": "2026-12-25",
+   "basis": "Synthetic: reproduced the calculation"
+  },
+  {
+   "type": "review",
+   "id": "REV-B1-902",
+   "subject": "VER-B1-901@1",
+   "reviewer": "reviewer-b",
+   "reviewer_role": "reliability engineering",
+   "reviewer_kind": "human",
+   "disposition": "accept",
+   "date": "2026-12-25",
+   "basis": "Synthetic: reproduced the calculation"
+  },
+  {
+   "type": "review",
+   "id": "REV-N1-901",
+   "subject": "REQ-N1-901@1",
+   "reviewer": "reviewer-b",
+   "reviewer_role": "site operations",
+   "reviewer_kind": "human",
+   "disposition": "accept",
+   "date": "2026-12-25",
+   "basis": "Synthetic: reproduced the calculation"
+  }
+ ]
+}

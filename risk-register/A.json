@@ -1,0 +1,91 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "low, medium, high: judgement, not calculated",
+ "risks": [
+  {
+   "id": "RSK-A-001",
+   "title": "Foundation documents never reconciled",
+   "cause_and_effect": "Archive unavailable, so claims rest on the brief alone",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Hold every historical figure; custodian to supply redacted extracts",
+   "owner_role": "programme owner",
+   "issue": 1,
+   "status": "open",
+   "reentry_or_close": "D01-D07 read and a disposition reviewed"
+  },
+  {
+   "id": "RSK-A-002",
+   "title": "No buyer behind the workload",
+   "cause_and_effect": "Thresholds are proposals; a pilot could be built for demand that does not exist",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Workload gate refuses a pilot without evidence",
+   "owner_role": "product",
+   "issue": 2,
+   "status": "open",
+   "reentry_or_close": "Buyer trace and signed volume"
+  },
+  {
+   "id": "RSK-A-003",
+   "title": "Owned module never beats colocation",
+   "cause_and_effect": "Small modules carry site and staff costs over few nodes",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Pursue only where colocation is ruled out in writing",
+   "owner_role": "finance",
+   "issue": 4,
+   "status": "open",
+   "reentry_or_close": "Quotes inside 90 days change the result"
+  },
+  {
+   "id": "RSK-A-004",
+   "title": "Assumed throughput is wrong",
+   "cause_and_effect": "Field rate assumed at 35% of a benchmark; range 15-60%",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Measure on rented nodes before any purchase",
+   "owner_role": "platform",
+   "issue": 2,
+   "status": "open",
+   "reentry_or_close": "Measured rate on the buyer's workload"
+  },
+  {
+   "id": "RSK-A-005",
+   "title": "Interfaces frozen before hazard review",
+   "cause_and_effect": "Registry precedes the hazard register",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "All interfaces stay proposed; #5 can veto",
+   "owner_role": "functional safety",
+   "issue": 6,
+   "status": "open",
+   "reentry_or_close": "Hazard review recorded"
+  },
+  {
+   "id": "RSK-A-006",
+   "title": "Agent review mistaken for approval",
+   "cause_and_effect": "Fast parallel drafting can look like independent review",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Validator ignores agent reviews for acceptance",
+   "owner_role": "assurance",
+   "issue": 3,
+   "status": "open",
+   "reentry_or_close": "Named human reviewers"
+  },
+  {
+   "id": "RSK-A-007",
+   "title": "Published values taken from excerpts",
+   "cause_and_effect": "Pages could not be opened from this session",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Mark access level; check at source before release",
+   "owner_role": "systems engineering",
+   "issue": 1,
+   "status": "open",
+   "reentry_or_close": "Sources upgraded to read"
+  }
+ ]
+}

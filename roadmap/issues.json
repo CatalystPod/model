@@ -1,0 +1,928 @@
+{
+ "snapshot": "2026-12-25",
+ "issues": [
+  {
+   "issue": 1,
+   "package": "A1",
+   "priority": "P0",
+   "title": "Reconcile the source register and conflicting capacity claims",
+   "epic": false,
+   "depends_on": []
+  },
+  {
+   "issue": 2,
+   "package": "A2",
+   "priority": "P0",
+   "title": "Define the first customer workload and service acceptance envelope",
+   "epic": false,
+   "depends_on": []
+  },
+  {
+   "issue": 3,
+   "package": "A3",
+   "priority": "P0",
+   "title": "Design the requirements ledger and independent review process",
+   "epic": false,
+   "depends_on": []
+  },
+  {
+   "issue": 4,
+   "package": "A5",
+   "priority": "P0",
+   "title": "Compare delivered-work economics and expansion thresholds",
+   "epic": false,
+   "depends_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "issue": 5,
+   "package": "M1",
+   "priority": "P0",
+   "title": "Inventory hazardous energy and allocate independent safeguards",
+   "epic": false,
+   "depends_on": []
+  },
+  {
+   "issue": 6,
+   "package": "A4",
+   "priority": "P0",
+   "title": "Allocate module interfaces and local control authority",
+   "epic": false,
+   "depends_on": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "issue": 7,
+   "package": "M2",
+   "priority": "P0",
+   "title": "Map site and product obligations to evidence and signatories",
+   "epic": false,
+   "depends_on": [
+    5
+   ]
+  },
+  {
+   "issue": 8,
+   "package": "M3",
+   "priority": "P0",
+   "title": "Divide tenant, management, OT and safety trust zones",
+   "epic": false,
+   "depends_on": [
+    5,
+    3
+   ]
+  },
+  {
+   "issue": 9,
+   "package": "B1",
+   "priority": "P0",
+   "title": "Specify offline site ownership and fleet synchronization",
+   "epic": false,
+   "depends_on": [
+    6,
+    8
+   ]
+  },
+  {
+   "issue": 10,
+   "package": "B2",
+   "priority": "P0",
+   "title": "Specify inventory, enrollment and hardware replacement records",
+   "epic": false,
+   "depends_on": [
+    6,
+    8
+   ]
+  },
+  {
+   "issue": 11,
+   "package": "C1",
+   "priority": "P0",
+   "title": "Check rack fit, access and replacement paths for three enclosures",
+   "epic": false,
+   "depends_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "issue": 12,
+   "package": "D1",
+   "priority": "P0",
+   "title": "Rebuild IT load and heat budgets from equipment profiles",
+   "epic": false,
+   "depends_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "issue": 13,
+   "package": "D2",
+   "priority": "P0",
+   "title": "Compare service entrance, distribution and conversion topologies",
+   "epic": false,
+   "depends_on": [
+    12,
+    7,
+    6
+   ]
+  },
+  {
+   "issue": 14,
+   "package": "D3",
+   "priority": "P0",
+   "title": "Specify UPS, battery and standby autonomy cases",
+   "epic": false,
+   "depends_on": [
+    13,
+    5
+   ]
+  },
+  {
+   "issue": 15,
+   "package": "D4",
+   "priority": "P0",
+   "title": "Scope protection coordination, grounding and power-quality studies",
+   "epic": false,
+   "depends_on": [
+    13,
+    14
+   ]
+  },
+  {
+   "issue": 16,
+   "package": "E1",
+   "priority": "P0",
+   "title": "Screen cooling methods against density, climate and maintenance",
+   "epic": false,
+   "depends_on": [
+    12,
+    11
+   ]
+  },
+  {
+   "issue": 17,
+   "package": "E3",
+   "priority": "P0",
+   "title": "Plan thermal transient, airflow and failure validation",
+   "epic": false,
+   "depends_on": [
+    16,
+    5
+   ]
+  },
+  {
+   "issue": 18,
+   "package": "F1",
+   "priority": "P0",
+   "title": "Allocate bought and custom electronics by module",
+   "epic": false,
+   "depends_on": [
+    6,
+    12,
+    5
+   ]
+  },
+  {
+   "issue": 19,
+   "package": "G1",
+   "priority": "P0",
+   "title": "Specify the advisory permission and command approval model",
+   "epic": false,
+   "depends_on": [
+    8,
+    6
+   ]
+  },
+  {
+   "issue": 20,
+   "package": "H1",
+   "priority": "P0",
+   "title": "Define the canonical product and installed-asset graph",
+   "epic": false,
+   "depends_on": [
+    3,
+    6
+   ]
+  },
+  {
+   "issue": 21,
+   "package": "I1",
+   "priority": "P0",
+   "title": "Map engineering BOM to production and service configuration",
+   "epic": false,
+   "depends_on": [
+    20,
+    18
+   ]
+  },
+  {
+   "issue": 22,
+   "package": "J1",
+   "priority": "P0",
+   "title": "Downselect edge, standard and high-density terrestrial variants",
+   "epic": false,
+   "depends_on": [
+    4,
+    11,
+    12,
+    16
+   ]
+  },
+  {
+   "issue": 23,
+   "package": "M4",
+   "priority": "P1",
+   "title": "Define supply-chain assurance and coordinated incident response",
+   "epic": false,
+   "depends_on": [
+    8
+   ]
+  },
+  {
+   "issue": 24,
+   "package": "B3",
+   "priority": "P1",
+   "title": "Design the facility telemetry gateway and meter reconciliation",
+   "epic": false,
+   "depends_on": [
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "issue": 25,
+   "package": "B4",
+   "priority": "P1",
+   "title": "Design compute, storage and network placement contracts",
+   "epic": false,
+   "depends_on": [
+    10,
+    12
+   ]
+  },
+  {
+   "issue": 26,
+   "package": "B5",
+   "priority": "P1",
+   "title": "Specify alarm, incident and maintenance workflows",
+   "epic": false,
+   "depends_on": [
+    24
+   ]
+  },
+  {
+   "issue": 27,
+   "package": "B6",
+   "priority": "P1",
+   "title": "Compare platform stack and recovery topologies",
+   "epic": false,
+   "depends_on": [
+    9,
+    8
+   ]
+  },
+  {
+   "issue": 28,
+   "package": "C2",
+   "priority": "P1",
+   "title": "Define structural, transport and lift qualification inputs",
+   "epic": false,
+   "depends_on": [
+    11,
+    7
+   ]
+  },
+  {
+   "issue": 29,
+   "package": "C3",
+   "priority": "P1",
+   "title": "Define enclosure, rack and service interface tolerances",
+   "epic": false,
+   "depends_on": [
+    11,
+    6,
+    7
+   ]
+  },
+  {
+   "issue": 30,
+   "package": "E2",
+   "priority": "P1",
+   "title": "Define liquid loop, coolant and heat rejection interfaces",
+   "epic": false,
+   "depends_on": [
+    16,
+    6
+   ]
+  },
+  {
+   "issue": 31,
+   "package": "F2",
+   "priority": "P1",
+   "title": "Define sensor accuracy, field buses and gateway mapping",
+   "epic": false,
+   "depends_on": [
+    18,
+    8
+   ]
+  },
+  {
+   "issue": 32,
+   "package": "F3",
+   "priority": "P1",
+   "title": "Specify boot trust, watchdog and update recovery",
+   "epic": false,
+   "depends_on": [
+    18,
+    8
+   ]
+  },
+  {
+   "issue": 33,
+   "package": "F4",
+   "priority": "P1",
+   "title": "Plan PCB verification, fixtures and factory identity provisioning",
+   "epic": false,
+   "depends_on": [
+    31,
+    32
+   ]
+  },
+  {
+   "issue": 34,
+   "package": "G2",
+   "priority": "P1",
+   "title": "Plan diagnosis and predictive maintenance qualification",
+   "epic": false,
+   "depends_on": [
+    19,
+    26
+   ]
+  },
+  {
+   "issue": 35,
+   "package": "H2",
+   "priority": "P1",
+   "title": "Benchmark CAD, ECAD and solver interchange",
+   "epic": false,
+   "depends_on": [
+    20,
+    11
+   ]
+  },
+  {
+   "issue": 36,
+   "package": "H3",
+   "priority": "P1",
+   "title": "Design coupled simulations and independent correlation tests",
+   "epic": false,
+   "depends_on": [
+    20,
+    13,
+    16,
+    28
+   ]
+  },
+  {
+   "issue": 37,
+   "package": "H4",
+   "priority": "P1",
+   "title": "Specify telemetry reconciliation and engineering visualization",
+   "epic": false,
+   "depends_on": [
+    20,
+    24
+   ]
+  },
+  {
+   "issue": 38,
+   "package": "I2",
+   "priority": "P1",
+   "title": "Define supplier qualification and alternate-part controls",
+   "epic": false,
+   "depends_on": [
+    21,
+    23
+   ]
+  },
+  {
+   "issue": 39,
+   "package": "I3",
+   "priority": "P1",
+   "title": "Plan pilot assembly, inspection and manufacturing readiness",
+   "epic": false,
+   "depends_on": [
+    21,
+    29,
+    33
+   ]
+  },
+  {
+   "issue": 40,
+   "package": "J2",
+   "priority": "P1",
+   "title": "Specify civil, utility and permit due diligence",
+   "epic": false,
+   "depends_on": [
+    22,
+    28,
+    7,
+    13
+   ]
+  },
+  {
+   "issue": 41,
+   "package": "N1",
+   "priority": "P1",
+   "title": "Define round-the-clock staffing and incident command",
+   "epic": false,
+   "depends_on": [
+    26,
+    5
+   ]
+  },
+  {
+   "issue": 42,
+   "package": "N2",
+   "priority": "P1",
+   "title": "Model reliability, maintenance intervals and critical spares",
+   "epic": false,
+   "depends_on": [
+    21,
+    26
+   ]
+  },
+  {
+   "issue": 43,
+   "package": "N3",
+   "priority": "P1",
+   "title": "Plan offline backup, disaster recovery and change rehearsal",
+   "epic": false,
+   "depends_on": [
+    27,
+    23
+   ]
+  },
+  {
+   "issue": 44,
+   "package": "N4",
+   "priority": "P1",
+   "title": "Define decommissioning, reuse and material recovery records",
+   "epic": false,
+   "depends_on": [
+    21,
+    7
+   ]
+  },
+  {
+   "issue": 45,
+   "package": "A6",
+   "priority": "P1",
+   "title": "Specify specialist agent roles and evidence access",
+   "epic": false,
+   "depends_on": [
+    3,
+    19
+   ]
+  },
+  {
+   "issue": 46,
+   "package": "B7",
+   "priority": "P1",
+   "title": "Allocate network, storage and failure domains",
+   "epic": false,
+   "depends_on": [
+    25,
+    8
+   ]
+  },
+  {
+   "issue": 47,
+   "package": "F5",
+   "priority": "P1",
+   "title": "Specify deterministic controller states and independent trips",
+   "epic": false,
+   "depends_on": [
+    31,
+    17,
+    14,
+    19
+   ]
+  },
+  {
+   "issue": 48,
+   "package": "J5",
+   "priority": "P1",
+   "title": "Define the terrestrial prototype review package",
+   "epic": false,
+   "depends_on": [
+    22,
+    15,
+    29,
+    17,
+    47,
+    36,
+    46,
+    30
+   ]
+  },
+  {
+   "issue": 49,
+   "package": "I4",
+   "priority": "P1",
+   "title": "Define factory acceptance and release evidence",
+   "epic": false,
+   "depends_on": [
+    39,
+    15,
+    17,
+    38,
+    48,
+    32
+   ]
+  },
+  {
+   "issue": 50,
+   "package": "J3",
+   "priority": "P1",
+   "title": "Plan installation acceptance and integrated failure exercises",
+   "epic": false,
+   "depends_on": [
+    40,
+    49,
+    41,
+    43
+   ]
+  },
+  {
+   "issue": 51,
+   "package": "J4",
+   "priority": "P1",
+   "title": "Set pilot exit criteria and fleet expansion decision",
+   "epic": false,
+   "depends_on": [
+    50,
+    42,
+    4,
+    37,
+    44
+   ]
+  },
+  {
+   "issue": 52,
+   "package": "D5",
+   "priority": "P2",
+   "title": "Evaluate microgrid, load shedding and renewable economics",
+   "epic": false,
+   "depends_on": [
+    14,
+    15,
+    4
+   ]
+  },
+  {
+   "issue": 53,
+   "package": "E4",
+   "priority": "P2",
+   "title": "Assess waste heat, water recovery and external offtake",
+   "epic": false,
+   "depends_on": [
+    16,
+    4
+   ]
+  },
+  {
+   "issue": 54,
+   "package": "G3",
+   "priority": "P2",
+   "title": "Evaluate energy-aware scheduling and degraded operation",
+   "epic": false,
+   "depends_on": [
+    19,
+    25,
+    17,
+    14
+   ]
+  },
+  {
+   "issue": 55,
+   "package": "K1",
+   "priority": "P2",
+   "title": "Compare cabled subsea compute with coastal hosting",
+   "epic": false,
+   "depends_on": [
+    2,
+    4
+   ]
+  },
+  {
+   "issue": 56,
+   "package": "K2",
+   "priority": "P2",
+   "title": "Frame pressure boundary, corrosion and recovery qualification",
+   "epic": false,
+   "depends_on": [
+    55,
+    5
+   ]
+  },
+  {
+   "issue": 57,
+   "package": "K3",
+   "priority": "P2",
+   "title": "Bound seawater heat exchange and ecological impact",
+   "epic": false,
+   "depends_on": [
+    55,
+    7
+   ]
+  },
+  {
+   "issue": 58,
+   "package": "K4",
+   "priority": "P2",
+   "title": "Define shore link, remote isolation and subsea mission assurance",
+   "epic": false,
+   "depends_on": [
+    56,
+    57,
+    8
+   ]
+  },
+  {
+   "issue": 59,
+   "package": "L1",
+   "priority": "P2",
+   "title": "Compare onboard processing with ground inference",
+   "epic": false,
+   "depends_on": [
+    2,
+    4
+   ]
+  },
+  {
+   "issue": 60,
+   "package": "L2",
+   "priority": "P2",
+   "title": "Allocate spacecraft bus, launch and end-of-life interfaces",
+   "epic": false,
+   "depends_on": [
+    59,
+    7
+   ]
+  },
+  {
+   "issue": 61,
+   "package": "L3",
+   "priority": "P2",
+   "title": "Close orbital energy and radiative heat budgets",
+   "epic": false,
+   "depends_on": [
+    60
+   ]
+  },
+  {
+   "issue": 62,
+   "package": "L4",
+   "priority": "P2",
+   "title": "Plan radiation assurance and flight-compute recovery",
+   "epic": false,
+   "depends_on": [
+    60,
+    5
+   ]
+  },
+  {
+   "issue": 63,
+   "package": "L5",
+   "priority": "P2",
+   "title": "Specify space links, autonomous operations and qualification gates",
+   "epic": false,
+   "depends_on": [
+    61,
+    62,
+    8
+   ]
+  },
+  {
+   "issue": 64,
+   "package": "A",
+   "priority": "P0",
+   "title": "Set the customer, evidence and change boundaries for the first terrestrial product",
+   "epic": true,
+   "depends_on": [
+    5,
+    19
+   ]
+  },
+  {
+   "issue": 65,
+   "package": "B",
+   "priority": "P0",
+   "title": "Separate site continuity from fleet coordination",
+   "epic": true,
+   "depends_on": [
+    6,
+    8,
+    12
+   ]
+  },
+  {
+   "issue": 66,
+   "package": "C",
+   "priority": "P0",
+   "title": "Verify the enclosure can be transported, accessed and maintained",
+   "epic": true,
+   "depends_on": [
+    1,
+    2,
+    7,
+    6
+   ]
+  },
+  {
+   "issue": 67,
+   "package": "D",
+   "priority": "P0",
+   "title": "Establish credible power, backup and protection limits",
+   "epic": true,
+   "depends_on": [
+    1,
+    2,
+    7,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "issue": 68,
+   "package": "E",
+   "priority": "P0",
+   "title": "Close the heat balance through the final sink",
+   "epic": true,
+   "depends_on": [
+    12,
+    11,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "issue": 69,
+   "package": "F",
+   "priority": "P0",
+   "title": "Determine where custom electronics merit qualification",
+   "epic": true,
+   "depends_on": [
+    6,
+    12,
+    5,
+    8,
+    17,
+    14,
+    19
+   ]
+  },
+  {
+   "issue": 70,
+   "package": "G",
+   "priority": "P0",
+   "title": "Limit automation to verifiable advice and approved workflows",
+   "epic": true,
+   "depends_on": [
+    8,
+    6,
+    26,
+    25,
+    17,
+    14
+   ]
+  },
+  {
+   "issue": 71,
+   "package": "H",
+   "priority": "P0",
+   "title": "Link configuration, models and observed performance across revisions",
+   "epic": true,
+   "depends_on": [
+    3,
+    6,
+    11,
+    13,
+    16,
+    28,
+    24
+   ]
+  },
+  {
+   "issue": 72,
+   "package": "I",
+   "priority": "P0",
+   "title": "Establish controlled production, sourcing and acceptance evidence",
+   "epic": true,
+   "depends_on": [
+    20,
+    18,
+    23,
+    29,
+    33,
+    15,
+    17,
+    48,
+    32
+   ]
+  },
+  {
+   "issue": 73,
+   "package": "J",
+   "priority": "P0",
+   "title": "Select a serviceable first terrestrial configuration and pilot decision",
+   "epic": true,
+   "depends_on": [
+    4,
+    11,
+    12,
+    16,
+    28,
+    7,
+    13,
+    49,
+    41,
+    43,
+    42,
+    37,
+    44,
+    15,
+    29,
+    17,
+    47,
+    36,
+    46,
+    30
+   ]
+  },
+  {
+   "issue": 74,
+   "package": "K",
+   "priority": "P2",
+   "title": "Test the value of submerged compute against a coastal facility",
+   "epic": true,
+   "depends_on": [
+    2,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "issue": 75,
+   "package": "L",
+   "priority": "P2",
+   "title": "Compare onboard processing with downlink and ground execution",
+   "epic": true,
+   "depends_on": [
+    2,
+    4,
+    7,
+    5,
+    8
+   ]
+  },
+  {
+   "issue": 76,
+   "package": "M",
+   "priority": "P0",
+   "title": "Assign independent barriers and accountable review authority",
+   "epic": true,
+   "depends_on": [
+    3
+   ]
+  },
+  {
+   "issue": 77,
+   "package": "N",
+   "priority": "P1",
+   "title": "Keep the product supportable from commissioning to recovery",
+   "epic": true,
+   "depends_on": [
+    26,
+    5,
+    21,
+    27,
+    23,
+    7
+   ]
+  }
+ ]
+}

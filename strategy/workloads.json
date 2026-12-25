@@ -1,0 +1,165 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "note": "Every threshold is a proposal for a buyer to confirm. None is a commitment.",
+ "cards": [
+  {
+   "id": "WL-01",
+   "name": "Local inference at a constrained site",
+   "primary": true,
+   "buyer_role": "Operations director of a site whose data may not leave it, or whose WAN is unreliable",
+   "baseline": "Managed inference in the nearest cloud region; on-premises servers in an existing room",
+   "envelope": {
+    "input": "Up to 4,000 tokens in, 500 out; 70B-class open model",
+    "arrival": "Business-hours peak three times the mean; Poisson within the hour",
+    "latency": {
+     "time_to_first_token_p95_s": 1.5,
+     "job_p95_s": 20
+    },
+    "throughput": {
+     "peak_jobs_per_s": 12
+    },
+    "memory": "140 GB of weights at 16 bits plus cache: one 8-GPU node per replica",
+    "quality_floor": {
+     "accepted_share_min": 0.97,
+     "rule": "Task score no more than 2 points below the buyer's approved baseline model on the buyer's own test set"
+    },
+    "availability": {
+     "service_hours_share_min": 0.995,
+     "wan_loss_continuation_h": 24
+    },
+    "recovery": {
+     "restore_time_h": 4,
+     "data_loss_min": 15
+    },
+    "interruption": "Not allowed during service hours",
+    "privacy_boundary": "Prompts, outputs and logs stay on site; fleet sees health counters only",
+    "demand_threshold": {
+     "mean_accepted_jobs_per_day_min": 300000
+    },
+    "energy": {
+     "wh_per_accepted_job_max": 1.5
+    }
+   },
+   "pass_rule": "Over 30 consecutive days: demand and quality thresholds met, both latency p95 values met, and one 24 h WAN-loss exercise completed with no unaccepted loss",
+   "demand_evidence": "none",
+   "quality_evidence": "none",
+   "evidence_gap": "Named buyer, request trace, written data-residency rule, buyer test set",
+   "class": "assumption"
+  },
+  {
+   "id": "WL-02",
+   "name": "Network-edge video or sensor processing",
+   "primary": false,
+   "buyer_role": "Network product owner at a carrier or a multi-camera site operator",
+   "baseline": "Backhaul to a regional site; per-camera embedded inference",
+   "envelope": {
+    "input": "100 streams at 4 Mbit/s, or 400 Mbit/s of avoided backhaul",
+    "arrival": "Continuous, near-constant",
+    "latency": {
+     "decision_p95_ms": 150
+    },
+    "throughput": {
+     "streams": 100
+    },
+    "memory": "Small models; 24-48 GB accelerators suffice",
+    "quality_floor": null,
+    "availability": {
+     "service_hours_share_min": 0.999
+    },
+    "recovery": {
+     "restore_time_h": 4
+    },
+    "interruption": "Up to 60 s per event",
+    "privacy_boundary": "Raw video stays on site; events leave",
+    "demand_threshold": null,
+    "energy": null
+   },
+   "pass_rule": "Not writable until the buyer supplies a detection floor and stream count",
+   "demand_evidence": "none",
+   "quality_evidence": "none",
+   "evidence_gap": "Detection precision and recall floor, stream count, price of the avoided backhaul",
+   "class": "assumption"
+  },
+  {
+   "id": "WL-03",
+   "name": "Enterprise hosting",
+   "primary": false,
+   "buyer_role": "Infrastructure manager replacing a server room",
+   "baseline": "Conventional colocation",
+   "envelope": {
+    "input": "Virtual machines and storage",
+    "arrival": "Business-hours, two times the mean",
+    "latency": {
+     "storage_p99_ms": 5
+    },
+    "throughput": {
+     "virtual_machines": 300
+    },
+    "memory": "4 TB per host class, to be measured",
+    "quality_floor": {
+     "accepted_share_min": 0.999,
+     "rule": "Virtual-machine hours delivered inside the service target"
+    },
+    "availability": {
+     "service_hours_share_min": 0.9995
+    },
+    "recovery": {
+     "restore_time_h": 2,
+     "data_loss_min": 5
+    },
+    "interruption": "Planned windows only",
+    "privacy_boundary": "Tenant isolation; contractual residency",
+    "demand_threshold": null,
+    "energy": null
+   },
+   "pass_rule": "Not writable without a contracted virtual-machine count",
+   "demand_evidence": "none",
+   "quality_evidence": "none",
+   "evidence_gap": "Inventory export, contract length, reason colocation is unacceptable",
+   "class": "assumption"
+  },
+  {
+   "id": "WL-04",
+   "name": "Interruptible regional batch",
+   "primary": true,
+   "buyer_role": "Head of data processing at a regional organization with a daily backlog",
+   "baseline": "Spot or reserved managed GPUs; colocated servers",
+   "envelope": {
+    "input": "Document or media jobs equal to 500 output tokens; 70B-class open model",
+    "arrival": "Queued; peak 1.2 times the mean",
+    "latency": {
+     "completion_p95_h": 12
+    },
+    "throughput": {
+     "mean_jobs_per_s": 17
+    },
+    "memory": "As WL-01; checkpoint at least every 10 min",
+    "quality_floor": {
+     "accepted_share_min": 0.97,
+     "rule": "Sampled human or rule-based check, at least 400 jobs a week"
+    },
+    "availability": {
+     "service_hours_share_min": 0.98
+    },
+    "recovery": {
+     "restore_time_h": 24,
+     "rework_min": 10
+    },
+    "interruption": "Any time, with 10 min of rework at most",
+    "privacy_boundary": "Regional processing; encrypted transfer allowed",
+    "demand_threshold": {
+     "mean_accepted_jobs_per_day_min": 1300000
+    },
+    "energy": {
+     "wh_per_accepted_job_max": 1.0
+    }
+   },
+   "pass_rule": "Over 30 consecutive days: demand and quality thresholds met, 95% of jobs done within 12 h, and cost per accepted job no higher than the colocation quote",
+   "demand_evidence": "none",
+   "quality_evidence": "none",
+   "evidence_gap": "Backlog history, sampling plan, committed volume",
+   "class": "assumption"
+  }
+ ]
+}

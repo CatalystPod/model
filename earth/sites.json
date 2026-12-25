@@ -1,0 +1,37 @@
+{
+ "schema_version": "1.0",
+ "synthetic": true,
+ "note": "Hypothetical site classes. No real site is described.",
+ "sites": [
+  {
+   "id": "SITE-A",
+   "site_class": "Existing serviced industrial yard",
+   "independent_reviewer": null,
+   "evidence": {
+    "access_route": "assumed",
+    "fault_level_data": "missing",
+    "fire_authority_review": "missing",
+    "geotechnical_report": "missing",
+    "flood_assessment": "assumed",
+    "utility_capacity_letter": "missing",
+    "land_and_consent": "missing",
+    "diverse_carrier_routes": "missing"
+   }
+  },
+  {
+   "id": "SITE-B",
+   "site_class": "Undeveloped rural plot beside a carrier facility",
+   "independent_reviewer": null,
+   "evidence": {
+    "access_route": "failed",
+    "fault_level_data": "missing",
+    "fire_authority_review": "missing",
+    "geotechnical_report": "missing",
+    "flood_assessment": "missing",
+    "utility_capacity_letter": "missing",
+    "land_and_consent": "missing",
+    "diverse_carrier_routes": "missing"
+   }
+  }
+ ]
+}

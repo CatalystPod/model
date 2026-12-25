@@ -1,0 +1,139 @@
+{
+ "schema_version": "1.0",
+ "synthetic": true,
+ "note": "Deliberately wrong. Expected codes: L010 L011 L012 L013 L017 L018 L019.",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-E2-901",
+   "rev": 2,
+   "title": "Coolant coupling",
+   "statement": "The replacement coupling shall match the approved fluid and pressure.",
+   "rationale": "Synthetic example.",
+   "sources": [
+    "ISSUE-3"
+   ],
+   "source_class": "programme",
+   "author": "analyst-a",
+   "owner_role": "example owner",
+   "issue": 3,
+   "status": "accepted",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-CDU",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "property mismatches",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Receiving check"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B2-901",
+   "rev": 1,
+   "title": "Replacement record",
+   "statement": "The site shall record part, revision and approver before returning a node to service.",
+   "rationale": "Synthetic example.",
+   "sources": [
+    "ISSUE-3"
+   ],
+   "source_class": "programme",
+   "author": "analyst-a",
+   "owner_role": "example owner",
+   "issue": 3,
+   "status": "accepted",
+   "safety": false,
+   "depends_on": [
+    "REQ-E2-901@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-SERVER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "incomplete records",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Each replacement"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E2-901",
+   "rev": 2,
+   "title": "Synthetic check",
+   "verifies": [
+    "REQ-E2-901@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "synthetic-config@1",
+   "artifact": null,
+   "result": "planned",
+   "author": "analyst-a"
+  },
+  {
+   "type": "change",
+   "id": "CHG-E2-901",
+   "subject": "REQ-E2-901",
+   "from_rev": 1,
+   "to_rev": 2,
+   "class": "safety",
+   "reason": "Fluid added to the match rule",
+   "impacted": [
+    "VER-E2-901"
+   ]
+  },
+  {
+   "type": "review",
+   "id": "REV-E2-901",
+   "subject": "REQ-E2-901@2",
+   "reviewer": "analyst-a",
+   "reviewer_role": "independent safety engineering",
+   "reviewer_kind": "human",
+   "disposition": "accept",
+   "date": "2026-12-25",
+   "basis": "Synthetic: reproduced the calculation"
+  },
+  {
+   "type": "review",
+   "id": "REV-B2-901",
+   "subject": "REQ-B2-901@1",
+   "reviewer": "reviewer-b",
+   "reviewer_role": "reliability engineering",
+   "reviewer_kind": "agent",
+   "disposition": "accept",
+   "date": "2026-12-25",
+   "basis": "Synthetic: reproduced the calculation"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E2-902",
+   "rev": 1,
+   "title": "Synthetic check",
+   "verifies": [],
+   "method": "test",
+   "evidence_kind": "model",
+   "configuration": "synthetic-config@1",
+   "artifact": "synthetic://sim",
+   "result": "pass",
+   "author": "analyst-a"
+  }
+ ]
+}

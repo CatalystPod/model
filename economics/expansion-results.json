@@ -1,0 +1,100 @@
+{
+ "unit_cost_usd_per_1000_jobs": {
+  "edge-3": {
+   "50%": {
+    "one module": 1.543,
+    "two modules, one site": 1.396,
+    "second separate site": 1.543,
+    "six modules, one site": 1.297,
+    "six modules, half the demand arrives": 2.575,
+    "colocation, six-module volume": 0.964,
+    "managed, six-module volume": 0.82
+   },
+   "80%": {
+    "one module": 0.972,
+    "two modules, one site": 0.879,
+    "second separate site": 0.972,
+    "six modules, one site": 0.818,
+    "six modules, half the demand arrives": 1.617,
+    "colocation, six-module volume": 0.61,
+    "managed, six-module volume": 0.815
+   }
+  },
+  "20ft-6": {
+   "50%": {
+    "one module": 0.998,
+    "two modules, one site": 0.936,
+    "second separate site": 0.998,
+    "six modules, one site": 0.894,
+    "six modules, half the demand arrives": 1.77,
+    "colocation, six-module volume": 0.74,
+    "managed, six-module volume": 0.813
+   },
+   "80%": {
+    "one module": 0.631,
+    "two modules, one site": 0.592,
+    "second separate site": 0.631,
+    "six modules, one site": 0.566,
+    "six modules, half the demand arrives": 1.113,
+    "colocation, six-module volume": 0.471,
+    "managed, six-module volume": 0.811
+   }
+  }
+ },
+ "modules_supported_by_utility": {
+  "100 kW supply": {
+   "edge-3": 1,
+   "20ft-6": 0,
+   "40ft-12": 0
+  },
+  "250 kW supply": {
+   "edge-3": 4,
+   "20ft-6": 2,
+   "40ft-12": 1
+  },
+  "500 kW supply": {
+   "edge-3": 8,
+   "20ft-6": 4,
+   "40ft-12": 2
+  },
+  "1000 kW supply": {
+   "edge-3": 17,
+   "20ft-6": 9,
+   "40ft-12": 4
+  }
+ },
+ "six_module_availability": {
+  "common-cause share 0%": {
+   "all six up": 0.97037,
+   "at least five up": 0.99963,
+   "total loss": 0.0,
+   "total loss hours per year": 0.0
+  },
+  "common-cause share 10%": {
+   "all six up": 0.97282,
+   "at least five up": 0.9992,
+   "total loss": 0.0005,
+   "total loss hours per year": 4.38
+  },
+  "common-cause share 50%": {
+   "all six up": 0.98263,
+   "at least five up": 0.997407,
+   "total loss": 0.0025,
+   "total loss hours per year": 21.9
+  }
+ },
+ "mtbf_lower_bound_hours_90pct": {
+  "90 days, 0 failures": 938,
+  "90 days, 1 failures": 555,
+  "90 days, 2 failures": 406,
+  "180 days, 0 failures": 1876,
+  "180 days, 1 failures": 1111,
+  "180 days, 2 failures": 812,
+  "365 days, 0 failures": 3804,
+  "365 days, 1 failures": 2252,
+  "365 days, 2 failures": 1646,
+  "420 days, 0 failures": 4378,
+  "420 days, 1 failures": 2591,
+  "420 days, 2 failures": 1894
+ }
+}

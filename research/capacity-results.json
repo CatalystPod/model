@@ -1,0 +1,155 @@
+{
+ "historical": {
+  "servers": 5544,
+  "racks": 132,
+  "rack_kw": 6.3,
+  "container_kw": 138.6,
+  "six_container_kw": 831.6
+ },
+ "server_power_sweep_kw": {
+  "150": {
+   "rack": 6.3,
+   "container": 138.6,
+   "six_containers": 831.6
+  },
+  "300": {
+   "rack": 12.6,
+   "container": 277.2,
+   "six_containers": 1663.2
+  },
+  "600": {
+   "rack": 25.2,
+   "container": 554.4,
+   "six_containers": 3326.4
+  },
+  "782": {
+   "rack": 32.844,
+   "container": 722.568,
+   "six_containers": 4335.408
+  },
+  "1000": {
+   "rack": 42.0,
+   "container": 924.0,
+   "six_containers": 5544.0
+  }
+ },
+ "peak_example": {
+  "assumptions": {
+   "cooling_kw": 249.5,
+   "electrical_loss_kw": 58.2,
+   "auxiliaries_kw": 16.6,
+   "power_factor": 0.95,
+   "basis": "30%, 7% and 2% of IT load. Illustrative assumptions, not a design"
+  },
+  "site": {
+   "kw": 1155.9,
+   "kva": 1216.7
+  }
+ },
+ "annual_energy": {
+  "load 40%, PUE 1.2": {
+   "it_mwh": 2913.9,
+   "facility_mwh": 3496.7
+  },
+  "load 40%, PUE 1.52": {
+   "it_mwh": 2913.9,
+   "facility_mwh": 4429.2
+  },
+  "load 70%, PUE 1.2": {
+   "it_mwh": 5099.4,
+   "facility_mwh": 6119.2
+  },
+  "load 70%, PUE 1.52": {
+   "it_mwh": 5099.4,
+   "facility_mwh": 7751.0
+  },
+  "load 100%, PUE 1.2": {
+   "it_mwh": 7284.8,
+   "facility_mwh": 8741.8
+  },
+  "load 100%, PUE 1.52": {
+   "it_mwh": 7284.8,
+   "facility_mwh": 11072.9
+  }
+ },
+ "immersion_600kw": {
+  "ratio_to_historical": 0.7215,
+  "kw_per_container_if_six": 100.0,
+  "containers_at_138_6_kw": 4.33,
+  "servers_at_150_w": 4000,
+  "servers_at_600_w": 1000
+ },
+ "distribution_units": {
+  "6.3 kW block, 11 kW units": {
+   "N": 1,
+   "N+1": 2,
+   "2N": 2
+  },
+  "6.3 kW block, 22 kW units": {
+   "N": 1,
+   "N+1": 2,
+   "2N": 2
+  },
+  "138.6 kW block, 50 kW units": {
+   "N": 4,
+   "N+1": 5,
+   "2N": 8
+  },
+  "138.6 kW block, 100 kW units": {
+   "N": 2,
+   "N+1": 3,
+   "2N": 4
+  },
+  "600 kW block, 100 kW units": {
+   "N": 8,
+   "N+1": 9,
+   "2N": 16
+  },
+  "600 kW block, 300 kW units": {
+   "N": 3,
+   "N+1": 4,
+   "2N": 6
+  },
+  "831.6 kW block, 100 kW units": {
+   "N": 11,
+   "N+1": 12,
+   "2N": 22
+  },
+  "831.6 kW block, 300 kW units": {
+   "N": 4,
+   "N+1": 5,
+   "2N": 8
+  }
+ },
+ "rack_fit_22": {
+  "1100 mm deep": {
+   "one_row": {
+    "length_left": -1168,
+    "width_left": 1252,
+    "width_needed_for_aisles": 1500,
+    "fits": false
+   },
+   "two_rows": {
+    "length_left": 5432,
+    "width_left": 152,
+    "width_needed_for_aisles": 2100,
+    "fits": false
+   }
+  },
+  "1200 mm deep": {
+   "one_row": {
+    "length_left": -1168,
+    "width_left": 1152,
+    "width_needed_for_aisles": 1500,
+    "fits": false
+   },
+   "two_rows": {
+    "length_left": 5432,
+    "width_left": -48,
+    "width_needed_for_aisles": 2100,
+    "fits": false
+   }
+  }
+ },
+ "mass_ceiling_kg_per_rack": 1197.0
+}

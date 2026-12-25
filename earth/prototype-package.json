@@ -1,0 +1,310 @@
+{
+ "schema_version": "1.0",
+ "configuration": "edge-3",
+ "configuration_rev": 1,
+ "note": "One revision matrix for the candidate configuration. Demand values derive from public node limits; capacities are proposals, not selected equipment.",
+ "interfaces": [
+  {
+   "id": "IF-MECH-01",
+   "rev": 1,
+   "owner_role": "civil engineer",
+   "issue": 28,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-MECH-02",
+   "rev": 1,
+   "owner_role": "mechanical engineer",
+   "issue": 29,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-MECH-03",
+   "rev": 1,
+   "owner_role": "mechanical engineer",
+   "issue": 11,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-ELEC-01",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 13,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-ELEC-02",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-ELEC-03",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 14,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-ELEC-04",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 13,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-ELEC-05",
+   "rev": 1,
+   "owner_role": "electrical engineer",
+   "issue": 12,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-FLUID-01",
+   "rev": 1,
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-FLUID-02",
+   "rev": 1,
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-AIR-01",
+   "rev": 1,
+   "owner_role": "thermal engineer",
+   "issue": 16,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-AIR-02",
+   "rev": 1,
+   "owner_role": "thermal engineer",
+   "issue": 16,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-01",
+   "rev": 1,
+   "owner_role": "network engineer",
+   "issue": 46,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-02",
+   "rev": 1,
+   "owner_role": "OT security engineer",
+   "issue": 8,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-03",
+   "rev": 1,
+   "owner_role": "network engineer",
+   "issue": 46,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-04",
+   "rev": 1,
+   "owner_role": "OT integration engineer",
+   "issue": 24,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-05",
+   "rev": 1,
+   "owner_role": "controls engineer",
+   "issue": 31,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-DATA-06",
+   "rev": 1,
+   "owner_role": "platform engineer",
+   "issue": 9,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-CTRL-01",
+   "rev": 1,
+   "owner_role": "controls engineer",
+   "issue": 47,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-01",
+   "rev": 1,
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-02",
+   "rev": 1,
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-03",
+   "rev": 1,
+   "owner_role": "fire protection engineer",
+   "issue": 5,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-04",
+   "rev": 1,
+   "owner_role": "licensed electrical engineer",
+   "issue": 15,
+   "state": "proposed"
+  }
+ ],
+ "budgets": [
+  {
+   "name": "Cooling",
+   "unit": "kW",
+   "margin": 0.1,
+   "cases": {
+    "normal": [
+     35.7,
+     80
+    ],
+    "maintenance one unit out": [
+     35.7,
+     40
+    ],
+    "fault one unit lost": [
+     35.7,
+     40
+    ],
+    "fault during maintenance": [
+     35.7,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Electrical supply per path",
+   "unit": "kW",
+   "margin": 0.2,
+   "cases": {
+    "normal shared": [
+     22.6,
+     60
+    ],
+    "maintenance one path out": [
+     45.0,
+     60
+    ],
+    "fault one path lost": [
+     45.0,
+     60
+    ],
+    "fault during maintenance": [
+     45.0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Serving nodes",
+   "unit": "nodes",
+   "margin": 0.0,
+   "cases": {
+    "normal": [
+     2,
+     3
+    ],
+    "maintenance one node out": [
+     2,
+     2
+    ],
+    "fault one node lost": [
+     2,
+     2
+    ],
+    "fault during maintenance": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "name": "WAN paths",
+   "unit": "paths",
+   "margin": 0.0,
+   "cases": {
+    "normal": [
+     1,
+     2
+    ],
+    "maintenance one path out": [
+     1,
+     1
+    ],
+    "fault one path lost": [
+     1,
+     1
+    ],
+    "fault during maintenance": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Module mass",
+   "unit": "kg",
+   "margin": 0.1,
+   "cases": {
+    "transport": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Coolant water",
+   "unit": "L/day",
+   "margin": 0.0,
+   "cases": {
+    "normal": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Controller response to loss of cooling",
+   "unit": "s",
+   "margin": 0.5,
+   "cases": {
+    "fault": [
+     null,
+     null
+    ]
+   }
+  }
+ ],
+ "open_hazards": [
+  "Electrical shock and arc: fault level unknown (#5, #15)",
+  "Battery fire and gas: chemistry not selected (#5, #14)",
+  "Loss of cooling: temperature rise not modelled (#5, #17)",
+  "Lifting and transport: mass and centre of gravity unknown (#5, #28)",
+  "Lone working and unauthorized entry (#5, #8)"
+ ],
+ "authorities": {
+  "chief engineer": null,
+  "licensed electrical engineer": null,
+  "fire protection engineer": null,
+  "functional safety reviewer": null,
+  "structural engineer": null
+ }
+}
