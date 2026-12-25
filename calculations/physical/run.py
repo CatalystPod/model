@@ -148,11 +148,13 @@ def compute(i):
     ref = {x["site"]: x for x in mg if x["option"] == "grid only"}
     T["d5_balance"] = table(["Site", "Option", "Import, MWh", "Curtailed, MWh", "Peak import, kW", "Unmet critical, kWh", "Generator fuel, L", "Operating CO2, t", "Break-even value per 0.10/kWh, per year"],
         [[x["site"], x["option"], x["imp"] / 1000, x["curt"] / 1000, x["peak_imp"], f(x["unmet_crit"], 0), f(x["fuel_l"], 0), x["kgco2e"] / 1000, f(m.breakeven_annual_cost(ref[x["site"]], x, 0.10), 0)] for x in mg])
+    R["solar_check"] = {s: dict(tmy3=sum(h["ghi"] for h in wx[s]) / 1000, nasa=i(f"chk.ghi_{s}")) for s in ("chicago", "phoenix")}
+    T["d5_solar"] = table(["Site", "TMY3 used here, kWh/m2 per year", "NASA POWER 2001 to 2025, kWh/m2 per year", "Difference"], [[s, f(v["tmy3"], 0), f(v["nasa"], 0), f"{v['tmy3'] / v['nasa'] - 1:+.1%}"] for s, v in R["solar_check"].items()])
     # E4
     hrr = {}
     for site in ("chicago", "phoenix"):
         for n, kw in (("adjacent space heating", dict(ua_kw_k=2.0, base_c=16, dhw_kw=0, need_c=55)), ("controlled agriculture", dict(ua_kw_k=3.0, base_c=18, dhw_kw=0, need_c=35))):
-            hrr[f"{site}, {n}"] = hr.hourly_reuse(wx[site], mods["gpu_liquid"]["liquid_rack_kw"] * i("cap.d2c") * 0.75, supply_c=45, **kw)
+            hrr[f"{site}, {n}"] = hr.hourly_reuse(wx[site], mods["gpu_liquid"]["liquid_rack_kw"] * i("cap.d2c") * i("reuse.source_util"), supply_c=45, **kw)
     R["reuse"] = hrr
     T["e4_monthly"] = table(["Case (MWh)"] + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split() + ["Year", "Share of source", "Heat-pump power"],
         [[f"{k}, {q}"] + [x[q] / 1000 for x in v["months"]] + [sum(x[q] for x in v["months"]) / 1000, f"{sum(x[q] for x in v['months']) / sum(x['source'] for x in v['months']):.0%}", sum(x["hp_kwh"] for x in v["months"]) / 1000 if q == "used" else ""] for k, v in hrr.items() for q in ("source", "demand", "used", "rejected")])

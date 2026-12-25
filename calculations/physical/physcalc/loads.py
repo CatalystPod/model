@@ -14,7 +14,7 @@ def unit_w(i, unit, basis):
 
 def rack_kw(i, sched, basis="max"):
     if sched == "gb200":
-        return i("gb200.rack_kw") * (1 if basis == "max" else 0.75)  # 0.75 is an assumed average utilization
+        return i("gb200.rack_kw") * (1 if basis == "max" else i("gb200.util"))
     return sum(n * unit_w(i, u, basis) for u, n in sched.items()) / 1000
 
 def rack_mass(i, sched):
@@ -49,7 +49,7 @@ def module(i, case):
 def uncertainty(i, case):
     """Bounding low and high module peak: all unit inputs and diversity moved together."""
     units = set().union(*[set(r) for r in [CASES[case]["schedule"], *CASES[case]["extra"]] if r != "gb200"])
-    keys = [f"{u}.max_w" for u in units] + [f"{u}.typ_w" for u in units] + ["load.diversity"] + (["gb200.rack_kw"] if case == "gpu_liquid" else [])
+    keys = [f"{u}.max_w" for u in units] + [f"{u}.typ_w" for u in units] + ["load.diversity"] + (["gb200.rack_kw", "gb200.util"] if case == "gpu_liquid" else [])
     lo, hi = module(i.at(low=keys), case), module(i.at(high=keys), case)
     return dict(peak_kw=(lo["peak_kw"], hi["peak_kw"]), avg_kw=(lo["avg_kw"], hi["avg_kw"]))
 

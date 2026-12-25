@@ -369,13 +369,13 @@
   "note": ""
  },
  "cpu1u.depth": {
-  "base": 773,
-  "low": 773,
-  "high": 773,
+  "base": 822.88,
+  "low": 809.04,
+  "high": 822.88,
   "unit": "mm",
-  "cls": "assumption",
-  "source": "ASM",
-  "note": "R660 depth was cut off in the excerpt. R760 value used."
+  "cls": "manufacturer",
+  "source": "S32",
+  "note": "With bezel; 809.04 without."
  },
  "cpu1u.mass": {
   "base": 21.7,
@@ -528,16 +528,16 @@
   "unit": "W",
   "cls": "manufacturer",
   "source": "S05",
-  "note": "Published electrical maximum. High case is the published heat output, 38,557 BTU/h, which exceeds it. OEM must reconcile."
+  "note": "User guide electrical maximum, confirmed by the SuperPOD planning guide. High case is the user guide heat output, 38,557 BTU/h, which exceeds it. The planning guide gives 34,804 BTU/h (10.2 kW). NVIDIA must confirm."
  },
  "dgxh200.typ_w": {
-  "base": 7650,
+  "base": 10200,
   "low": 5100,
-  "high": 9700,
+  "high": 10200,
   "unit": "W",
-  "cls": "assumption",
-  "source": "ASM",
-  "note": "75% of maximum. No published workload trace retrieved."
+  "cls": "manufacturer",
+  "source": "S33",
+  "note": "Expected average power for the DGX H100 (10,200 W, equal to peak). Applied to the H200, same user guide. Low case is an assumed 50%."
  },
  "dgxb200.u": {
   "base": 10,
@@ -576,13 +576,13 @@
   "note": ""
  },
  "dgxb200.typ_w": {
-  "base": 10700,
+  "base": 14300,
   "low": 7150,
-  "high": 13600,
+  "high": 14300,
   "unit": "W",
   "cls": "assumption",
   "source": "ASM",
-  "note": "75% of maximum."
+  "note": "Set to maximum by analogy with the DGX H100. No B200 average retrieved."
  },
  "jbod.u": {
   "base": 5,
@@ -1026,13 +1026,13 @@
   "note": ""
  },
  "air.dt": {
-  "base": 12,
+  "base": 11.4,
   "low": 8,
   "high": 16,
   "unit": "K",
-  "cls": "assumption",
-  "source": "ASM",
-  "note": ""
+  "cls": "manufacturer",
+  "source": "S33",
+  "note": "Rise implied by the guide minimum of 157 CFM per kW for DGX H100, rounded down. Assumed for the other cases. Low and high are assumptions."
  },
  "liq.rho": {
   "base": 1015,
@@ -1320,7 +1320,7 @@
   "unit": "W",
   "cls": "manufacturer",
   "source": "S05",
-  "note": "38,557 BTU/h. Used as the upper heat bound."
+  "note": "38,557 BTU/h in the user guide. Used as the upper heat bound. The planning guide gives 34,804 BTU/h."
  },
  "hist.w_per_u": {
   "base": 150,
@@ -1330,5 +1330,41 @@
   "cls": "assumption",
   "source": "S31",
   "note": "Historic claim, not evidence of load."
+ },
+ "gb200.util": {
+  "base": 1.0,
+  "low": 0.75,
+  "high": 1.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Average over rated rack power. By analogy with the DGX H100."
+ },
+ "reuse.source_util": {
+  "base": 0.75,
+  "low": 0.5,
+  "high": 1.0,
+  "unit": "-",
+  "cls": "assumption",
+  "source": "ASM",
+  "note": "Deliberately below gb200.util so that saleable heat is not overstated."
+ },
+ "chk.ghi_chicago": {
+  "base": 1403.1,
+  "low": 1403.1,
+  "high": 1403.1,
+  "unit": "kWh/m2/yr",
+  "cls": "measured",
+  "source": "S34",
+  "note": "Satellite-derived, cross-check only"
+ },
+ "chk.ghi_phoenix": {
+  "base": 2117.5,
+  "low": 2117.5,
+  "high": 2117.5,
+  "unit": "kWh/m2/yr",
+  "cls": "measured",
+  "source": "S34",
+  "note": "Satellite-derived, cross-check only"
  }
 }

@@ -26,20 +26,20 @@
  "S05": {
   "title": "NVIDIA DGX H100/H200 User Guide (issue ref W03)",
   "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
-  "status": "excerpt",
-  "note": "Lists 10.2 kW maximum and 38,557 BTU/h (11.3 kW) heat output. The two conflict."
+  "status": "document",
+  "note": "Read in full. Lists 10.2 kW maximum and 38,557 BTU/h (11.3 kW) heat output. The two conflict; S33 supports 10.2 kW."
  },
  "S06": {
   "title": "NVIDIA DGX B200 User Guide",
   "url": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
-  "status": "excerpt",
-  "note": ""
+  "status": "document",
+  "note": "Read in full. Dimensions, mass, power, airflow and heat confirmed."
  },
  "S07": {
   "title": "NVIDIA DGX GB200 User Guide, hardware",
   "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
-  "status": "excerpt",
-  "note": "States approximately 120 kW rack consumption."
+  "status": "document",
+  "note": "Read in full. About 120 kW per rack, eight 33 kW power shelves, N+N. No mass, dimensions or coolant flow given."
  },
  "S08": {
   "title": "HPE NVIDIA GB200 NVL72 QuickSpecs",
@@ -184,5 +184,23 @@
   "url": "",
   "status": "draft",
   "note": "6.3 kW per 42U rack, 138.6 kW per 22 racks, 831.6 kW per six units. Relayed between sessions, unreviewed."
+ },
+ "S32": {
+  "title": "Dell PowerEdge R660 specification sheet",
+  "url": "https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r660-spec-sheet.pdf",
+  "status": "document",
+  "note": "Dimensions and PSU options (700 to 1800 W). No power consumption given."
+ },
+ "S33": {
+  "title": "NVIDIA DGX SuperPOD Data Center Design guide, DGX H100, planning chapter",
+  "url": "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html",
+  "status": "document",
+  "note": "Expected average and peak power both 10,200 W per DGX H100, 34,804 BTU/h, at least 157 CFM per kW. States that systems run at or near peak continuously on AI workloads."
+ },
+ "S34": {
+  "title": "NASA POWER climatology API v2.10.2, all-sky surface shortwave, 2001 to 2025",
+  "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "status": "document",
+  "note": "Points 41.98,-87.92 and 33.45,-111.98. Annual daily mean 3.8441 and 5.8015 kWh/m2, times 365."
  }
 }

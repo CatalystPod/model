@@ -161,6 +161,8 @@ class Microgrid(unittest.TestCase):
         for kw in ({}, dict(bess_kwh=1000, bess_kw=250), dict(bess_kwh=1000, bess_kw=250, island=True, gen_kw=50, fuel_h=10)):
             self.assertAlmostEqual(m.simulate(I, self.load, self.pv, outage=self.o, **kw)["residual"], 0, 5)
     def test_pv_yield_plausible(self): self.assertTrue(1500 < sum(self.pv) / 500 < 2000)
+    def test_solar_resource_matches_satellite_record(self):
+        for s in ("chicago", "phoenix"): self.assertAlmostEqual(sum(h["ghi"] for h in weather(s)) / 1000 / I(f"chk.ghi_{s}"), 1, delta=0.05)
     def test_no_island_means_critical_load_unserved(self):
         r = m.simulate(I, self.load, self.pv, bess_kwh=1000, bess_kw=250, outage=self.o); self.assertAlmostEqual(r["unmet_crit"], 72 * 90 * 0.6)
     def test_fuel_limit(self):
