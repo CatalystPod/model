@@ -25,6 +25,13 @@ class Mapping(unittest.TestCase):
                 else:
                     self.assertAlmostEqual(o["value"], c["value"])
 
+    def test_value_is_null_only_when_bad(self):
+        row = trace_b3.counter(60)[0]
+        for quality in ("GOOD", "UNCERTAIN", "BAD"):
+            for value in (1.0, None):
+                o = {**row, "quality": quality, "value": value, "reasons": [] if quality == "GOOD" else ["X"]}
+                self.assertEqual(not schema_errors("observation", o), (value is None) == (quality == "BAD"), (quality, value))
+
     def test_writes_are_not_in_the_allowlist(self):
         for proto, op in [("MODBUS", 5), ("MODBUS", 6), ("MODBUS", 15), ("MODBUS", 16), ("MODBUS", 22), ("MODBUS", 23),
                           ("OPC_UA", "Write"), ("OPC_UA", "Call"), ("REDFISH", "PATCH"), ("REDFISH", "POST"), ("SNMP", "SET")]:

@@ -33,6 +33,6 @@
   "allOf": [
     {"if": {"properties": {"quality": {"const": "BAD"}}}, "then": {"properties": {"value": {"type": "null"}, "reasons": {"minItems": 1}}}},
     {"if": {"properties": {"quality": {"const": "GOOD"}}}, "then": {"properties": {"value": {"type": "number"}}}},
-    {"if": {"properties": {"quality": {"const": "UNCERTAIN"}}}, "then": {"properties": {"reasons": {"minItems": 1}}}}
+    {"if": {"properties": {"quality": {"const": "UNCERTAIN"}}}, "then": {"properties": {"value": {"type": "number"}, "reasons": {"minItems": 1}}}}
   ]
 }

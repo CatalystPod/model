@@ -53,6 +53,7 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 | Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | A signature field and key custody. This is a gap in [B1](B1.md). |
 | Where approval happens | The G1 gate runs on the site platform and records agreement only | #8 has a local authorisation broker in Z2 | #8 to say whether one replaces the other |
 | Where advice runs | At the site or in the fleet | #8 places AI with the fleet | #8 to confirm whether site-hosted advice is allowed |
-| Long outages | Outbox sized for 14 days | Subsea outages may last weeks | Site-specific sizing from [#58](https://github.com/CatalystPod/model/issues/58) |
+| Long outages | Outbox sized for 14 days | #58 uses 90 days as a placeholder | Event and link rates for [#58](https://github.com/CatalystPod/model/issues/58) |
+| Remote commands to unattended sites | None exist | #58 and #63 want a signed command for restart, permitted re-closing and leaving safe mode | A safety decision. The #5 draft forbids remote re-closing and reset. **B1 must not carry these commands.** |
 | Clock state per message | Only in the site snapshot and in reading quality | #58 and #63 expect a flag on every record | A minor version of the message schema |
 | Asset identifiers | Opaque `asset_id`, so a `cp:ser:` value fits an observation | #20 uses typed identifiers | The enrolment service to issue #20 identifiers |
