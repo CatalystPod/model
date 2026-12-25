@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.capacity.snapshot/1.0",
+  "title": "GET /sites/{id}/capacity response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "snapshot_id", "site_id", "wan", "headroom", "nodes", "datasets"],
+  "properties": {
+    "schema": {"const": "cp.capacity.snapshot/1.0"},
+    "snapshot_id": {"type": "string"},
+    "site_id": {"type": "string"},
+    "wan": {"enum": ["UP", "DOWN"]},
+    "headroom": {"type": "object", "additionalProperties": false, "required": ["electrical", "thermal"],
+      "properties": {"electrical": {"$ref": "#/$defs/domains"}, "thermal": {"$ref": "#/$defs/domains"}}},
+    "nodes": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node", "rack", "circuit", "cooling", "fabric", "state", "cpu_free", "memory_free_gb", "scratch_free_gb", "tenants", "accelerators_free", "accelerator_memory_gb",
+                   "cpu_total", "memory_total_gb", "accelerators_total"],
+      "properties": {
+        "node": {"type": "string"}, "rack": {"type": "string"}, "circuit": {"type": "string"}, "cooling": {"type": "string"}, "fabric": {"type": "string"},
+        "state": {"enum": ["IN_SERVICE", "DRAINING", "HELD"]},
+        "cpu_free": {"type": "number"}, "memory_free_gb": {"type": "number"}, "scratch_free_gb": {"type": "number"},
+        "cpu_total": {"type": "number"}, "memory_total_gb": {"type": "number"}, "accelerators_total": {"type": "integer"},
+        "tenants": {"type": "array", "items": {"type": "string"}},
+        "accelerators_free": {"type": "integer"}, "accelerator_memory_gb": {"type": "number"}}}},
+    "datasets": {"type": "object", "additionalProperties": {"type": "object", "required": ["healthy_replicas", "local"],
+      "properties": {"healthy_replicas": {"type": "integer"}, "local": {"type": "boolean"}}}}
+  },
+  "$defs": {"domains": {"type": "object", "additionalProperties": {
+    "type": "object", "additionalProperties": false,
+    "required": ["limit_w", "used_w", "reserve_w", "observed_at", "quality"],
+    "properties": {"limit_w": {"type": "number"}, "used_w": {"type": "number", "description": "Larger of measured draw and reserved peak"},
+                   "reserve_w": {"type": "number"}, "observed_at": {"type": "string"}, "quality": {"enum": ["GOOD", "UNCERTAIN", "BAD"]}}}}}
+}

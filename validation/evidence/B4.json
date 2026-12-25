@@ -1,0 +1,169 @@
+{
+ "cases": [
+  {
+   "decision": "ADMIT",
+   "id": "B4-01",
+   "nodes": [
+    "cpu-01",
+    "cpu-02"
+   ],
+   "reasons": [],
+   "title": "CPU service on two racks"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-02",
+   "nodes": [],
+   "reasons": [
+    "TOO_FEW_FAILURE_DOMAINS"
+   ],
+   "title": "CPU service wants more racks than exist"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-03",
+   "nodes": [],
+   "reasons": [
+    "NODE_TOO_SMALL"
+   ],
+   "title": "CPU replica larger than any node"
+  },
+  {
+   "decision": "ADMIT",
+   "id": "B4-04",
+   "nodes": [
+    "gpu-01"
+   ],
+   "reasons": [],
+   "title": "Memory-bound inference on two devices"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-05",
+   "nodes": [],
+   "reasons": [
+    "ACCELERATOR_MEMORY_EXCEEDED"
+   ],
+   "title": "Same model on one device: weights alone nearly fill it"
+  },
+  {
+   "decision": "ADMIT",
+   "id": "B4-06",
+   "nodes": [
+    "gpu-01",
+    "gpu-02",
+    "gpu-03"
+   ],
+   "reasons": [],
+   "title": "Distributed batch needs three nodes at peak power"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-07",
+   "nodes": [],
+   "reasons": [
+    "NODE_NOT_IN_SERVICE"
+   ],
+   "title": "Batch blocked by one held node: none start"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-08",
+   "nodes": [],
+   "reasons": [
+    "DEADLINE_INFEASIBLE"
+   ],
+   "title": "Batch cannot finish before its deadline"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-09",
+   "nodes": [],
+   "reasons": [
+    "ELECTRICAL_HEADROOM_STALE"
+   ],
+   "title": "Stale electrical headroom"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-10",
+   "nodes": [],
+   "reasons": [
+    "THERMAL_HEADROOM_STALE"
+   ],
+   "title": "Thermal reading marked uncertain"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-11",
+   "nodes": [],
+   "reasons": [
+    "DATA_REPLICAS_UNAVAILABLE"
+   ],
+   "title": "Dataset replicas unavailable"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-12",
+   "nodes": [],
+   "reasons": [
+    "WAN_DOWN"
+   ],
+   "title": "Lost uplink, work needs the WAN"
+  },
+  {
+   "decision": "ADMIT",
+   "id": "B4-13",
+   "nodes": [
+    "gpu-01"
+   ],
+   "reasons": [],
+   "title": "Lost uplink, data is local: documented degraded policy"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-14",
+   "nodes": [],
+   "reasons": [
+    "DATA_NOT_LOCAL"
+   ],
+   "title": "Lost uplink, data is remote"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-15",
+   "nodes": [],
+   "reasons": [
+    "THERMAL_HEADROOM_SHORT"
+   ],
+   "title": "Loop heat limit reached although circuits have room"
+  },
+  {
+   "decision": "DEFER",
+   "id": "B4-16",
+   "nodes": [],
+   "reasons": [
+    "TENANT_ISOLATION"
+   ],
+   "title": "Another tenant holds every accelerated node"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-17",
+   "nodes": [],
+   "reasons": [
+    "REQUEST_EXPIRED"
+   ],
+   "title": "Request sat in a queue past its expiry"
+  },
+  {
+   "decision": "REJECT",
+   "id": "B4-18",
+   "nodes": [],
+   "reasons": [
+    "SITE_TOO_SMALL"
+   ],
+   "title": "Gang larger than the site could ever power"
+  }
+ ]
+}

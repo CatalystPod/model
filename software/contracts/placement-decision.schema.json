@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.placement.decision/1.0",
+  "title": "POST /placements response body",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "decision", "reasons", "assignments", "reservation", "snapshot_id", "decided_at"],
+  "properties": {
+    "schema": {"const": "cp.placement.decision/1.0"},
+    "request_id": {"type": "string"},
+    "decision": {"enum": ["ADMIT", "DEFER", "REJECT"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "assignments": {"type": "array", "items": {"type": "object", "required": ["replica", "node"], "properties": {"replica": {"type": "integer"}, "node": {"type": "string"}}}},
+    "reservation": {"type": ["object", "null"], "required": ["expires_at", "power_w"], "properties": {"expires_at": {"type": "string"}, "power_w": {"type": "number"}}},
+    "degraded_policy": {"type": "string"},
+    "snapshot_id": {"type": "string"},
+    "decided_at": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"decision": {"const": "ADMIT"}}},
+     "then": {"properties": {"assignments": {"minItems": 1}, "reservation": {"type": "object"}}},
+     "else": {"properties": {"assignments": {"maxItems": 0}, "reservation": {"type": "null"}, "reasons": {"minItems": 1}}}}
+  ]
+}
