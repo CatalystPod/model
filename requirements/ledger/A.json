@@ -167,9 +167,17 @@
    "depends_on": [],
    "hazards": [],
    "components": [
-    "CMP-SAFETY-TRIP",
     "CMP-FIRE-PANEL",
-    "CMP-PROTECTIVE-DEVICE"
+    "CMP-PROTECTIVE-DEVICE",
+    "CMP-EMERGENCY-SWITCH",
+    "CMP-BATTERY-TRIP",
+    "CMP-LEAK-TRIP",
+    "CMP-THERMAL-LIMITER",
+    "CMP-RELIEF-DEVICE",
+    "CMP-GAS-DETECT",
+    "CMP-SOURCE-INTERLOCK",
+    "CMP-LOCAL-ALARM",
+    "CMP-EGRESS"
    ],
    "environments": [
     "ENV-EARTH-EDGE"
@@ -256,6 +264,45 @@
     "conditions": "24 h partition followed by reconciliation"
    },
    "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-A4-004",
+   "rev": 1,
+   "title": "No shared trip path",
+   "statement": "Leak isolation, heat-load removal, battery isolation and emergency switching shall share no sensor, logic, supply or final element unless a safety review names and accepts the shared part.",
+   "rationale": "One shared trip would remove four barriers, and leak isolation itself creates the demand for heat-load removal.",
+   "sources": [
+    "ISSUE-5",
+    "ISSUE-6"
+   ],
+   "source_class": "programme",
+   "author": "session-1",
+   "owner_role": "functional safety",
+   "issue": 6,
+   "status": "proposed",
+   "safety": true,
+   "depends_on": [
+    "REQ-A4-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-EMERGENCY-SWITCH",
+    "CMP-BATTERY-TRIP",
+    "CMP-LEAK-TRIP",
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "unreviewed shared parts between the four paths",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Design drawings at the reviewed revision"
+   },
+   "method": "inspection"
   },
   {
    "type": "requirement",
@@ -447,6 +494,21 @@
    "method": "test",
    "evidence_kind": "none",
    "configuration": "Repository tools",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-1"
+  },
+  {
+   "type": "verification",
+   "id": "VER-A4-004",
+   "rev": 1,
+   "title": "Trip path independence inspection",
+   "verifies": [
+    "REQ-A4-004@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "edge-3",
    "artifact": null,
    "result": "planned",
    "author": "session-1"

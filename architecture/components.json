@@ -1,39 +1,236 @@
 {
-  "schema_version": "1.0",
-  "rev": 1,
-  "status": "proposed",
-  "environments": [
-    {"id": "ENV-EARTH-EDGE", "name": "Compact edge enclosure on land"},
-    {"id": "ENV-EARTH-20", "name": "20 ft ISO-derived enclosure on land"},
-    {"id": "ENV-EARTH-40", "name": "40 ft high-cube ISO-derived enclosure on land"},
-    {"id": "ENV-EARTH-PB", "name": "Purpose-built or widened enclosure on land"},
-    {"id": "ENV-SUBSEA", "name": "Submerged vessel, research only"},
-    {"id": "ENV-ORBIT", "name": "Spacecraft, research only"}
-  ],
-  "components": [
-    {"id": "CMP-SITE-WORKS", "name": "Foundation, access, drainage and utilities up to the module", "epic": "J", "location": "site"},
-    {"id": "CMP-ENCLOSURE", "name": "Module structure and weather envelope", "epic": "C", "location": "site"},
-    {"id": "CMP-RACK", "name": "Equipment rack and restraint", "epic": "C", "location": "site"},
-    {"id": "CMP-SERVER", "name": "CPU or accelerator server", "epic": "D", "location": "site"},
-    {"id": "CMP-STORAGE", "name": "Local storage nodes", "epic": "B", "location": "site"},
-    {"id": "CMP-NETWORK", "name": "Tenant and storage switching", "epic": "B", "location": "site"},
-    {"id": "CMP-MGMT-NET", "name": "Separate management and OT switching", "epic": "B", "location": "site"},
-    {"id": "CMP-CARRIER-LINK", "name": "WAN circuits and demarcation", "epic": "J", "location": "site"},
-    {"id": "CMP-POWER-ENTRY", "name": "Service entrance, transformer interface and main protection", "epic": "D", "location": "site"},
-    {"id": "CMP-UPS", "name": "UPS and energy storage", "epic": "D", "location": "site"},
-    {"id": "CMP-STANDBY", "name": "Standby generation or alternate source", "epic": "D", "location": "site"},
-    {"id": "CMP-POWER-DIST", "name": "Distribution boards, busway and branch protection", "epic": "D", "location": "site"},
-    {"id": "CMP-RACK-PDU", "name": "Rack power distribution unit", "epic": "D", "location": "site"},
-    {"id": "CMP-AIR-COOLING", "name": "In-module air cooling and containment", "epic": "E", "location": "site"},
-    {"id": "CMP-CDU", "name": "Coolant distribution unit", "epic": "E", "location": "site"},
-    {"id": "CMP-HEAT-REJECT", "name": "Dry cooler, chiller or other final heat rejection", "epic": "E", "location": "site"},
-    {"id": "CMP-FACILITY-CTRL", "name": "Deterministic facility controller", "epic": "F", "location": "site"},
-    {"id": "CMP-SAFETY-TRIP", "name": "Hardwired protective trips, independent of controller and network", "epic": "M", "location": "site", "safety_independent": true},
-    {"id": "CMP-FIRE-PANEL", "name": "Listed fire detection and suppression panel", "epic": "M", "location": "site", "safety_independent": true},
-    {"id": "CMP-PROTECTIVE-DEVICE", "name": "Circuit breakers, relief valves and similar self-acting devices", "epic": "M", "location": "site", "safety_independent": true},
-    {"id": "CMP-TELEMETRY-GW", "name": "Telemetry gateway and meters", "epic": "B", "location": "site"},
-    {"id": "CMP-SITE-PLATFORM", "name": "Site-local control plane and system of record", "epic": "B", "location": "site"},
-    {"id": "CMP-FLEET", "name": "Central fleet service", "epic": "B", "location": "remote"},
-    {"id": "CMP-ADVISOR", "name": "Advisory automation, no command authority", "epic": "G", "location": "remote"}
-  ]
+ "schema_version": "1.0",
+ "rev": 2,
+ "status": "proposed",
+ "environments": [
+  {
+   "id": "ENV-EARTH-EDGE",
+   "name": "Compact edge enclosure on land"
+  },
+  {
+   "id": "ENV-EARTH-20",
+   "name": "20 ft ISO-derived enclosure on land"
+  },
+  {
+   "id": "ENV-EARTH-40",
+   "name": "40 ft high-cube ISO-derived enclosure on land"
+  },
+  {
+   "id": "ENV-EARTH-PB",
+   "name": "Purpose-built or widened enclosure on land"
+  },
+  {
+   "id": "ENV-SUBSEA",
+   "name": "Submerged vessel, research only"
+  },
+  {
+   "id": "ENV-ORBIT",
+   "name": "Spacecraft, research only"
+  }
+ ],
+ "components": [
+  {
+   "id": "CMP-SITE-WORKS",
+   "name": "Foundation, access, drainage and utilities up to the module",
+   "epic": "J",
+   "location": "site"
+  },
+  {
+   "id": "CMP-ENCLOSURE",
+   "name": "Module structure and weather envelope",
+   "epic": "C",
+   "location": "site"
+  },
+  {
+   "id": "CMP-RACK",
+   "name": "Equipment rack and restraint",
+   "epic": "C",
+   "location": "site"
+  },
+  {
+   "id": "CMP-SERVER",
+   "name": "CPU or accelerator server",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-STORAGE",
+   "name": "Local storage nodes",
+   "epic": "B",
+   "location": "site"
+  },
+  {
+   "id": "CMP-NETWORK",
+   "name": "Tenant and storage switching",
+   "epic": "B",
+   "location": "site"
+  },
+  {
+   "id": "CMP-MGMT-NET",
+   "name": "Separate management and OT switching",
+   "epic": "B",
+   "location": "site"
+  },
+  {
+   "id": "CMP-CARRIER-LINK",
+   "name": "WAN circuits and demarcation",
+   "epic": "J",
+   "location": "site"
+  },
+  {
+   "id": "CMP-POWER-ENTRY",
+   "name": "Service entrance, transformer interface and main protection",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-UPS",
+   "name": "UPS and energy storage",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-STANDBY",
+   "name": "Standby generation or alternate source",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-POWER-DIST",
+   "name": "Distribution boards, busway and branch protection",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-RACK-PDU",
+   "name": "Rack power distribution unit",
+   "epic": "D",
+   "location": "site"
+  },
+  {
+   "id": "CMP-AIR-COOLING",
+   "name": "In-module air cooling and containment",
+   "epic": "E",
+   "location": "site"
+  },
+  {
+   "id": "CMP-CDU",
+   "name": "Coolant distribution unit",
+   "epic": "E",
+   "location": "site"
+  },
+  {
+   "id": "CMP-HEAT-REJECT",
+   "name": "Dry cooler, chiller or other final heat rejection",
+   "epic": "E",
+   "location": "site"
+  },
+  {
+   "id": "CMP-FACILITY-CTRL",
+   "name": "Deterministic facility controller",
+   "epic": "F",
+   "location": "site"
+  },
+  {
+   "id": "CMP-FIRE-PANEL",
+   "name": "Listed fire detection and suppression panel",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-PROTECTIVE-DEVICE",
+   "name": "Circuit breakers and similar self-acting overcurrent devices",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-TELEMETRY-GW",
+   "name": "Telemetry gateway and meters",
+   "epic": "B",
+   "location": "site"
+  },
+  {
+   "id": "CMP-SITE-PLATFORM",
+   "name": "Site-local control plane and system of record",
+   "epic": "B",
+   "location": "site"
+  },
+  {
+   "id": "CMP-FLEET",
+   "name": "Central fleet service",
+   "epic": "B",
+   "location": "remote"
+  },
+  {
+   "id": "CMP-ADVISOR",
+   "name": "Advisory automation, no command authority",
+   "epic": "G",
+   "location": "remote"
+  },
+  {
+   "id": "CMP-EMERGENCY-SWITCH",
+   "name": "Hardwired emergency switching, divided by load",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-THERMAL-LIMITER",
+   "name": "Independent over-temperature limiter that removes IT load",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-BATTERY-TRIP",
+   "name": "Battery isolation path close to the cells",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-LEAK-TRIP",
+   "name": "Coolant leak and overpressure isolation",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-RELIEF-DEVICE",
+   "name": "Self-acting pressure relief",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-GAS-DETECT",
+   "name": "Gas detection and ventilation on its own supply",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-SOURCE-INTERLOCK",
+   "name": "Interlock against a second energy source",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-LOCAL-ALARM",
+   "name": "Local alarm for lost or stale safety readings",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  },
+  {
+   "id": "CMP-EGRESS",
+   "name": "Exit that needs no power or badge",
+   "epic": "M",
+   "location": "site",
+   "safety_independent": true
+  }
+ ]
 }

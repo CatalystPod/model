@@ -254,7 +254,11 @@ def check_architecture(components, interfaces):
         for env in port["environments"]:
             if env not in envs:
                 out.append(("error", "I002", port["id"], f"unknown environment {env}"))
+    owners = {}
     for act in interfaces["safety_actions"]:
+        first = owners.setdefault(act["local_owner"], act["id"])
+        if first != act["id"] and not act.get("shares_owner_because"):
+            out.append(("error", "I013", act["id"], f"shares {act['local_owner']} with {first} without a stated reason"))
         owner = known.get(act["local_owner"])
         if owner is None:
             out.append(("error", "I002", act["id"], f"unknown owner {act['local_owner']}"))

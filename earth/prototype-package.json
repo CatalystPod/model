@@ -146,21 +146,21 @@
   },
   {
    "id": "IF-SAFE-01",
-   "rev": 1,
+   "rev": 2,
    "owner_role": "functional safety engineer",
    "issue": 47,
    "state": "proposed"
   },
   {
    "id": "IF-SAFE-02",
-   "rev": 1,
+   "rev": 2,
    "owner_role": "functional safety engineer",
    "issue": 47,
    "state": "proposed"
   },
   {
    "id": "IF-SAFE-03",
-   "rev": 1,
+   "rev": 2,
    "owner_role": "fire protection engineer",
    "issue": 5,
    "state": "proposed"
@@ -174,16 +174,23 @@
   },
   {
    "id": "IF-SAFE-05",
-   "rev": 1,
+   "rev": 2,
    "owner_role": "functional safety engineer",
    "issue": 14,
    "state": "proposed"
   },
   {
    "id": "IF-SAFE-06",
-   "rev": 1,
+   "rev": 2,
    "owner_role": "thermal engineer",
    "issue": 30,
+   "state": "proposed"
+  },
+  {
+   "id": "IF-SAFE-07",
+   "rev": 1,
+   "owner_role": "functional safety engineer",
+   "issue": 47,
    "state": "proposed"
   }
  ],
@@ -319,7 +326,9 @@
   "Battery fire and gas: chemistry not selected (#5, #14)",
   "Loss of cooling: temperature rise not modelled (#5, #17)",
   "Lifting and transport: mass and centre of gravity unknown (#5, #28)",
-  "Lone working and unauthorized entry (#5, #8)"
+  "Lone working and unauthorized entry (#5, #8)",
+  "Suppression agent conflicts with battery gas (#5)",
+  "Leak isolation creates a loss-of-cooling demand (#5, #30)"
  ],
  "authorities": {
   "chief engineer": null,

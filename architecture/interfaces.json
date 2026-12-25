@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "rev": 1,
+ "rev": 2,
  "status": "proposed",
  "note": "A null in must_match is a value the owning issue has not yet supplied. It blocks substitution and release.",
  "interfaces": [
@@ -509,9 +509,9 @@
   },
   {
    "id": "IF-SAFE-01",
-   "rev": 1,
-   "name": "Trip to supply",
-   "provider": "CMP-SAFETY-TRIP",
+   "rev": 2,
+   "name": "Emergency switching to supply, by load group",
+   "provider": "CMP-EMERGENCY-SWITCH",
    "consumer": "CMP-POWER-DIST",
    "medium": "hardwired safety",
    "states": [
@@ -522,7 +522,7 @@
    "owner_role": "functional safety engineer",
    "issue": 47,
    "failure_response": "Fail to the assessed safe state",
-   "compatibility": "Independent of controller, gateway and network",
+   "compatibility": "Independent of controller, gateway and network. Gas ventilation, detection and required cooling stay on",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
@@ -535,9 +535,9 @@
   },
   {
    "id": "IF-SAFE-02",
-   "rev": 1,
-   "name": "Trip to coolant isolation",
-   "provider": "CMP-SAFETY-TRIP",
+   "rev": 2,
+   "name": "Leak trip to coolant isolation",
+   "provider": "CMP-LEAK-TRIP",
    "consumer": "CMP-CDU",
    "medium": "hardwired safety",
    "states": [
@@ -548,7 +548,7 @@
    "owner_role": "functional safety engineer",
    "issue": 47,
    "failure_response": "Fail to the assessed safe state",
-   "compatibility": "Independent of controller, gateway and network",
+   "compatibility": "Independent of controller, gateway and network. Heat load removed first by its own means; no section closed off without relief",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
@@ -561,10 +561,10 @@
   },
   {
    "id": "IF-SAFE-03",
-   "rev": 1,
+   "rev": 2,
    "name": "Fire panel to shutdown",
    "provider": "CMP-FIRE-PANEL",
-   "consumer": "CMP-SAFETY-TRIP",
+   "consumer": "CMP-EMERGENCY-SWITCH",
    "medium": "hardwired safety",
    "states": [
     "normal",
@@ -614,9 +614,9 @@
   },
   {
    "id": "IF-SAFE-05",
-   "rev": 1,
-   "name": "Trip to battery isolation",
-   "provider": "CMP-SAFETY-TRIP",
+   "rev": 2,
+   "name": "Battery trip to isolation",
+   "provider": "CMP-BATTERY-TRIP",
    "consumer": "CMP-UPS",
    "medium": "hardwired safety",
    "states": [
@@ -627,7 +627,7 @@
    "owner_role": "functional safety engineer",
    "issue": 14,
    "failure_response": "Fail to the assessed safe state",
-   "compatibility": "Independent of controller, gateway and network",
+   "compatibility": "Independent path near the cells. Cells stay energized; not fire protection",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
@@ -640,9 +640,9 @@
   },
   {
    "id": "IF-SAFE-06",
-   "rev": 1,
+   "rev": 2,
    "name": "Overpressure relief",
-   "provider": "CMP-PROTECTIVE-DEVICE",
+   "provider": "CMP-RELIEF-DEVICE",
    "consumer": "CMP-CDU",
    "medium": "self-acting",
    "states": [
@@ -663,6 +663,32 @@
    "must_match": {
     "setting_revision": null
    }
+  },
+  {
+   "id": "IF-SAFE-07",
+   "rev": 1,
+   "name": "Thermal limiter to IT supply",
+   "provider": "CMP-THERMAL-LIMITER",
+   "consumer": "CMP-POWER-DIST",
+   "medium": "hardwired safety",
+   "states": [
+    "healthy",
+    "tripped",
+    "under proof test"
+   ],
+   "owner_role": "functional safety engineer",
+   "issue": 47,
+   "failure_response": "Fail to the assessed safe state",
+   "compatibility": "Shares no sensor, logic, supply or final element with the leak trip or controller",
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "must_match": {
+    "signal": null
+   }
   }
  ],
  "safety_actions": [
@@ -682,7 +708,7 @@
   {
    "id": "SA-02",
    "action": "Remove supply on emergency stop or trip",
-   "local_owner": "CMP-SAFETY-TRIP",
+   "local_owner": "CMP-EMERGENCY-SWITCH",
    "manual_means": "Emergency stop at each exit",
    "needs_network": false,
    "needs_software_controller": false,
@@ -690,7 +716,8 @@
     5,
     47
    ],
-   "status": "proposed: awaiting hazard review in #5"
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Divided by load. It is switching, not isolation"
   },
   {
    "id": "SA-03",
@@ -703,12 +730,13 @@
     5,
     7
    ],
-   "status": "proposed: awaiting hazard review in #5"
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Open conflict between suppression agent and battery gas"
   },
   {
    "id": "SA-04",
    "action": "Isolate battery on thermal or gas fault",
-   "local_owner": "CMP-SAFETY-TRIP",
+   "local_owner": "CMP-BATTERY-TRIP",
    "manual_means": "Local battery disconnect",
    "needs_network": false,
    "needs_software_controller": false,
@@ -716,12 +744,13 @@
     5,
     14
    ],
-   "status": "proposed: awaiting hazard review in #5"
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Does not stop thermal runaway; no fire-protection credit"
   },
   {
    "id": "SA-05",
    "action": "Isolate coolant on leak or overpressure",
-   "local_owner": "CMP-SAFETY-TRIP",
+   "local_owner": "CMP-LEAK-TRIP",
    "manual_means": "Manual isolation valves",
    "needs_network": false,
    "needs_software_controller": false,
@@ -729,12 +758,13 @@
     5,
     30
    ],
-   "status": "proposed: awaiting hazard review in #5"
+   "status": "proposed: awaiting hazard review in #5",
+   "limit": "Creates demand for SA-07; must not trap pressure"
   },
   {
    "id": "SA-06",
    "action": "Relieve excess pressure",
-   "local_owner": "CMP-PROTECTIVE-DEVICE",
+   "local_owner": "CMP-RELIEF-DEVICE",
    "manual_means": "Manual vent under permit",
    "needs_network": false,
    "needs_software_controller": false,
@@ -747,13 +777,77 @@
   {
    "id": "SA-07",
    "action": "Remove heat load on loss of cooling",
-   "local_owner": "CMP-SAFETY-TRIP",
+   "local_owner": "CMP-THERMAL-LIMITER",
    "manual_means": "Manual rack disconnect",
    "needs_network": false,
    "needs_software_controller": false,
    "issues": [
     5,
     17
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-08",
+   "action": "Detect gas and start ventilation",
+   "local_owner": "CMP-GAS-DETECT",
+   "manual_means": "Manual ventilation start",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    14
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-09",
+   "action": "Lock off agent release while people are inside",
+   "local_owner": "CMP-FIRE-PANEL",
+   "manual_means": "Lock-off device at the entrance",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5
+   ],
+   "status": "proposed: awaiting hazard review in #5",
+   "shares_owner_because": "Lock-off inhibits the release function of the same fire panel"
+  },
+  {
+   "id": "SA-10",
+   "action": "Prevent connection of a second source",
+   "local_owner": "CMP-SOURCE-INTERLOCK",
+   "manual_means": "Lockable transfer point",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    13
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-11",
+   "action": "Allow exit without power or badge",
+   "local_owner": "CMP-EGRESS",
+   "manual_means": "Passive release hardware",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5
+   ],
+   "status": "proposed: awaiting hazard review in #5"
+  },
+  {
+   "id": "SA-12",
+   "action": "Raise a local alarm on lost or stale safety readings",
+   "local_owner": "CMP-LOCAL-ALARM",
+   "manual_means": "Local inspection round",
+   "needs_network": false,
+   "needs_software_controller": false,
+   "issues": [
+    5,
+    31
    ],
    "status": "proposed: awaiting hazard review in #5"
   }

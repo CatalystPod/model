@@ -92,6 +92,17 @@ At 50% utilization and the commercial tariff. The model assumes 245 USD per kW-m
 - 40 ft, 12 nodes: 423 USD per kW-month
 - Purpose-built, 12 nodes: 463 USD per kW-month
 
+## All-hours operations desk
+
+Owned cost at 50% utilization, commercial tariff, with the desk shared by one-module sites. The tables above leave the desk out.
+
+| Sites sharing the desk | Compact edge, 3 nodes | 20 ft, 6 nodes |
+|---|---|---|
+| 1 | 5.70 | 2.66 |
+| 5 | 2.38 | 1.33 |
+| 20 | 1.75 | 1.08 |
+| 100 | 1.58 | 1.01 |
+
 ## What moves the answer
 
 Owned minus managed for the compact edge module at 50% utilization, commercial tariff. Negative favours owned.

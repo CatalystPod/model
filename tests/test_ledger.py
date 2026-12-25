@@ -97,6 +97,11 @@ class Architecture(unittest.TestCase):
             changed["safety_actions"][4]["local_owner"] = owner
             self.assertIn("I010", {f[1] for f in ledger.check_architecture(self.components, changed)})
 
+    def test_shared_trip_is_rejected(self):
+        changed = copy.deepcopy(self.interfaces)
+        changed["safety_actions"][6]["local_owner"] = changed["safety_actions"][4]["local_owner"]
+        self.assertIn("I013", {f[1] for f in ledger.check_architecture(self.components, changed)})
+
     def test_wrong_coolant_connector_and_environment_fail(self):
         port = dict(next(i for i in self.interfaces["interfaces"] if i["id"] == "IF-FLUID-01"))
         port["must_match"] = {"coupling": "type-X", "fluid": "PG25", "max_pressure_kpa": 350}

@@ -86,6 +86,30 @@
    "issue": 1,
    "status": "open",
    "reentry_or_close": "Sources upgraded to read"
+  },
+  {
+   "id": "RSK-A-008",
+   "title": "Trip paths share a hidden part",
+   "cause_and_effect": "Separate names in the registry could still share a sensor, supply or route and fail together",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "REQ-A4-004 inspection of real drawings",
+   "owner_role": "functional safety",
+   "issue": 6,
+   "status": "open",
+   "reentry_or_close": "Independence review recorded"
+  },
+  {
+   "id": "RSK-A-009",
+   "title": "All-hours cover costs more than the module earns",
+   "cause_and_effect": "A desk of 10 to 13 people spread over few sites dominates owned cost",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Price a contract or use buyer staff before any pilot",
+   "owner_role": "operations",
+   "issue": 4,
+   "status": "open",
+   "reentry_or_close": "Quoted cover for the pilot site"
   }
  ]
 }

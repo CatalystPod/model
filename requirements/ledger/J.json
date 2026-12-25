@@ -137,9 +137,9 @@
    ],
    "hazards": [],
    "components": [
-    "CMP-SAFETY-TRIP",
     "CMP-AIR-COOLING",
-    "CMP-SERVER"
+    "CMP-SERVER",
+    "CMP-THERMAL-LIMITER"
    ],
    "environments": [
     "ENV-EARTH-EDGE"

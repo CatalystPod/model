@@ -136,6 +136,12 @@ def parity_colo_rate(config, utilization, tariff, v):
     return 100 * (owned - at[0]) / (at[1] - at[0])
 
 
+def desk_cost(config, utilization, tariff, v, sites):
+    """Owned unit cost when the all-hours desk is shared by this many one-module sites."""
+    staffed = {**v, "owned_fte": v["owned_fte"] + v["desk_fte"] / sites}
+    return unit_cost("owned", config, utilization, tariff, staffed)["usd_per_1000_jobs"]
+
+
 def workload_point(jobs_per_day, config, tariff, v):
     """Cost at a workload card's demand floor, given as accepted jobs per day."""
     cfg = DATA["configurations"][config]
@@ -151,7 +157,7 @@ def sensitivity(config, utilization, tariff):
             unit_cost("managed", config, utilization, tariff, v)["usd_per_1000_jobs"]
     rows = []
     for key, spec in DATA["values"].items():
-        if "low" in spec and "high" in spec:
+        if "low" in spec and "high" in spec and key != "desk_fte":
             low, high = gap(base_inputs(**{key: spec["low"]})), gap(base_inputs(**{key: spec["high"]}))
             rows.append({"input": key, "at_low": round(low, 3), "at_high": round(high, 3),
                          "sign_changes": (low <= 0) != (high <= 0)})
@@ -179,6 +185,9 @@ def results():
         c: round(parity_colo_rate(c, 0.5, tariffs["commercial"], v)) for c in DATA["configurations"]}
     out["workload_demand_floors_edge"] = {name: workload_point(n, "edge-3", tariffs["commercial"], v)
                                           for name, n in (("WL-01", 300000), ("WL-04", 1300000))}
+    out["owned_with_shared_desk_50pct"] = {
+        c: {str(n): round(desk_cost(c, 0.5, tariffs["commercial"], v, n), 2) for n in (1, 5, 20, 100)}
+        for c in ("edge-3", "20ft-6")}
     out["zero_demand"] = {alt: unit_cost(alt, "edge-3", 0.0, tariffs["commercial"], v)["status"] for alt in ALTERNATIVES}
     out["sensitivity_edge_50pct_commercial"] = sensitivity("edge-3", 0.5, tariffs["commercial"])
     upfront = cash_flows("owned", "edge-3", 0.5, tariffs["commercial"], v)[0]
@@ -207,6 +216,12 @@ def markdown(r):
               f"At 50% utilization and the commercial tariff. The model assumes {base_inputs()['colo_rate']} USD per kW-month.", ""]
     lines += [f"- {DATA['configurations'][c]['label']}: {x} USD per kW-month"
               for c, x in r["colocation_rate_at_parity_usd_kw_month"].items()] + [""]
+    lines += ["## All-hours operations desk", "",
+              "Owned cost at 50% utilization, commercial tariff, with the desk shared by one-module sites. "
+              "The tables above leave the desk out.", "", "| Sites sharing the desk | " +
+              " | ".join(DATA["configurations"][c]["label"] for c in r["owned_with_shared_desk_50pct"]) + " |", "|---|---|---|"]
+    lines += [f"| {n} | " + " | ".join(f"{x[n]:.2f}" for x in r["owned_with_shared_desk_50pct"].values()) + " |"
+              for n in ("1", "5", "20", "100")] + [""]
     lines += ["## What moves the answer", "",
               "Owned minus managed for the compact edge module at 50% utilization, commercial tariff. "
               "Negative favours owned.", "", "| Input | At low | At high | Changes the winner |", "|---|---|---|---|"]
