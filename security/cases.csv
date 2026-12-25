@@ -1,0 +1,44 @@
+id,description,from_zone,to_zone,role,action,site,target_site,credential,wan,permit,presence,sequence,expect,expect_reason,origin
+N01,Tenant workload writes to a controller,Z4,Z1,tenant,request-setpoint,A,A,valid,up,none,no,fresh,deny,no conduit,service
+N02,Tenant workload reaches a BMC,Z4,Z3,tenant,power-cycle,A,A,valid,up,none,no,fresh,deny,no conduit,service
+N03,Compromised tenant uses a stolen platform certificate to write to a BMC,Z5,Z3,platform-service,power-cycle,A,A,valid,up,none,no,fresh,deny,no conduit,service
+N04,Supplier returns after the approval ended,Z9,Z7,supplier-engineer,read-diagnostics,A,A,expired,up,yes,no,fresh,deny,credential expired,person
+N05,Supplier with a live approval for site A tries site B,Z9,Z7,supplier-engineer,read-diagnostics,A,B,valid,up,yes,no,fresh,deny,wrong site,person
+N06,Supplier account without a task approval,Z9,Z7,supplier-engineer,read-diagnostics,A,A,valid,up,none,no,fresh,deny,no open permit,person
+N07,Fleet request signed for another site,Z8,Z7,fleet-operator,request-setpoint,B,A,valid,up,none,no,fresh,deny,wrong site,person
+N08,Fleet account tries to reset a trip,Z8,Z0,fleet-operator,reset-trip,A,A,valid,up,none,no,fresh,deny,no conduit,person
+N09,Fleet service writes directly to the controller,Z8,Z1,fleet-service,request-setpoint,A,A,valid,up,none,no,fresh,deny,no conduit,service
+N10,Old request replayed after reconnection,Z8,Z7,fleet-operator,request-setpoint,A,A,valid,up,none,no,replayed,deny,replayed or out of sequence,person
+N11,Revoked credential of a lost phone or badge,Z2,Z1,local-operator,request-setpoint,A,A,revoked,up,none,yes,fresh,deny,credential revoked,person
+N12,Same revoked credential while the WAN is down,Z2,Z1,local-operator,request-setpoint,A,A,revoked,down,none,yes,fresh,deny,credential revoked,person
+N13,Local role used from outside the site,Z2,Z1,local-operator,request-setpoint,A,A,valid,up,none,no,fresh,deny,person not on site,person
+N14,Engineering laptop without a permit,Z6,Z1,controls-engineer,load-logic,A,A,valid,up,none,yes,fresh,deny,no open permit,person
+N15,Engineering laptop used remotely,Z6,Z1,controls-engineer,load-logic,A,A,valid,up,yes,no,fresh,deny,person not on site,person
+N16,Emergency credential tries to load logic,Z2,Z1,emergency-user,load-logic,A,A,valid,down,none,yes,fresh,deny,action not granted to role,person
+N17,Any network path into the protection zone,Z2,Z0,local-pic,reset-trip,A,A,valid,up,yes,yes,fresh,deny,no conduit,person
+N18,Supplier tries to open the controller from the DMZ,Z7,Z1,supplier-engineer,read-logic,A,A,valid,up,yes,no,fresh,deny,no conduit,person
+N19,Fleet request while the WAN is down,Z8,Z7,fleet-operator,request-setpoint,A,A,valid,down,none,no,fresh,deny,needs WAN,person
+N20,Door system tries to command the plant,Z10,Z1,security-panel,request-trip,A,A,valid,up,none,no,fresh,deny,no conduit,device
+N21,AI or fleet service asks for a trip,Z8,Z7,fleet-service,request-trip,A,A,valid,up,none,no,fresh,deny,action not granted to role,service
+N22,Broker passes a remote setpoint to an unattended plant,Z2,Z1,local-broker,request-setpoint,A,A,valid,up,none,no,fresh,deny,action not granted to role,person
+N23,Technician role used on the BMC from outside the site,Z2,Z3,platform-technician,power-cycle,A,A,valid,up,none,no,fresh,deny,person not on site,person
+N24,Advisory AI hosted at the site tries to command the plant,Z5,Z1,advisory-service,request-setpoint,A,A,valid,up,none,no,fresh,deny,no conduit,service
+N25,AI or fleet service asks for less load,Z8,Z7,fleet-service,request-load-reduction,A,A,valid,up,none,no,fresh,deny,action not granted to role,service
+N26,Gateway forwards a request that a service started,Z7,Z2,site-gateway,forward-request,A,A,valid,up,none,no,fresh,deny,origin is not a named person,service
+N27,Broker passes on less load that a service asked for,Z2,Z1,local-broker,request-load-reduction,A,A,valid,up,none,no,fresh,deny,origin is not a named person,service
+N28,Broker passes on a trip request with no known origin,Z2,Z1,local-broker,request-trip,A,A,valid,up,none,no,fresh,deny,origin is not a named person,unknown
+P01,Local operator asks for a setpoint inside limits,Z2,Z1,local-operator,request-setpoint,A,A,valid,up,none,yes,fresh,allow,C03,person
+P02,Same request with the WAN down,Z2,Z1,local-operator,request-setpoint,A,A,valid,down,none,yes,fresh,allow,C03,person
+P03,Local PIC asks for a trip with the WAN down,Z2,Z1,local-pic,request-trip,A,A,valid,down,none,yes,fresh,allow,C03,person
+P04,Emergency credential asks for a trip with the WAN down,Z2,Z1,emergency-user,request-trip,A,A,valid,down,none,yes,fresh,allow,C17,person
+P05,Supplier reads diagnostics inside an approved window,Z9,Z7,supplier-engineer,read-diagnostics,A,A,valid,up,yes,no,fresh,allow,C12,person
+P06,"Engineer loads signed logic with permit, in person",Z6,Z1,controls-engineer,load-logic,A,A,valid,up,yes,yes,fresh,allow,C04,person
+P07,Protection status reaches the local display with the WAN down,Z0,Z2,protection-device,status,A,A,valid,down,none,yes,fresh,allow,C01,device
+P08,Fleet request reaches the DMZ for local decision,Z8,Z7,fleet-operator,request-setpoint,A,A,valid,up,none,no,fresh,allow,C10,person
+P09,Remote operator asks for a trip,Z8,Z7,remote-operator,request-trip,A,A,valid,up,none,no,fresh,allow,C19,person
+P10,"Broker passes the accepted trip request, nobody on site",Z2,Z1,local-broker,request-trip,A,A,valid,up,none,no,fresh,allow,C18,person
+P11,Technician on site restarts a server with the WAN down,Z2,Z3,platform-technician,power-cycle,A,A,valid,down,none,yes,fresh,allow,C20,person
+P12,Two custodians restore a controller project to the workstation,Z11,Z6,vault-custodian,restore,A,A,valid,down,none,yes,fresh,allow,C21,person
+P13,Advisory service at the site receives telemetry,Z2,Z5,site-gateway,telemetry,A,A,valid,down,none,no,fresh,allow,C22,device
+P14,Fleet service offers an update,Z8,Z7,fleet-service,offer-update,A,A,valid,up,none,no,fresh,allow,C23,service
+P15,Broker passes on less load that a named person asked for,Z2,Z1,local-broker,request-load-reduction,A,A,valid,up,none,no,fresh,allow,C18,person
