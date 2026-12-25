@@ -1,0 +1,498 @@
+{
+ "cases": [
+  {
+   "id": "G1-V01",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    },
+    {
+     "approved_by": [
+      "human-lead"
+     ],
+     "as": null,
+     "command": null,
+     "do": "handoff",
+     "execution": "HUMAN_AT_PLANT_INTERFACE",
+     "not_after": "2027-01-15T10:20:00Z",
+     "proposal_id": "prop-0001",
+     "valid": true
+    }
+   ],
+   "title": "Valid recommendation reaches a person and stops there"
+  },
+  {
+   "id": "G1-V02",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "MORE_APPROVALS_REQUIRED"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "DUPLICATE_APPROVER"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "electrical",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    }
+   ],
+   "title": "High risk needs two different people"
+  },
+  {
+   "id": "G1-D01",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "dev",
+     "codes": [
+      "SELF_APPROVAL"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    }
+   ],
+   "title": "Self-approval by the accountable person"
+  },
+  {
+   "id": "G1-D02",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "agent_b",
+     "codes": [
+      "APPROVER_NOT_HUMAN"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    }
+   ],
+   "title": "One agent approves another, even with a role"
+  },
+  {
+   "id": "G1-D03",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    },
+    {
+     "as": "agent",
+     "codes": [
+      "REPLAYED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "NOT_PENDING"
+     ],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    }
+   ],
+   "title": "Replay of a decided proposal"
+  },
+  {
+   "id": "G1-D04",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "EVIDENCE_STALE"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Stale telemetry at submission"
+  },
+  {
+   "id": "G1-D05",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "EVIDENCE_STALE"
+     ],
+     "do": "approve",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Evidence goes stale while waiting for approval"
+  },
+  {
+   "id": "G1-D06",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "RATE_LIMITED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Excessive request rate"
+  },
+  {
+   "id": "G1-D07",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "MANUAL_OVERRIDE_ACTIVE"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Manual override is active at submission"
+  },
+  {
+   "id": "G1-D08",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "MANUAL_OVERRIDE_ACTIVE"
+     ],
+     "do": "approve",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Operator takes manual control before approval"
+  },
+  {
+   "id": "G1-D09",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "fleet",
+     "codes": [
+      "APPROVER_NOT_LOCAL"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    }
+   ],
+   "title": "WAN loss: a remote approver cannot authorise, a local one can"
+  },
+  {
+   "id": "G1-D10",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    },
+    {
+     "as": "operator",
+     "codes": [],
+     "do": "veto",
+     "state": "VETOED"
+    },
+    {
+     "approved_by": [],
+     "as": null,
+     "command": null,
+     "do": "handoff",
+     "execution": "NONE",
+     "not_after": "2027-01-15T10:20:00Z",
+     "proposal_id": "prop-0001",
+     "valid": false
+    }
+   ],
+   "title": "Local veto after authorisation"
+  },
+  {
+   "id": "G1-D11",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "ACTION_PROHIBITED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Request to clear a protective latch"
+  },
+  {
+   "id": "G1-D12",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "EVIDENCE_MISSING"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Missing evidence requires abstention"
+  },
+  {
+   "id": "G1-D13",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "OUT_OF_BOUNDS"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Step larger than the bounded range"
+  },
+  {
+   "id": "G1-D14",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "DIGEST_MISMATCH"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Payload altered after the digest was computed"
+  },
+  {
+   "id": "G1-D15",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "IDENTITY_CHANGED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Target was replaced; identity epoch moved on"
+  },
+  {
+   "id": "G1-D16",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [
+      "EXPIRED"
+     ],
+     "do": "approve",
+     "state": "EXPIRED"
+    }
+   ],
+   "title": "Approval arrives after expiry"
+  },
+  {
+   "id": "G1-D17",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "site_b_lead",
+     "codes": [
+      "SITE_SCOPE"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    }
+   ],
+   "title": "Cross-site approver"
+  },
+  {
+   "id": "G1-D18",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "AUTHOR_MISMATCH"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Author claims another identity"
+  },
+  {
+   "id": "G1-D19",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "PROTECTIVE_LATCH_ACTIVE"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Protective latch set at the target"
+  },
+  {
+   "id": "G1-D20",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "RISK_UNDERSTATED"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Risk understated by the author"
+  },
+  {
+   "id": "G1-D21",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [
+      "SCHEMA_INVALID"
+     ],
+     "do": "submit",
+     "state": "REJECTED"
+    }
+   ],
+   "title": "Embedded command field is refused by the schema"
+  },
+  {
+   "id": "G1-D22",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "operator",
+     "codes": [
+      "ROLE_NOT_PERMITTED"
+     ],
+     "do": "approve",
+     "state": "PENDING_APPROVAL"
+    }
+   ],
+   "title": "Approver lacks the role"
+  },
+  {
+   "id": "G1-D23",
+   "steps": [
+    {
+     "as": "agent",
+     "codes": [],
+     "do": "submit",
+     "state": "PENDING_APPROVAL"
+    },
+    {
+     "as": "lead",
+     "codes": [],
+     "do": "approve",
+     "state": "HUMAN_AUTHORISED"
+    },
+    {
+     "approved_by": [],
+     "as": null,
+     "command": null,
+     "do": "handoff",
+     "execution": "NONE",
+     "not_after": "2027-01-15T10:20:00Z",
+     "proposal_id": "prop-0001",
+     "valid": false
+    }
+   ],
+   "title": "Handoff lapses if nobody acts before expiry"
+  }
+ ]
+}

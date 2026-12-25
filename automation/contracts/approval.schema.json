@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.approval/1.0",
+  "title": "Human decision bound to one proposal digest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "proposal_id", "proposal_digest", "decision", "reason", "decided_at"],
+  "properties": {
+    "schema": {"const": "cp.approval/1.0"},
+    "proposal_id": {"type": "string"},
+    "proposal_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "decision": {"enum": ["APPROVE", "REJECT", "VETO"]},
+    "reason": {"type": "string", "minLength": 5},
+    "decided_at": {"type": "string"}
+  }
+}
