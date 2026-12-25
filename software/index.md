@@ -14,7 +14,7 @@ This folder specifies how a CatalystPod site keeps working when it is cut off fr
 | [B6](B6.md) | [#27](https://github.com/CatalystPod/model/issues/27) | What runs the platform, and how is it rebuilt? |
 | [B7](B7.md) | [#46](https://github.com/CatalystPod/model/issues/46) | Which failures take out more than one thing? |
 
-Shared rules are in [conventions.md](conventions.md). Sources are in [sources.md](sources.md). Automation is in [../automation/index.md](../automation/index.md).
+Shared rules are in [conventions.md](conventions.md). Agreement with other packages, including **different zone numbers**, is in [alignment.md](alignment.md). Sources are in [sources.md](sources.md). Automation is in [../automation/index.md](../automation/index.md).
 
 ## Architecture
 
@@ -37,7 +37,7 @@ flowchart TB
       WK[Compute and storage workloads]
     end
     subgraph Z4["Z4 Hardware management"]
-      BMC[BMC and out-of-band network]
+      BMC[BMCs and read-only collector]
     end
     subgraph Z2["Z2 OT supervisory"]
       GW[Read-only telemetry gateway]
@@ -54,10 +54,10 @@ flowchart TB
   FR --- FA
   SY --- INV
   PL -->|start and stop jobs| WK
-  INV -->|Redfish read, approved maintenance| BMC
+  BMC -->|inventory, pushed| INV
   PLC -->|status| GW
   PR -->|status contacts| GW
-  BMC -->|sensor reads| GW
+  BMC -->|health, pushed| INC
   GW -->|observations| INC
   GW -->|headroom| PL
   ADV -->|proposal| CON
@@ -94,7 +94,7 @@ The dashed line is a person walking to another interface. It is not a network pa
 
 ## Provisional assumptions
 
-Issues [#5](https://github.com/CatalystPod/model/issues/5), [#6](https://github.com/CatalystPod/model/issues/6), [#8](https://github.com/CatalystPod/model/issues/8), [#12](https://github.com/CatalystPod/model/issues/12), [#14](https://github.com/CatalystPod/model/issues/14), [#17](https://github.com/CatalystPod/model/issues/17) and [#20](https://github.com/CatalystPod/model/issues/20) had published no output on 2026-12-25. These assumptions stand in for them. If a reviewed output disagrees, the packages listed must change.
+Issues [#5](https://github.com/CatalystPod/model/issues/5), [#6](https://github.com/CatalystPod/model/issues/6), [#8](https://github.com/CatalystPod/model/issues/8), [#12](https://github.com/CatalystPod/model/issues/12), [#14](https://github.com/CatalystPod/model/issues/14), [#17](https://github.com/CatalystPod/model/issues/17) and [#20](https://github.com/CatalystPod/model/issues/20) had no published output on 2026-12-25. Unreviewed drafts of some are compared in [alignment.md](alignment.md). These assumptions stand in until reviewed outputs exist. If a reviewed output disagrees, the packages listed must change.
 
 | ID | Assumption | Waiting on | Affects |
 |---|---|---|---|
