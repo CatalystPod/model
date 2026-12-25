@@ -1,0 +1,670 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "verification",
+   "id": "VER-I4-001",
+   "rev": 1,
+   "title": "Trip works with network, controller and gateway removed",
+   "verifies": [
+    "REQ-M1-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-002",
+   "rev": 1,
+   "title": "Separation of trip and control",
+   "verifies": [
+    "REQ-M1-002@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-003",
+   "rev": 1,
+   "title": "Reset only at the equipment",
+   "verifies": [
+    "REQ-M1-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-004",
+   "rev": 1,
+   "title": "No remote close, reset or inhibit",
+   "verifies": [
+    "REQ-M1-004@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-005",
+   "rev": 1,
+   "title": "Command checks",
+   "verifies": [
+    "REQ-M1-005@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-006",
+   "rev": 1,
+   "title": "Isolation schedule matches the unit",
+   "verifies": [
+    "REQ-M1-006@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-007",
+   "rev": 1,
+   "title": "Loads trip or stay on as in the matrix",
+   "verifies": [
+    "REQ-M1-007@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-008",
+   "rev": 1,
+   "title": "Battery live parts labelled",
+   "verifies": [
+    "REQ-M1-008@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-009",
+   "rev": 1,
+   "title": "Battery arrangement equals the tested one",
+   "verifies": [
+    "REQ-M1-009@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-010",
+   "rev": 1,
+   "title": "Gas and agent strategy",
+   "verifies": [
+    "REQ-M1-010@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-011",
+   "rev": 1,
+   "title": "Exit without power",
+   "verifies": [
+    "REQ-M1-011@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-012",
+   "rev": 1,
+   "title": "Relief on every isolable section",
+   "verifies": [
+    "REQ-M1-012@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-013",
+   "rev": 1,
+   "title": "Loop strength and tightness",
+   "verifies": [
+    "REQ-M1-012@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-014",
+   "rev": 1,
+   "title": "Liquid path away from live parts",
+   "verifies": [
+    "REQ-M1-013@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-015",
+   "rev": 1,
+   "title": "Limiter acts before the thermal limit",
+   "verifies": [
+    "REQ-M1-014@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-016",
+   "rev": 1,
+   "title": "Stale or lost reading raises a local alarm",
+   "verifies": [
+    "REQ-M1-015@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-017",
+   "rev": 1,
+   "title": "Mass and centre of gravity",
+   "verifies": [
+    "REQ-M1-016@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-018",
+   "rev": 1,
+   "title": "Bypass control",
+   "verifies": [
+    "REQ-M1-017@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-019",
+   "rev": 1,
+   "title": "No powered robot in occupied space",
+   "verifies": [
+    "REQ-M1-018@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-020",
+   "rev": 1,
+   "title": "Substituted safeguard part",
+   "verifies": [
+    "REQ-M1-019@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-021",
+   "rev": 1,
+   "title": "Stored charge discharges as labelled",
+   "verifies": [
+    "REQ-M1-023@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-022",
+   "rev": 1,
+   "title": "Trip and local alarm after installation",
+   "verifies": [
+    "REQ-M1-001@1",
+    "REQ-M1-015@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-023",
+   "rev": 1,
+   "title": "Isolation including site sources",
+   "verifies": [
+    "REQ-M1-006@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-024",
+   "rev": 1,
+   "title": "Emergency switching with site loads",
+   "verifies": [
+    "REQ-M1-007@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-025",
+   "rev": 1,
+   "title": "Battery installation",
+   "verifies": [
+    "REQ-M1-008@1",
+    "REQ-M1-009@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-026",
+   "rev": 1,
+   "title": "Exit, alarm and fire interfaces",
+   "verifies": [
+    "REQ-M1-011@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-027",
+   "rev": 1,
+   "title": "Loop after transport and site connection",
+   "verifies": [
+    "REQ-M1-012@1",
+    "REQ-M1-022@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-028",
+   "rev": 1,
+   "title": "Loss of cooling with real heat rejection",
+   "verifies": [
+    "REQ-M1-014@1",
+    "REQ-M1-037@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-029",
+   "rev": 1,
+   "title": "Earthing and protection settings in every supply mode, before energisation",
+   "verifies": [
+    "REQ-M1-020@1",
+    "REQ-M1-036@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-030",
+   "rev": 1,
+   "title": "No class H hazard rests on alarm response alone",
+   "verifies": [
+    "REQ-M1-021@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-031",
+   "rev": 1,
+   "title": "Fluid and refrigerant release",
+   "verifies": [
+    "REQ-M1-022@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-032",
+   "rev": 1,
+   "title": "Busbar joints, protective bonds and insulation",
+   "verifies": [
+    "REQ-M1-020@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-033",
+   "rev": 1,
+   "title": "DC interruption ratings",
+   "verifies": [
+    "REQ-M1-024@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-034",
+   "rev": 1,
+   "title": "Fire detection and alarm without network",
+   "verifies": [
+    "REQ-M1-025@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-035",
+   "rev": 1,
+   "title": "Hot surfaces and liquid isolation",
+   "verifies": [
+    "REQ-M1-026@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-036",
+   "rev": 1,
+   "title": "Rack stability and anchorage",
+   "verifies": [
+    "REQ-M1-027@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-037",
+   "rev": 1,
+   "title": "Intrusion alarm without network",
+   "verifies": [
+    "REQ-M1-028@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-038",
+   "rev": 1,
+   "title": "Exhaust and fuel containment",
+   "verifies": [
+    "REQ-M1-029@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-039",
+   "rev": 1,
+   "title": "Access at height",
+   "verifies": [
+    "REQ-M1-030@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-040",
+   "rev": 1,
+   "title": "Site structural verification",
+   "verifies": [
+    "REQ-M1-031@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-041",
+   "rev": 1,
+   "title": "Agent lock-off and leaving warning",
+   "verifies": [
+    "REQ-M1-032@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-042",
+   "rev": 1,
+   "title": "Guards and automatic start",
+   "verifies": [
+    "REQ-M1-033@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-043",
+   "rev": 1,
+   "title": "DC insulation monitor, covers and string isolation",
+   "verifies": [
+    "REQ-M1-034@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  },
+  {
+   "type": "verification",
+   "id": "VER-I4-044",
+   "rev": 1,
+   "title": "Water exclusion of the finished enclosure",
+   "verifies": [
+    "REQ-M1-035@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "No unit exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 5 (AI agent)"
+  }
+ ]
+}

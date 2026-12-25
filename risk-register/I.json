@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "Consequence S1 to S4 as in safety/M1.md, or the kind of loss. Likelihood is unknown: no data exists.",
+ "risks": [
+  {
+   "id": "RSK-I-001",
+   "title": "Hidden dependency",
+   "cause_and_effect": "A substitution affects a part that nobody recorded as dependent",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Reviewer asks for missing links; depends_on records",
+   "owner_role": "configuration management",
+   "issue": 21,
+   "status": "open",
+   "reentry_or_close": "First real design reconciled"
+  },
+  {
+   "id": "RSK-I-002",
+   "title": "No confirmed enclosure",
+   "cause_and_effect": "No supplier evidence for high-density liquid cooling",
+   "likelihood": "unknown",
+   "consequence": "cost and schedule",
+   "treatment": "Broaden the search; compare own design",
+   "owner_role": "procurement",
+   "issue": 38,
+   "status": "open",
+   "reentry_or_close": "Source opened and quote held"
+  },
+  {
+   "id": "RSK-I-003",
+   "title": "Assumed station hours",
+   "cause_and_effect": "Real build time may break the line balance",
+   "likelihood": "unknown",
+   "consequence": "cost and schedule",
+   "treatment": "Measure on a mock-up",
+   "owner_role": "industrial engineering",
+   "issue": 39,
+   "status": "open",
+   "reentry_or_close": "Timed pilot build"
+  },
+  {
+   "id": "RSK-I-004",
+   "title": "Tests without limits",
+   "cause_and_effect": "28 of 38 factory checks have no approved limit or input",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Release rule blocks shipping",
+   "owner_role": "quality",
+   "issue": 49,
+   "status": "open",
+   "reentry_or_close": "Limits approved by discipline"
+  },
+  {
+   "id": "RSK-I-005",
+   "title": "Two configurations in use",
+   "cause_and_effect": "Draft inputs describe a 32.4 kW first module and 105 to 152 kW reference cases",
+   "likelihood": "unknown",
+   "consequence": "S4",
+   "treatment": "Do not mix them; no design basis until one is released",
+   "owner_role": "systems engineering",
+   "issue": 49,
+   "status": "open",
+   "reentry_or_close": "One released configuration"
+  }
+ ]
+}
