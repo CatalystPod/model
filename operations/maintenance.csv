@@ -1,0 +1,14 @@
+id,item,task,trigger,interval_source,qualified_role,energy_state,return_check
+PM-01,Independent limiter and trips,End-to-end proof test,Interval from the safety requirement; after any change,Functional safety engineer sets it,Functional safety technician,Controlled test mode,Trip recorded; bypass closed
+PM-02,Fire and gas detection,Function and transmission test,Local rule and maker's manual,Authority and contractor,Fire protection contractor,Normal,Alarm received; system reinstated
+PM-03,Breakers and relays,"Visual, mechanical and injection test","Maker's manual, duty and condition",Electrical protection engineer,Qualified electrical person,Isolated and locked,Settings match study
+PM-04,Busbar and cable joints,"Thermal survey under load, torque or resistance check when off","After transport, after first load, then by trend",Electrical maintenance lead,Qualified electrical person,Survey energised behind barriers; joint work isolated,Trend recorded
+PM-05,Battery,"Inspect, compare cell data, check separation",Maker's manual; alarm; heat event,Battery specialist,Battery specialist,Strings treated as live,No bypassed protection
+PM-06,Pumps,"Vibration, seal and changeover check",Condition trend and run hours,Mechanical maintenance lead,Mechanical technician,Isolated for work,Standby proved
+PM-07,Coolant,"Sample for inhibitor, contamination, freezing point",Fluid maker's advice; after top-up,Mechanical maintenance lead,Mechanical technician,Sampling point only,Result filed
+PM-08,Relief devices,Inspect or replace,Pressure rule at the site; maker's date,Pressure equipment engineer,Certified person,Section drained,"Relief path open with no valve able to isolate it; on a dual unit, one path always open"
+PM-09,Generator,Test run and fuel check,Maker's manual within permitted hours,Generator contractor and air permit,Generator contractor,Normal,Hours logged for the permit
+PM-10,Earthing and bonding,Continuity and visual,After every move; then by local rule,Electrical protection engineer,Qualified electrical person,Isolated where needed,Values compared with first record
+PM-11,Doors and exits,Release test without power,Site safety plan,Site safety lead,Trained person,Normal,Opens at first try
+PM-12,Sensors and instruments,Calibration,Drift history and accuracy need,Instrument owner,Calibration technician,Normal,As-found and as-left recorded
+PM-13,Backups and spares,Restore test; check shelf life and firmware,Recovery plan (CP-N3),Site operations lead,Platform and controls engineers,Isolated bench,Restore time recorded
