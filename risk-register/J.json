@@ -6,7 +6,7 @@
   {
    "id": "RSK-J-001",
    "title": "Wide module needs special transport",
-   "cause_and_effect": "A 3.2 m enclosure exceeds ordinary road width in many places",
+   "cause_and_effect": "About 3,624 mm outside exceeds the EU 2.60 m limit and needs a special load",
    "likelihood": "high",
    "consequence": "medium",
    "treatment": "Route survey; compare split or walk-up designs",
@@ -18,7 +18,7 @@
   {
    "id": "RSK-J-002",
    "title": "Heat rise after cooling loss is too fast",
-   "cause_and_effect": "Small air volume at about 36 kW",
+   "cause_and_effect": "Preliminary #17: about 30 s from 24 to 30 degC inlet for an air-cooled GPU module",
    "likelihood": "high",
    "consequence": "high",
    "treatment": "Independent temperature trip; transient model",

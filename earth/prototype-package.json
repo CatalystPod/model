@@ -224,19 +224,19 @@
    "margin": 0.2,
    "cases": {
     "normal shared": [
-     22.5,
+     27.5,
      60
     ],
     "maintenance one path out": [
-     45.0,
+     55.0,
      60
     ],
     "fault one path lost": [
-     45.0,
+     55.0,
      60
     ],
     "fault during maintenance": [
-     45.0,
+     55.0,
      0
     ]
    }
@@ -310,13 +310,13 @@
    }
   },
   {
-   "name": "Controller response to loss of cooling",
+   "name": "Independent removal of heat load after total cooling loss",
    "unit": "s",
    "margin": 0.5,
    "cases": {
     "fault": [
      null,
-     null
+     30
     ]
    }
   }

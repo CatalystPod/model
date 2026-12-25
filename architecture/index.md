@@ -18,8 +18,8 @@ Shared data: [`components.json`](components.json), [`interfaces.json`](interface
 | ID | Use | Status |
 |---|---|---|
 | `ENV-EARTH-EDGE` | Compact, up to 40 kW IT | Conditional study baseline |
-| `ENV-EARTH-20` | 20 ft ISO-derived | Vetoed for internal service at standard width |
-| `ENV-EARTH-40` | 40 ft ISO-derived | Vetoed for internal service at standard width |
+| `ENV-EARTH-20` | 20 ft ISO-derived | Possible shell for the compact module; rejected for six nodes |
+| `ENV-EARTH-40` | 40 ft ISO-derived | Conditional with racks across the module |
 | `ENV-EARTH-PB` | Purpose-built, wider | Study alternative |
 | `ENV-SUBSEA`, `ENV-ORBIT` | Research only | No parts carry over without requalification |
 

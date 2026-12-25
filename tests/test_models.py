@@ -120,7 +120,9 @@ class Gates(unittest.TestCase):
 
     def test_variants_and_roadmap(self):
         r = variants.results()["rack 1200 mm deep"]
-        self.assertTrue(r["20ft-6"]["vetoes"] and r["40ft-12"]["vetoes"])
-        self.assertFalse(r["edge-3"]["vetoes"] or r["pb-12"]["vetoes"])
+        self.assertTrue(r["20ft-6"]["longitudinal_vetoes"] and r["40ft-12"]["longitudinal_vetoes"])
+        self.assertFalse(r["edge-3"]["longitudinal_vetoes"] or r["pb-12"]["longitudinal_vetoes"])
+        self.assertIn("conditional", r["40ft-12"]["transverse_layout"])
+        self.assertIn("rejected", r["20ft-6"]["transverse_layout"])
         issues = roadmap.load()
         self.assertEqual(63, sum(map(len, roadmap.waves(issues))))

@@ -12,7 +12,7 @@ except ImportError:
     import model
 
 OUT = Path(__file__).with_name("expansion-results.json")
-PEAK_FACTOR = 1.39  # assumption: 30% cooling, 7% electrical loss, 2% auxiliaries on design IT load
+PEAK_FACTOR = 1.54  # preliminary #12: air-cooled GPU, rear door, Phoenix; Chicago is 1.46. Excludes battery recharge
 
 
 def modules_within_utility(limit_kw, design_it_kw):

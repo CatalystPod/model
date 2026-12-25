@@ -13,13 +13,16 @@ from economics import model  # noqa: E402
 
 NODE = {"kw": 10.2, "heat_kw": 38557 / 3412.14, "kg": 130.45, "depth_mm": 897, "cfm_per_kw": 157, "aux_kw": 0.6}
 RACK_KG = 127
-WITHDRAW_MM = 1200  # assumption: 897 mm chassis plus handling room
+WITHDRAW_MM = 1197  # preliminary #11: 897 mm chassis plus 300 mm handling, range 1,097 to 1,347
 REAR_MM = 600       # assumption
+# Preliminary #11: a second ISO layout with rows of two racks across the module beside a 1,032 mm passage.
+TRANSVERSE_RACKS = {"20ft-6": 2, "40ft-12": 8}
+TRANSVERSE_CONDITION = "transverse rows only: needs a side-shifting lift and an egress review"
 VARIANTS = {
-    "edge-3": {"name": "Compact edge, purpose-built width 3.2 m", "length": 4000, "width": 3000, "racks": 2, "payload": None},
+    "edge-3": {"name": "Compact edge, purpose-built width", "length": 4000, "width": 3424, "racks": 2, "payload": None},
     "20ft-6": {"name": "20 ft ISO", "length": 5867, "width": 2350, "racks": 3, "payload": None},
     "40ft-12": {"name": "40 ft high-cube ISO", "length": 12032, "width": 2352, "racks": 6, "payload": 26330},
-    "pb-12": {"name": "Purpose-built, 3.2 m wide, 12 nodes", "length": 11000, "width": 3000, "racks": 6, "payload": None},
+    "pb-12": {"name": "Purpose-built width, 12 nodes", "length": 11000, "width": 3424, "racks": 6, "payload": None},
 }
 COOLING_END_MM = 2000  # assumption: length kept for cooling, power and entry
 
@@ -48,14 +51,19 @@ def screen(key, rack_depth=1200, rack_width=800):
     upfront = model.cash_flows("owned", key, 0.5, tariff, v)[0]["total"]
     unit = model.unit_cost("owned", key, 0.5, tariff, v)["usd_per_1000_jobs"]
     colo = model.unit_cost("colocation", key, 0.5, tariff, v)["usd_per_1000_jobs"]
-    return {"name": s["name"], "nodes": n, "racks": s["racks"], "nodes_per_rack": math.ceil(n / s["racks"]),
+    transverse = None
+    if key in TRANSVERSE_RACKS:
+        per_rack = math.ceil(n / TRANSVERSE_RACKS[key])
+        transverse = (f"conditional, {TRANSVERSE_CONDITION}" if per_rack <= 2
+                      else f"rejected: {TRANSVERSE_RACKS[key]} rack positions would need {per_rack} nodes per rack")
+    return {"name": s["name"], "transverse_layout": transverse, "nodes": n, "racks": s["racks"], "nodes_per_rack": math.ceil(n / s["racks"]),
             "it_peak_kw": round(it_kw, 1), "heat_design_kw": round(n * (NODE["heat_kw"] + NODE["aux_kw"]), 1),
             "airflow_m3_s": round(n * NODE["kw"] * NODE["cfm_per_kw"] * 0.000471947, 2),
             "it_equipment_kg": round(equipment), "width_left_mm": width_left, "length_left_mm": length_left,
             "capacity_share_lost_with_one_node": round(1 / n, 3),
             "upfront_usd": round(upfront), "owned_usd_per_1000_jobs_50pct": round(unit, 2),
             "premium_over_colocation": round(unit / colo - 1, 3),
-            "vetoes": vetoes, "conditions": conditions}
+            "longitudinal_vetoes": vetoes, "conditions": conditions}
 
 
 def results():
