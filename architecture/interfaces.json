@@ -45,7 +45,7 @@
    "owner_role": "mechanical engineer",
    "issue": 29,
    "failure_response": "Do not transport or withdraw the rack",
-   "compatibility": "Rack width, depth, mass and restraint pattern fall within the released envelope",
+   "compatibility": "Rack width, depth, mass and restraint pattern fall within the released envelope. #11 proposes 600 mm width for the 20 ft high cube; unset until reviewed",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
