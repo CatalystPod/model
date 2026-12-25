@@ -1,0 +1,55 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "Engineering judgement: low, medium or high. Not a calculated probability.",
+ "risks": [
+  {
+   "id": "RSK-G-001",
+   "title": "Synthetic results quoted as performance",
+   "cause_and_effect": "Published figures come from made-up data and could be repeated as product claims.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Label every result SYNTHETIC. Require field data before any claim.",
+   "owner_role": "Product lead",
+   "issue": 34,
+   "status": "open",
+   "reentry_or_close": "Close when held-out field data exists."
+  },
+  {
+   "id": "RSK-G-002",
+   "title": "Shadow output treated as instruction",
+   "cause_and_effect": "An operator could act on a recommendation that was never approved.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Mark output SHADOW. Switch the service off if anyone acts on it.",
+   "owner_role": "Safety lead",
+   "issue": 54,
+   "status": "open",
+   "reentry_or_close": "Close after an operations trial."
+  },
+  {
+   "id": "RSK-G-003",
+   "title": "Approval becomes routine",
+   "cause_and_effect": "Many good proposals teach approvers to accept without reading.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Rate limits, visible uncertainty and approval-rate alerts.",
+   "owner_role": "Operations lead",
+   "issue": 19,
+   "status": "open",
+   "reentry_or_close": "Close after a human-factors trial."
+  },
+  {
+   "id": "RSK-G-004",
+   "title": "Agent host gains a plant route",
+   "cause_and_effect": "A later network change could give an agent host a path to controllers.",
+   "likelihood": "low",
+   "consequence": "high",
+   "treatment": "Network rule and credential custody under #8. Review each change.",
+   "owner_role": "OT security lead",
+   "issue": 19,
+   "status": "open",
+   "reentry_or_close": "Close when #8 is reviewed and tested."
+  }
+ ]
+}

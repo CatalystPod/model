@@ -17,11 +17,23 @@ The #8 draft numbers zones differently. **The same number means different things
 | Z6 | Z8, reached through Z7 | Fleet |
 | Not drawn | Z6, Z7, Z9, Z10, Z11 | Engineering workstation, DMZ, suppliers, physical security, offline vault |
 
+## Interfaces and records
+
+| Programme interface | Package |
+|---|---|
+| IF-DATA-01, IF-DATA-03 | [B7](B7.md) |
+| IF-DATA-04 | [B3](B3.md) |
+| IF-DATA-06 | [B1](B1.md) |
+| IF-DATA-07 | [G1](../automation/G1.md) |
+
+Requirements are in the [B](../requirements/ledger/B.json) and [G](../requirements/ledger/G.json) ledgers. Risks are in the [B](../risk-register/B.json) and [G](../risk-register/G.json) registers. A model result is recorded as analysis. Every test is still planned.
+
 ## Agreed
 
 - The site is the only writer of actual state, and it wins conflicts.
 - There is no command path from the fleet or an advisor. Protection needs no network and no general software.
 - Trips are reset only at the equipment.
+- Unexpired fleet intent may arrive late. The site refuses it if it is expired, stale, conflicting or for a replaced device, and accepts it only as desired state. Commands are never queued. (#6 draft, interface revision 2)
 - Local work continues for 24 hours without the WAN.
 
 ## Changed here to match
@@ -37,7 +49,7 @@ The #8 draft numbers zones differently. **The same number means different things
 
 | Topic | Here | Other draft | Needs |
 |---|---|---|---|
-| Fleet intent queued during a partition | Delivered late, then refused if expired, stale, conflicting or for a replaced device. Otherwise accepted as desired state. | #8 discards queued commands. #6 says desired state is never replayed. | #6 and #8 to say whether this covers intent that is not a command |
+| Interface IF-CTRL-01 | No path from the site platform to plant controllers | The #6 draft lists one, `SITE-PLATFORM > FACILITY-CTRL` | #6 to define it. **Nothing here implements it.** |
 | Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | A signature field and key custody. This is a gap in [B1](B1.md). |
 | Where approval happens | The G1 gate runs on the site platform and records agreement only | #8 has a local authorisation broker in Z2 | #8 to say whether one replaces the other |
 | Where advice runs | At the site or in the fleet | #8 places AI with the fleet | #8 to confirm whether site-hosted advice is allowed |

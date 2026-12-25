@@ -1,0 +1,91 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "Engineering judgement: low, medium or high. Not a calculated probability.",
+ "risks": [
+  {
+   "id": "RSK-B-001",
+   "title": "Unsigned fleet intent",
+   "cause_and_effect": "The fleet connection ends in a DMZ, so a compromised DMZ host could alter intent.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Add a signature checked inside the site. Do not use B1 across a DMZ before then.",
+   "owner_role": "OT security lead",
+   "issue": 9,
+   "status": "open",
+   "reentry_or_close": "Close when #8 sets the scheme and a test refuses unsigned intent."
+  },
+  {
+   "id": "RSK-B-002",
+   "title": "Compromised gateway",
+   "cause_and_effect": "One gateway feeds placement, incidents and proposals, so false readings mislead all three.",
+   "likelihood": "low",
+   "consequence": "high",
+   "treatment": "Protection stays independent. Compare with a second meter.",
+   "owner_role": "OT security lead",
+   "issue": 24,
+   "status": "open",
+   "reentry_or_close": "Close when #8 and #31 review the gateway boundary."
+  },
+  {
+   "id": "RSK-B-003",
+   "title": "Assumed rates and times",
+   "cause_and_effect": "Event rates, limits and step times are guesses, so storage, admission and restore figures may be wrong.",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Replace with values from #12, #41 and a rehearsal.",
+   "owner_role": "Platform lead",
+   "issue": 27,
+   "status": "open",
+   "reentry_or_close": "Close when each value has a reviewed source."
+  },
+  {
+   "id": "RSK-B-004",
+   "title": "Too few people for two-person rules",
+   "cause_and_effect": "Epoch changes, repair checks and high-risk approvals each need a second person.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Count all rules together in the staffing plan.",
+   "owner_role": "Operations lead",
+   "issue": 26,
+   "status": "open",
+   "reentry_or_close": "Close when #41 confirms coverage."
+  },
+  {
+   "id": "RSK-B-005",
+   "title": "Module over its limit in hot weather",
+   "cause_and_effect": "At 32.4 kW IT, the assumed cooling overhead takes a 40 kW module over its limit above about 29 Cel.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Run two nodes and keep the third as a spare until #12 and #17 give data.",
+   "owner_role": "Electrical lead",
+   "issue": 25,
+   "status": "open",
+   "reentry_or_close": "Close when a reviewed load schedule covers the design temperature."
+  },
+  {
+   "id": "RSK-B-006",
+   "title": "Three-node storage cannot heal",
+   "cause_and_effect": "With three replicas on three nodes, losing one leaves nowhere for the third copy.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Add a separate storage node or accept a stated repair time.",
+   "owner_role": "SRE lead",
+   "issue": 46,
+   "status": "open",
+   "reentry_or_close": "Close when the storage layout is chosen."
+  },
+  {
+   "id": "RSK-B-007",
+   "title": "Shared site database",
+   "cause_and_effect": "All site services use one database, so its failure stops them together.",
+   "likelihood": "low",
+   "consequence": "high",
+   "treatment": "Replica, offline backup and a restore rehearsal. Plant alarms stay on the plant interface.",
+   "owner_role": "SRE lead",
+   "issue": 27,
+   "status": "open",
+   "reentry_or_close": "Close after a timed restore."
+  }
+ ]
+}

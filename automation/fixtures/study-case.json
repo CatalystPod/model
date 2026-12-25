@@ -1,0 +1,12 @@
+{
+ "note": "Programme study case from the #3/#6 draft: three 8-GPU nodes, one in reserve, 32.4 kW IT peak, 40 kW module. Everything under 'assumed' is ours, was fixed before the first run and has no equipment data behind it.",
+ "given": {"nodes": 3, "reserve_nodes": 1, "it_peak_kw": 32.4, "module_kw": 40},
+ "assumed": {
+  "module_kw_is_total_including_cooling": true,
+  "node_kw": 10.2,
+  "contingency_share": 0.6,
+  "cooling_it_kw_at_20c": 36,
+  "cooling_derate_kw_per_c": 0.4,
+  "storage_replicas": 3
+ }
+}

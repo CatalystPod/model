@@ -126,6 +126,10 @@ Issues [#5](https://github.com/CatalystPod/model/issues/5), [#6](https://github.
 
 No endpoint writes to plant equipment.
 
+## Study case
+
+[study-case.md](study-case.md) repeats the placement and scheduling checks for the programme's 40 kW module.
+
 ## Running the checks
 
 Python 3.11 or later and `jsonschema` 4 are needed. No network access is used.

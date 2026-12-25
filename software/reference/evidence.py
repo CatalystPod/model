@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "software" / "reference"), str(ROOT / "automation" / "reference"), str(ROOT / "automation" / "tests")]
 
-from cpauto import diagnosis, scheduling  # noqa: E402
+from cpauto import diagnosis, scheduling, study  # noqa: E402
 from cpref import trace_b1, trace_b3, trace_b5, trace_b6, trace_b7  # noqa: E402
 from cpref.common import load  # noqa: E402
 from cpref.placement import decide  # noqa: E402
@@ -62,7 +62,7 @@ def g1():
 
 
 BUILDERS = {"B1": trace_b1.run, "B2": b2, "B3": trace_b3.run, "B4": b4, "B5": b5, "B6": trace_b6.run, "B7": trace_b7.run,
-            "G1": g1, "G2": diagnosis.run, "G3": scheduling.run}
+            "G1": g1, "G2": diagnosis.run, "G3": scheduling.run, "STUDY": study.run}
 
 
 def main(argv):
