@@ -1,0 +1,1338 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-F1-001",
+   "rev": 1,
+   "title": "Complete module record",
+   "statement": "The design shall give every item its envelope, mounting, software, failure mode, approval, evidence and service path.",
+   "rationale": "Avoid custom power or protection liability without a measured benefit.",
+   "sources": [
+    "ISSUE-18"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Items with a missing field",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "inspection"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F1-001",
+   "rev": 1,
+   "title": "Check of complete module record",
+   "verifies": [
+    "REQ-F1-001@1"
+   ],
+   "method": "inspection",
+   "evidence_kind": "record",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F1-002",
+   "rev": 1,
+   "title": "No custom protection",
+   "statement": "The design shall reject a custom item with a protective function and no qualification case.",
+   "rationale": "Avoid custom power or protection liability without a measured benefit.",
+   "sources": [
+    "ISSUE-18"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Custom protective items accepted without a qualification case",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F1-002",
+   "rev": 1,
+   "title": "Check of no custom protection",
+   "verifies": [
+    "REQ-F1-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F1-003",
+   "rev": 1,
+   "title": "Measured shortfall first",
+   "statement": "The design shall reject a custom item without a measured shortfall in the best bought part.",
+   "rationale": "Avoid custom power or protection liability without a measured benefit.",
+   "sources": [
+    "ISSUE-18"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Custom items accepted without a measured shortfall",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F1-003",
+   "rev": 1,
+   "title": "Check of measured shortfall first",
+   "verifies": [
+    "REQ-F1-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F1-004",
+   "rev": 1,
+   "title": "Break-even",
+   "statement": "The design shall compute break-even from one-off, yearly and unit costs.",
+   "rationale": "Avoid custom power or protection liability without a measured benefit.",
+   "sources": [
+    "ISSUE-18"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Relative difference from hand calculation",
+    "operator": "<=",
+    "threshold": 0.001,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F1-004",
+   "rev": 1,
+   "title": "Check of break-even",
+   "verifies": [
+    "REQ-F1-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F1-005",
+   "rev": 1,
+   "title": "Heat measurement need",
+   "statement": "The design shall achieve heat measurement within 2 % at 95 % confidence and a 5 K rise.",
+   "rationale": "Avoid custom power or protection liability without a measured benefit.",
+   "sources": [
+    "ISSUE-18"
+   ],
+   "source_class": "assumption",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F2-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Heat error at 95 % confidence",
+    "operator": "<=",
+    "threshold": 2,
+    "unit": "%",
+    "conditions": "Physical test, plan in the validation file"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F1-005",
+   "rev": 1,
+   "title": "Check of heat measurement need",
+   "verifies": [
+    "REQ-F1-005@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not defined",
+   "artifact": null,
+   "result": "planned",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F2-001",
+   "rev": 1,
+   "title": "Chain error budget",
+   "statement": "The design shall give each of three signal chains an error budget, sample time, calibration and stale rule.",
+   "rationale": "A wrong reading that looks right leads to wrong decisions.",
+   "sources": [
+    "ISSUE-31"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Instrumentation lead",
+   "issue": 31,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Chains with budget, sample time, calibration and stale rule",
+    "operator": ">=",
+    "threshold": 3,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F2-001",
+   "rev": 1,
+   "title": "Check of chain error budget",
+   "verifies": [
+    "REQ-F2-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F2-002",
+   "rev": 1,
+   "title": "Bad input gives no value",
+   "statement": "The design shall mark a reversed scale, missing sensor or bus timeout as bad, with no value and no command.",
+   "rationale": "A wrong reading that looks right leads to wrong decisions.",
+   "sources": [
+    "ISSUE-31"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Instrumentation lead",
+   "issue": 31,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Injected faults that yield a value or a command",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F2-002",
+   "rev": 1,
+   "title": "Check of bad input gives no value",
+   "verifies": [
+    "REQ-F2-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F2-003",
+   "rev": 1,
+   "title": "Peer disagreement",
+   "statement": "The design shall mark disagreement between peers as uncertain.",
+   "rationale": "A wrong reading that looks right leads to wrong decisions.",
+   "sources": [
+    "ISSUE-31"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Instrumentation lead",
+   "issue": 31,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Disagreements marked good",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F2-003",
+   "rev": 1,
+   "title": "Check of peer disagreement",
+   "verifies": [
+    "REQ-F2-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F2-004",
+   "rev": 1,
+   "title": "Stale limit",
+   "statement": "The design shall set the stale limit no shorter than the slowest healthy bus cycle.",
+   "rationale": "A wrong reading that looks right leads to wrong decisions.",
+   "sources": [
+    "ISSUE-31"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Instrumentation lead",
+   "issue": 31,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Stale limit divided by healthy bus cycle",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F2-004",
+   "rev": 1,
+   "title": "Check of stale limit",
+   "verifies": [
+    "REQ-F2-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F2-005",
+   "rev": 1,
+   "title": "Heat error formula",
+   "statement": "The design shall keep first-order heat error within the brute-force corner result.",
+   "rationale": "A wrong reading that looks right leads to wrong decisions.",
+   "sources": [
+    "ISSUE-31"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Instrumentation lead",
+   "issue": 31,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F2-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW",
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Difference from corner search",
+    "operator": "<=",
+    "threshold": 0.0005,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F2-005",
+   "rev": 1,
+   "title": "Check of heat error formula",
+   "verifies": [
+    "REQ-F2-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-001",
+   "rev": 1,
+   "title": "Power loss",
+   "statement": "The design shall stay bootable, on an image allowed to run, after power loss at any persistent write.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Cut cases that end unbootable or on a forbidden image",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-001",
+   "rev": 1,
+   "title": "Check of power loss",
+   "verifies": [
+    "REQ-F3-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-002",
+   "rev": 1,
+   "title": "Refuse bad updates",
+   "statement": "The design shall refuse a wrong target, bad signature, unknown or revoked key, corrupt image, old counter or missing dependency, and change nothing.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Bad inputs that change device state",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-002",
+   "rev": 1,
+   "title": "Check of refuse bad updates",
+   "verifies": [
+    "REQ-F3-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-003",
+   "rev": 1,
+   "title": "Revert",
+   "statement": "The design shall revert after three failed starts and never return to an image that failed trial.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Repeated failures that do not revert, or revert to a failed image",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-003",
+   "rev": 1,
+   "title": "Check of revert",
+   "verifies": [
+    "REQ-F3-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-004",
+   "rev": 1,
+   "title": "Recovery",
+   "statement": "The design shall let recovery accept only an authorised, compatible image.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Unauthorised or incompatible images accepted in recovery",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-004",
+   "rev": 1,
+   "title": "Check of recovery",
+   "verifies": [
+    "REQ-F3-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-005",
+   "rev": 1,
+   "title": "Offline audit",
+   "statement": "The design shall send offline audit entries once, and detect gaps and changes.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Gaps or changes accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-005",
+   "rev": 1,
+   "title": "Check of offline audit",
+   "verifies": [
+    "REQ-F3-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F3-006",
+   "rev": 1,
+   "title": "Seeded faults, firmware",
+   "statement": "The design shall have checks able to find a wrong design.",
+   "rationale": "A failed update must not cost a site visit or run untrusted code.",
+   "sources": [
+    "ISSUE-32"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F3-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-TELEMETRY-GW"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Planted faults found",
+    "operator": ">=",
+    "threshold": 3,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F3-006",
+   "rev": 1,
+   "title": "Check of seeded faults, firmware",
+   "verifies": [
+    "REQ-F3-006@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F4-001",
+   "rev": 1,
+   "title": "Retest after rework",
+   "statement": "The design shall block a board until every step has passed after its last rework.",
+   "rationale": "Escaped boards and copied identities undermine every later check.",
+   "sources": [
+    "ISSUE-33"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Quality lead",
+   "issue": 33,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Boards released without repeat tests",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F4-001",
+   "rev": 1,
+   "title": "Check of retest after rework",
+   "verifies": [
+    "REQ-F4-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F4-002",
+   "rev": 1,
+   "title": "Release blocks",
+   "statement": "The design shall block on a bad sensor reading, expired fixture calibration or duplicate serial.",
+   "rationale": "Escaped boards and copied identities undermine every later check.",
+   "sources": [
+    "ISSUE-33"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Quality lead",
+   "issue": 33,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F4-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Blocking faults that allow release",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F4-002",
+   "rev": 1,
+   "title": "Check of release blocks",
+   "verifies": [
+    "REQ-F4-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F4-003",
+   "rev": 1,
+   "title": "Fixture can decide",
+   "statement": "The design shall refuse to use a fixture whose uncertainty cannot decide the limit.",
+   "rationale": "Escaped boards and copied identities undermine every later check.",
+   "sources": [
+    "ISSUE-33"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Quality lead",
+   "issue": 33,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Undecidable limits accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F4-003",
+   "rev": 1,
+   "title": "Check of fixture can decide",
+   "verifies": [
+    "REQ-F4-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F4-004",
+   "rev": 1,
+   "title": "Compatible firmware",
+   "statement": "The design shall release only firmware the graph lists as compatible with the board revision.",
+   "rationale": "Escaped boards and copied identities undermine every later check.",
+   "sources": [
+    "ISSUE-33"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Quality lead",
+   "issue": 33,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-002@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Released boards with firmware not listed for their revision",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F4-004",
+   "rev": 1,
+   "title": "Check of compatible firmware",
+   "verifies": [
+    "REQ-F4-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-001",
+   "rev": 1,
+   "title": "State table rules",
+   "statement": "The design shall have no reachable state that breaks a safety rule of the table.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Rule violations in reachable states",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-001",
+   "rev": 1,
+   "title": "Check of state table rules",
+   "verifies": [
+    "REQ-F5-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-002",
+   "rev": 1,
+   "title": "Latch authority",
+   "statement": "The design shall refuse a latch reset from cloud, AI agent, twin or the controller, or while the cause remains.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [
+    "REQ-F5-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Latches cleared remotely or while the cause remains",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-002",
+   "rev": 1,
+   "title": "Check of latch authority",
+   "verifies": [
+    "REQ-F5-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-003",
+   "rev": 1,
+   "title": "Required cases",
+   "statement": "The design shall handle conflicting sensors, watchdog, restart, lost communications and a latched trip.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [
+    "REQ-F5-001@1",
+    "REQ-F2-002@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Required cases with a wrong end state",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-003",
+   "rev": 1,
+   "title": "Check of required cases",
+   "verifies": [
+    "REQ-F5-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-004",
+   "rev": 1,
+   "title": "Approved requests",
+   "statement": "The design shall accept an approved request only within local limits and state.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [
+    "REQ-F5-002@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Invalid requests accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-004",
+   "rev": 1,
+   "title": "Check of approved requests",
+   "verifies": [
+    "REQ-F5-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-005",
+   "rev": 1,
+   "title": "Seeded faults, control",
+   "statement": "The design shall have checks able to find a wrong table.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-F5-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Planted faults found",
+    "operator": ">=",
+    "threshold": 6,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-005",
+   "rev": 1,
+   "title": "Check of seeded faults, control",
+   "verifies": [
+    "REQ-F5-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Synthetic fixtures; see validation file",
+   "artifact": "validation/F5.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-F5-006",
+   "rev": 1,
+   "title": "Trip response",
+   "statement": "The design shall trip on loss of cooling within the time to harm.",
+   "rationale": "Protection must keep working when software and people are absent.",
+   "sources": [
+    "ISSUE-47"
+   ],
+   "source_class": "assumption",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "held",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-FACILITY-CTRL"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Time from loss of cooling to trip",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "s",
+    "conditions": "Physical test, plan in the validation file"
+   },
+   "method": "test",
+   "hold_reason": "The limit needs the hazard analysis (issue 5) and a reviewed thermal transient (issue 17)."
+  },
+  {
+   "type": "verification",
+   "id": "VER-F5-006",
+   "rev": 1,
+   "title": "Check of trip response",
+   "verifies": [
+    "REQ-F5-006@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not defined",
+   "artifact": null,
+   "result": "planned",
+   "author": "Claude Code session 4 (AI agent)"
+  }
+ ]
+}

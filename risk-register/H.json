@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "low, medium or high for likelihood and consequence; the author's judgement, not measured",
+ "risks": [
+  {
+   "id": "RSK-H-001",
+   "title": "Late or wrong records",
+   "cause_and_effect": "People record a swap late, so the graph is wrong for a time.",
+   "likelihood": "high",
+   "consequence": "medium",
+   "treatment": "Known-at queries show it; design scan-to-install",
+   "owner_role": "Operations lead",
+   "issue": 20,
+   "status": "open",
+   "reentry_or_close": "Close when a physical audit matches the graph after a month"
+  },
+  {
+   "id": "RSK-H-002",
+   "title": "Simulation quoted as performance",
+   "cause_and_effect": "A simulated number is copied without its label and drives a decision.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Labels in data; reviewers check documents",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "open",
+   "reentry_or_close": "Close per result, when it is physically correlated"
+  },
+  {
+   "id": "RSK-H-003",
+   "title": "Flipped board axis",
+   "cause_and_effect": "KiCad and STEP use opposite y directions; an unconverted board misses its holes.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Run the interchange check on every transfer",
+   "owner_role": "Mechanical design lead",
+   "issue": 35,
+   "status": "open",
+   "reentry_or_close": "Close when the check runs in continuous integration"
+  },
+  {
+   "id": "RSK-H-004",
+   "title": "Battery energy overstated at high power",
+   "cause_and_effect": "S2 uses fixed energy; a cell model shows less at high power.",
+   "likelihood": "high",
+   "consequence": "high",
+   "treatment": "Use the vendor constant-power table",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "open",
+   "reentry_or_close": "Close when S2 uses reviewed battery data"
+  },
+  {
+   "id": "RSK-H-005",
+   "title": "Sources seen only as excerpts",
+   "cause_and_effect": "A quoted fact may be wrong or out of date.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Reviewer opens each page marked S",
+   "owner_role": "Systems engineering lead",
+   "issue": 35,
+   "status": "open",
+   "reentry_or_close": "Close when every S source is R or removed"
+  }
+ ]
+}
