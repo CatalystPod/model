@@ -1,0 +1,199 @@
+{
+ "breaches_at_9h": [
+  [
+   "inc-0001",
+   "RESOLVE"
+  ],
+  [
+   "inc-0002",
+   "RESOLVE"
+  ],
+  [
+   "inc-0003",
+   "ACKNOWLEDGE"
+  ],
+  [
+   "inc-0004",
+   "ACKNOWLEDGE"
+  ]
+ ],
+ "final_state": "OPEN",
+ "incidents_from_expired_suppression": [
+  "inc-0004"
+ ],
+ "opened_by_burst": [
+  [
+   "inc-0001",
+   "cooling.low_flow",
+   100
+  ],
+  [
+   "inc-0002",
+   "power.phase_loss",
+   1
+  ]
+ ],
+ "reopen_count": 2,
+ "scenario": "synthetic pump fault with a second independent fault",
+ "sla": {
+  "acknowledge_by": "2027-01-15T00:15:00Z",
+  "resolve_by": "2027-01-15T08:00:00Z"
+ },
+ "state_after_failed_verification": "OPEN",
+ "steps": [
+  [
+   "acknowledge",
+   "ACKNOWLEDGED"
+  ],
+  [
+   "close_after_acknowledge",
+   "NOT_RESOLVED"
+  ],
+  [
+   "handover_offer",
+   "OFFERED"
+  ],
+  [
+   "owner_before_accept",
+   "op-day"
+  ],
+  [
+   "handover_accept",
+   "ACCEPTED"
+  ],
+  [
+   "access_self_approval",
+   "APPROVER_NOT_ELIGIBLE"
+  ],
+  [
+   "access_without_permit",
+   "PERMIT_REQUIRED"
+  ],
+  [
+   "access_approved",
+   "ACCESS_APPROVED"
+  ],
+  [
+   "suppress_protection",
+   "CLASS_NEVER_SUPPRESSED"
+  ],
+  [
+   "suppress_everything",
+   "SCOPE_TOO_WIDE"
+  ],
+  [
+   "suppress_scoped",
+   "SUPPRESSED"
+  ],
+  [
+   "start_work",
+   "IN_PROGRESS"
+  ],
+  [
+   "suppressed_alarm_incident",
+   null
+  ],
+  [
+   "unscoped_asset_incident",
+   "inc-0003"
+  ],
+  [
+   "finish_without_evidence",
+   "EVIDENCE_REQUIRED"
+  ],
+  [
+   "finish",
+   "WORK_DONE"
+  ],
+  [
+   "verify_by_performer",
+   "VERIFIER_NOT_INDEPENDENT"
+  ],
+  [
+   "verify_while_active",
+   "CONDITION_NOT_CLEAR"
+  ],
+  [
+   "verify_while_signal_lost",
+   "CONDITION_NOT_CLEAR"
+  ],
+  [
+   "verify_failed",
+   "VERIFICATION_FAILED"
+  ],
+  [
+   "access_again",
+   "ACCESS_APPROVED"
+  ],
+  [
+   "restart_work",
+   "IN_PROGRESS"
+  ],
+  [
+   "finish_again",
+   "WORK_DONE"
+  ],
+  [
+   "verify_passed",
+   "VERIFIED"
+  ]
+ ],
+ "suppressed_records": 1,
+ "timeline": [
+  {
+   "actor": "system",
+   "at": "2027-01-15T00:00:00Z",
+   "event": "OPENED"
+  },
+  {
+   "actor": "op-day",
+   "at": "2027-01-15T00:05:00Z",
+   "event": "ACKNOWLEDGED"
+  },
+  {
+   "actor": "op-day",
+   "at": "2027-01-15T00:30:00Z",
+   "event": "HANDOVER_OFFERED op-night"
+  },
+  {
+   "actor": "op-night",
+   "at": "2027-01-15T00:35:00Z",
+   "event": "HANDOVER_ACCEPTED"
+  },
+  {
+   "actor": "tech-1",
+   "at": "2027-01-15T00:45:00Z",
+   "event": "WORK_STARTED wo-0001"
+  },
+  {
+   "actor": "tech-1",
+   "at": "2027-01-15T01:41:00Z",
+   "event": "WORK_DONE wo-0001"
+  },
+  {
+   "actor": "lead",
+   "at": "2027-01-15T01:50:00Z",
+   "event": "REOPENED VERIFICATION_FAILED wo-0001"
+  },
+  {
+   "actor": "tech-2",
+   "at": "2027-01-15T02:55:00Z",
+   "event": "WORK_STARTED wo-0001"
+  },
+  {
+   "actor": "tech-2",
+   "at": "2027-01-15T03:20:00Z",
+   "event": "WORK_DONE wo-0001"
+  },
+  {
+   "actor": "lead",
+   "at": "2027-01-15T03:30:00Z",
+   "event": "VERIFIED wo-0001"
+  },
+  {
+   "actor": "system",
+   "at": "2027-01-15T03:40:00Z",
+   "event": "REOPENED CONDITION_RETURNED"
+  }
+ ]
+}

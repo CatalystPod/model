@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cp.incident/1.0",
+  "title": "Incident record. Returned by POST /incidents and GET /incidents/{id}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "incident_id", "site_id", "asset_id", "identity_epoch", "fault_class", "dedup_key", "severity", "state", "opened_at", "condition",
+               "occurrences", "last_seen", "owner", "sla", "reopen_count", "timeline"],
+  "properties": {
+    "schema": {"const": "cp.incident/1.0"},
+    "incident_id": {"type": "string"},
+    "site_id": {"type": "string"},
+    "asset_id": {"type": "string"},
+    "identity_epoch": {"type": "integer", "minimum": 1},
+    "fault_class": {"type": "string"},
+    "dedup_key": {"type": "string"},
+    "severity": {"enum": ["SEV1", "SEV2", "SEV3", "SEV4"]},
+    "state": {"enum": ["OPEN", "ACKNOWLEDGED", "IN_PROGRESS", "AWAITING_VERIFICATION", "RESOLVED", "CLOSED"]},
+    "condition": {"enum": ["ACTIVE", "CLEAR", "UNKNOWN"]},
+    "opened_at": {"type": "string"},
+    "occurrences": {"type": "integer", "minimum": 1},
+    "last_seen": {"type": "string"},
+    "owner": {"type": ["string", "null"]},
+    "pending_owner": {"type": ["string", "null"]},
+    "sla": {"type": "object", "required": ["acknowledge_by", "resolve_by"], "properties": {"acknowledge_by": {"type": "string"}, "resolve_by": {"type": "string"}}},
+    "reopen_count": {"type": "integer", "minimum": 0},
+    "timeline": {"type": "array", "items": {"type": "object", "required": ["at", "actor", "event"]}}
+  }
+}
