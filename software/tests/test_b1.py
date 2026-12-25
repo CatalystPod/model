@@ -97,6 +97,15 @@ class Rules(unittest.TestCase):
         r.set_clock(True)
         self.assertEqual(send(r, intent(1), now=LATER)["results"][0]["disposition"], "EXPIRED")
 
+    def test_old_intent_after_restore_needs_new_approval(self):
+        r = site()
+        r.mark_restored("2027-01-15T02:00:00Z")
+        now = "2027-01-15T03:00:00Z"
+        self.assertEqual(send(r, intent(1), now=now)["results"][0]["disposition"], "REAPPROVAL_REQUIRED")
+        fresh = make_message("site-a", "fleet.intent", 1, 2, "2027-01-15T02:30:00Z", "intent.desired_state",
+                             {"object": "o", "base_rev": 0, "rev": 1, "not_after": LATER, "spec": {}})
+        self.assertEqual(send(r, fresh, now=now)["results"][0]["disposition"], "ACCEPTED")
+
     def test_frozen_object_until_person_resolves(self):
         r = site()
         r.local_change("o", {"local": True})

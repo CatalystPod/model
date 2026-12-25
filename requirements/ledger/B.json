@@ -150,6 +150,43 @@
    "method": "test"
   },
   {
+   "type": "requirement",
+   "id": "REQ-B1-005",
+   "rev": 1,
+   "title": "Old intent after a restore",
+   "statement": "The site shall refuse intent written before its last restore until it is approved again.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-9"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "SRE lead",
+   "issue": 9,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-FLEET"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "old intents accepted after a restore",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "Site restored from backup"
+   },
+   "method": "test"
+  },
+  {
    "type": "verification",
    "id": "VER-B1-001",
    "rev": 1,
@@ -250,6 +287,36 @@
    "method": "test",
    "evidence_kind": "none",
    "configuration": "No signature scheme yet",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-008",
+   "rev": 1,
+   "title": "Old intent after a restore: offline model",
+   "verifies": [
+    "REQ-B1-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B1.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B1-009",
+   "rev": 1,
+   "title": "Old intent after a restore: test",
+   "verifies": [
+    "REQ-B1-005@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
    "artifact": null,
    "result": "planned",
    "author": "Session 2"
@@ -794,6 +861,80 @@
    "method": "test"
   },
   {
+   "type": "requirement",
+   "id": "REQ-B5-003",
+   "rev": 1,
+   "title": "Life-safety alarm class",
+   "statement": "The incident service shall give fire, gas, agent, refrigerant and carbon monoxide alarms the highest severity, whatever the sender states.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Safety lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM",
+    "CMP-LOCAL-ALARM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "life-safety alarms below SEV0",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "All senders"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-B5-004",
+   "rev": 1,
+   "title": "Silent site is attended",
+   "statement": "The fleet service shall call for attendance in person when every contact path to a site is lost.",
+   "rationale": "Working position. It needs a decision or outside input.",
+   "sources": [
+    "ISSUE-26"
+   ],
+   "source_class": "assumption",
+   "author": "Session 2",
+   "owner_role": "Operations lead",
+   "issue": 26,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-FLEET",
+    "CMP-CARRIER-LINK"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "silent sites without a SEV1",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "count",
+    "conditions": "WAN and independent path both past the limit"
+   },
+   "method": "test"
+  },
+  {
    "type": "verification",
    "id": "VER-B5-001",
    "rev": 1,
@@ -834,6 +975,66 @@
    "method": "test",
    "evidence_kind": "none",
    "configuration": "Threshold not set",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-004",
+   "rev": 1,
+   "title": "Life-safety alarm class: offline model",
+   "verifies": [
+    "REQ-B5-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B5.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-005",
+   "rev": 1,
+   "title": "Life-safety alarm class: test",
+   "verifies": [
+    "REQ-B5-003@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
+   "artifact": null,
+   "result": "planned",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-006",
+   "rev": 1,
+   "title": "Silent site is attended: offline model",
+   "verifies": [
+    "REQ-B5-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Reference model on synthetic cases",
+   "artifact": "validation/evidence/B5.json",
+   "result": "pass",
+   "author": "Session 2"
+  },
+  {
+   "type": "verification",
+   "id": "VER-B5-007",
+   "rev": 1,
+   "title": "Silent site is attended: test",
+   "verifies": [
+    "REQ-B5-004@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not built",
    "artifact": null,
    "result": "planned",
    "author": "Session 2"

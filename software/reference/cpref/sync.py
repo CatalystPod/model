@@ -104,6 +104,10 @@ class Receiver:
     def set_clock(self, trusted):
         self.db.execute("UPDATE meta SET v=? WHERE k='clock'", (int(trusted),))
 
+    def mark_restored(self, at):
+        """After a restore the site may have lost refusals and local changes, so older intent needs a new approval."""
+        self.db.execute("INSERT OR REPLACE INTO meta VALUES('restored_at', ?)", (at,))
+
     def register_asset(self, asset_id, identity_epoch):
         self.db.execute("INSERT OR REPLACE INTO asset VALUES(?,?)", (asset_id, identity_epoch))
 
@@ -218,6 +222,9 @@ class Receiver:
             return "HOLD_CLOCK_UNTRUSTED"
         if ts(now) >= ts(body["not_after"]):
             return "EXPIRED"
+        restored = self.db.execute("SELECT v FROM meta WHERE k='restored_at'").fetchone()
+        if restored and ts(m["event_time"]) <= ts(restored[0]):
+            return "REAPPROVAL_REQUIRED"
         if "asset_id" in body:
             held = self.db.execute("SELECT identity_epoch FROM asset WHERE asset_id=?", (body["asset_id"],)).fetchone()
             if not held or held[0] != body["identity_epoch"]:

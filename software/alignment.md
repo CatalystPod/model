@@ -35,6 +35,8 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 - There is no command path from the fleet or an advisor. Protection needs no network and no general software.
 - Trips are reset only at the equipment.
 - Unexpired fleet intent may arrive late. The site refuses it if it is expired, stale, conflicting or for a replaced device, and accepts it only as desired state. Commands are never queued. (#6 draft, interface revision 2)
+- The G1 gate records agreement. The Z2 broker is separate and does not accept that record as proof.
+- Advice may run on the site platform with telemetry only. It has no path to request plant action.
 - Local work continues for 24 hours without the WAN.
 
 ## Changed here to match
@@ -43,6 +45,9 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 |---|---|
 | Hardware management | The platform no longer opens sessions to BMCs. A collector inside that zone pushes inventory and health out. ([B3](B3.md)) |
 | Site silence | Loss of contact with a site and its sensors is a critical event that needs a visit. ([B5](B5.md)) |
+| Life-safety alarms | A one-minute class, SEV0, and a longer list that can never be suppressed. ([B5](B5.md)) |
+| Restore | Intent written before a restore needs a new approval. ([B1](B1.md)) |
+| Local session | Defined as physically on site. ([G1](../automation/G1.md)) |
 | Safeguard bypass | Needs its own record. Alarm suppression cannot stand in for it. ([B5](B5.md)) |
 | Energy reporting | Site energy is reported per site, with pod meters below it. ([B3](B3.md)) |
 
@@ -50,9 +55,7 @@ Requirements are in the [B](../requirements/ledger/B.json) and [G](../requiremen
 
 | Topic | Here | Other draft | Needs |
 |---|---|---|---|
-| Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | A signature field and key custody. This is a gap in [B1](B1.md). |
-| Where approval happens | The G1 gate runs on the site platform and records agreement only | #8 has a local authorisation broker in Z2 | #8 to say whether one replaces the other |
-| Where advice runs | At the site or in the fleet | #8 places AI with the fleet | #8 to confirm whether site-hosted advice is allowed |
+| Proof of sender | Authenticated connection. The message digest is not a signature. | #8 signs each fleet request, because the connection ends in the DMZ | Algorithm and key lifetimes from the security owner. This is a gap in [B1](B1.md). |
 | Long outages | Outbox sized for 14 days | #58 uses 90 days as a placeholder | Event and link rates for [#58](https://github.com/CatalystPod/model/issues/58) |
 | Remote commands to unattended sites | None exist | #58 and #63 want a signed command for restart, permitted re-closing and leaving safe mode | A safety decision. The #5 draft forbids remote re-closing and reset. **B1 must not carry these commands.** |
 | Clock state per message | Only in the site snapshot and in reading quality | #58 and #63 expect a flag on every record | A minor version of the message schema |

@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reference"))
 from cpref import trace_b5  # noqa: E402
 from cpref.common import schema_errors  # noqa: E402
-from cpref.incidents import Desk  # noqa: E402
+from cpref.incidents import Desk, watch_site  # noqa: E402
 
 T = trace_b5.T0
 
@@ -62,6 +62,28 @@ class B5(unittest.TestCase):
         d = Desk("site-a")
         a = d.alarm("asset-x", 1, "fan", "SEV3", T)
         self.assertNotEqual(a, d.alarm("asset-x", 2, "fan", "SEV3", T))
+
+    def test_life_safety_alarm_cannot_be_downgraded(self):
+        d = Desk("site-a")
+        for c in ("fire.smoke", "gas.battery", "agent.release", "refrigerant.leak", "co.high"):
+            i = d.incidents[d.alarm("asset-room", 1, c, "SEV4", T)]
+            self.assertEqual((i["severity"], i["sla"]["acknowledge_by"]), ("SEV0", "2027-01-15T00:01:00Z"))
+            self.assertEqual(schema_errors("incident", i), [])
+
+    def test_never_suppressed(self):
+        d = Desk("site-a")
+        w = d.order("asset-x", 1, "x", "op", None)
+        for c in ("fire.a", "gas.a", "agent.a", "refrigerant.a", "co.a", "protection.a", "safeguard.a", "leak.a", "access.forced",
+                  "site.silent", "person.trapped"):
+            self.assertEqual(d.suppress(["asset-x"], [c], T, "2027-01-15T01:00:00Z", w, "lead", "op"), "CLASS_NEVER_SUPPRESSED")
+
+    def test_site_silence(self):
+        s = self.r["site_silence"]
+        self.assertEqual([x["answer"] for x in s["steps"]], ["IN_CONTACT", "WAN_LOST", "ATTEND_IN_PERSON", "IN_CONTACT"])
+        # Contact coming back clears the condition, but a person must still resolve the incident.
+        self.assertEqual({(i["fault_class"], i["severity"], i["condition"], i["state"]) for i in s["incidents"]},
+                         {("site.wan_lost", "SEV2", "CLEAR", "OPEN"), ("site.silent", "SEV1", "CLEAR", "OPEN")})
+        self.assertEqual(watch_site(Desk("site-b"), None, None, 300, T), "ATTEND_IN_PERSON")
 
     def test_unacknowledged_breach_and_lost_signal(self):
         d = Desk("site-a")

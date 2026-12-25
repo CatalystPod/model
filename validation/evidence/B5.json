@@ -35,6 +35,48 @@
  ],
  "reopen_count": 2,
  "scenario": "synthetic pump fault with a second independent fault",
+ "site_silence": {
+  "incidents": [
+   {
+    "condition": "CLEAR",
+    "fault_class": "site.wan_lost",
+    "severity": "SEV2",
+    "state": "OPEN"
+   },
+   {
+    "condition": "CLEAR",
+    "fault_class": "site.silent",
+    "severity": "SEV1",
+    "state": "OPEN"
+   }
+  ],
+  "steps": [
+   {
+    "answer": "IN_CONTACT",
+    "independent_age_s": 10,
+    "minute": 0,
+    "wan_age_s": 10
+   },
+   {
+    "answer": "WAN_LOST",
+    "independent_age_s": 20,
+    "minute": 10,
+    "wan_age_s": 600
+   },
+   {
+    "answer": "ATTEND_IN_PERSON",
+    "independent_age_s": 620,
+    "minute": 20,
+    "wan_age_s": 1200
+   },
+   {
+    "answer": "IN_CONTACT",
+    "independent_age_s": 5,
+    "minute": 30,
+    "wan_age_s": 5
+   }
+  ]
+ },
  "sla": {
   "acknowledge_by": "2027-01-15T00:15:00Z",
   "resolve_by": "2027-01-15T08:00:00Z"

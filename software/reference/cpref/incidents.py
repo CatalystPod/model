@@ -4,8 +4,9 @@ Acknowledgement changes who is looking. Only verification changes whether it is 
 """
 from .common import plus, ts
 
-SLA_S = {"SEV1": (300, 4 * 3600), "SEV2": (900, 8 * 3600), "SEV3": (3600, 3 * 86400), "SEV4": (86400, 14 * 86400)}
-NEVER_SUPPRESSED = ("protection.", "fire.", "leak.", "gas.", "access.forced")
+SLA_S = {"SEV0": (60, 4 * 3600), "SEV1": (300, 4 * 3600), "SEV2": (900, 8 * 3600), "SEV3": (3600, 3 * 86400), "SEV4": (86400, 14 * 86400)}
+LIFE_SAFETY = ("fire.", "gas.", "agent.", "refrigerant.", "co.")        # always SEV0, whatever the sender says
+NEVER_SUPPRESSED = LIFE_SAFETY + ("protection.", "safeguard.", "leak.", "access.forced", "site.silent", "person.trapped")
 MAX_WINDOW_S = 12 * 3600
 
 
@@ -17,6 +18,8 @@ class Desk:
     # -- alarms and incidents ------------------------------------------------------
     def alarm(self, asset_id, identity_epoch, fault_class, severity, at, state="ACTIVE", ref=None):
         """state is ACTIVE, CLEAR or UNKNOWN. UNKNOWN means the signal was lost, not that the fault went away."""
+        if fault_class.startswith(LIFE_SAFETY):
+            severity = "SEV0"
         key = f"{self.site_id}|{asset_id}|{identity_epoch}|{fault_class}"
         i = self._open(key)
         if i:
@@ -200,3 +203,17 @@ class Desk:
         elif i:
             self._reopen(i, at, person, f"VERIFICATION_FAILED {wid}")
         return o["state"]
+
+
+def watch_site(desk, primary_age_s, independent_age_s, limit_s, now):
+    """Fleet-side check of one site. An age of None means that path has never reported.
+
+    Losing both paths is not evidence of a WAN cut. Someone has to go and look.
+    """
+    primary, independent = [a is not None and a <= limit_s for a in (primary_age_s, independent_age_s)]
+    site = desk.site_id
+    silent = not primary and not independent
+    desk.alarm(site, 1, "site.silent", "SEV1", now, "ACTIVE" if silent else "CLEAR")
+    # While the site is silent the state of the WAN alone is unknown, not clear.
+    desk.alarm(site, 1, "site.wan_lost", "SEV2", now, "CLEAR" if primary else "UNKNOWN" if silent else "ACTIVE")
+    return "ATTEND_IN_PERSON" if silent else "IN_CONTACT" if primary else "WAN_LOST"

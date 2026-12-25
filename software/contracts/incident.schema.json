@@ -14,7 +14,7 @@
     "identity_epoch": {"type": "integer", "minimum": 1},
     "fault_class": {"type": "string"},
     "dedup_key": {"type": "string"},
-    "severity": {"enum": ["SEV1", "SEV2", "SEV3", "SEV4"]},
+    "severity": {"enum": ["SEV0", "SEV1", "SEV2", "SEV3", "SEV4"]},
     "state": {"enum": ["OPEN", "ACKNOWLEDGED", "IN_PROGRESS", "AWAITING_VERIFICATION", "RESOLVED", "CLOSED"]},
     "condition": {"enum": ["ACTIVE", "CLEAR", "UNKNOWN"]},
     "opened_at": {"type": "string"},
