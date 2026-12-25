@@ -1,0 +1,55 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "not rated: needs a qualified owner",
+ "risks": [
+  {
+   "id": "RSK-C-001",
+   "title": "Container floor static point-load capacity is unknown",
+   "cause_and_effect": "Layout rejected or floor reinforced",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Structural analysis and load-spreading rails",
+   "owner_role": "structural engineer",
+   "issue": 28,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-C-002",
+   "title": "No side-shifting lift is qualified for 8U and 10U units",
+   "cause_and_effect": "40 ft layout infeasible for accelerators",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Lift survey and mock-up",
+   "owner_role": "service engineer",
+   "issue": 11,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-C-003",
+   "title": "Cutouts void the container approval",
+   "cause_and_effect": "No intermodal transport",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Early contact with approval body",
+   "owner_role": "structural engineer",
+   "issue": 28,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-C-004",
+   "title": "Dry mass is about half assumption",
+   "cause_and_effect": "Wrong centre of gravity or permit",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Weigh prototype",
+   "owner_role": "mechanical engineer",
+   "issue": 28,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  }
+ ]
+}

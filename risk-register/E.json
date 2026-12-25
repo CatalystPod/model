@@ -1,0 +1,55 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "not rated: needs a qualified owner",
+ "risks": [
+  {
+   "id": "RSK-E-001",
+   "title": "Air-cooled inlets can reach limits before cooling restarts",
+   "cause_and_effect": "Equipment damage or trip",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Protected fans, stored cooling, independent trip",
+   "owner_role": "thermal engineer",
+   "issue": 17,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-E-002",
+   "title": "OEM coolant approval is missing",
+   "cause_and_effect": "Warranty loss, corrosion",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Written OEM approval",
+   "owner_role": "thermal engineer",
+   "issue": 30,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-E-003",
+   "title": "A leak is detected too slowly",
+   "cause_and_effect": "Tray overflow near live parts",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Detection time test and tray sizing",
+   "owner_role": "mechanical engineer",
+   "issue": 30,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-E-004",
+   "title": "Published DGX H200 heat and power conflict",
+   "cause_and_effect": "Undersized cooling",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Carry the higher value, ask the OEM",
+   "owner_role": "thermal engineer",
+   "issue": 16,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" font-family="system-ui, sans-serif"><title>Required loop operating points against the published CDU external limit</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#52606d"/></marker></defs><rect width="760" height="460" fill="#ffffff"/><line x1="80.0" y1="390.0" x2="720.0" y2="390.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="80.0" y1="390.0" x2="80.0" y2="40.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="80.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">0</text>
+<text x="204.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">200</text>
+<text x="328.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">400</text>
+<text x="452.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">600</text>
+<text x="576.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">800</text>
+<text x="700.0" y="408.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">1000</text>
+<text x="70.0" y="394.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">0</text>
+<line x1="80.0" y1="390.0" x2="720.0" y2="390.0" stroke="#e4e7eb" stroke-width="0.8"/>
+<text x="70.0" y="309.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">1</text>
+<line x1="80.0" y1="305.0" x2="720.0" y2="305.0" stroke="#e4e7eb" stroke-width="0.8"/>
+<text x="70.0" y="224.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">2</text>
+<line x1="80.0" y1="220.0" x2="720.0" y2="220.0" stroke="#e4e7eb" stroke-width="0.8"/>
+<text x="70.0" y="139.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">3</text>
+<line x1="80.0" y1="135.0" x2="720.0" y2="135.0" stroke="#e4e7eb" stroke-width="0.8"/>
+<text x="70.0" y="54.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">4</text>
+<line x1="80.0" y1="50.0" x2="720.0" y2="50.0" stroke="#e4e7eb" stroke-width="0.8"/>
+<text x="400.0" y="432.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">secondary flow, L/min</text>
+<text x="20.0" y="28.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal">external pressure drop, bar</text>
+<rect x="80.0" y="101.0" width="310.0" height="289.0" fill="#e3f1ea" stroke="#1e7e4f" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="90.0" y="117.0" font-size="11" fill="#1e7e4f" text-anchor="start" font-weight="normal">inside published maxima (500 L/min, 3.4 bar)</text>
+<polyline points="80.0,390.0 86.2,389.9 92.4,389.7 98.6,389.2 104.8,388.7 111.0,387.9 117.2,387.0 123.4,385.9 129.6,384.6 135.8,383.2 142.0,381.6 148.2,379.8 154.4,377.9 160.6,375.8 166.8,373.5 173.0,371.1 179.2,368.5 185.4,365.7 191.6,362.8 197.8,359.7 204.0,356.4 210.2,353.0 216.4,349.4 222.6,345.6 228.8,341.6 235.0,337.5 241.2,333.2 247.4,328.8 253.6,324.2 259.8,319.4 266.0,314.4 272.2,309.3 278.4,304.0 284.6,298.6 290.8,293.0 297.0,287.2 303.2,281.2 309.4,275.1 315.6,268.8 321.8,262.3 328.0,255.7 334.2,248.9 340.4,241.9 346.6,234.8 352.8,227.5 359.0,220.0 365.2,212.4 371.4,204.6 377.6,196.6 383.8,188.4 390.0,180.1 396.2,171.6 402.4,163.0 408.6,154.2 414.8,145.2 421.0,136.0 427.2,126.7 433.4,117.2 439.6,107.6 445.8,97.8 452.0,87.8 458.2,77.6 464.4,67.3 470.6,56.8 476.8,46.1 483.0,35.3" fill="none" stroke="#2874a6" stroke-width="2"/>
+<circle cx="215.1" cy="350.1" r="4" fill="#1e7e4f"/>
+<text x="223.1" y="364.1" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal">115 kW, 8 K</text>
+<circle cx="170.1" cy="372.3" r="4" fill="#1e7e4f"/>
+<text x="178.1" y="386.3" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal">115 kW, 12 K</text>
+<circle cx="350.2" cy="230.6" r="4" fill="#1e7e4f"/>
+<text x="358.2" y="244.6" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal">230 kW, 8 K</text>
+<circle cx="260.1" cy="319.1" r="4" fill="#1e7e4f"/>
+<text x="268.1" y="333.1" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal">230 kW, 12 K</text>
+<circle cx="485.3" cy="31.3" r="4" fill="#c0392b"/>
+<text x="493.3" y="45.3" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal">345 kW, 8 K</text>
+<circle cx="350.2" cy="230.6" r="4" fill="#1e7e4f"/>
+<text x="342.2" y="224.6" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal">345 kW, 12 K</text>
+<text x="20.0" y="452.0" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal">Curve: square law through one published point. Pump curves, NPSH and control range are missing.</text></svg>

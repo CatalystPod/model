@@ -1,0 +1,317 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-D1-001",
+   "rev": 1,
+   "title": "Admitted IT peak",
+   "statement": "The rack input power shall not exceed the admitted peak envelope.",
+   "rationale": "Power, cooling and protection are sized to this envelope. Interfaces: IF-ELEC-05. Threshold unreviewed. Evidence: power/D1.md.",
+   "sources": [
+    "W03",
+    "ISSUE-12"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 12,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-RACK-PDU"
+   ],
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "coincident IT peak",
+    "operator": "<=",
+    "threshold": 93.8,
+    "unit": "kW",
+    "conditions": "air-cooled GPU case, meter M7"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-D2-001",
+   "rev": 1,
+   "title": "Single path carries the whole IT load",
+   "statement": "Either path of a dual-path topology shall carry the whole IT load.",
+   "rationale": "A dual path adds availability only if one path can carry everything. Interfaces: IF-ELEC-01, IF-ELEC-04. Threshold unreviewed. Evidence: power/D2.md.",
+   "sources": [
+    "ISSUE-13"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 13,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-POWER-DIST"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "IT load served after one path loss",
+    "operator": ">=",
+    "threshold": 100,
+    "unit": "%",
+    "conditions": "topology C or D"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-D3-001",
+   "rev": 1,
+   "title": "Battery runtime at end of life",
+   "statement": "The battery shall carry critical load for the shorter window at end of life with one string unavailable.",
+   "rationale": "Sizing at new capacity with every string present would overstate runtime. Interfaces: IF-ELEC-02. Threshold unreviewed. Evidence: power/D3.md.",
+   "sources": [
+    "ISSUE-14"
+   ],
+   "source_class": "assumption",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 14,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-UPS"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "runtime",
+    "operator": ">=",
+    "threshold": 5,
+    "unit": "min",
+    "conditions": "80% state of health, one string out"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-D3-002",
+   "rev": 1,
+   "title": "Reserve for controls and protection",
+   "statement": "Controls and protection shall stay powered after compute is shed.",
+   "rationale": "Protection must outlast the compute load it supervises. Interfaces: IF-ELEC-02, IF-ELEC-03. Threshold unreviewed. Evidence: power/D3.md.",
+   "sources": [
+    "ISSUE-14"
+   ],
+   "source_class": "assumption",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 14,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25",
+    "HZ-26"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-BATTERY-TRIP"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "control reserve",
+    "operator": ">=",
+    "threshold": 30,
+    "unit": "min",
+    "conditions": "generator unavailable"
+   },
+   "method": "test",
+   "specialist_reviews": [
+    "battery specialist"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-D4-001",
+   "rev": 1,
+   "title": "Proven fault clearing in every source mode",
+   "statement": "Every source mode shall have a proven fault-clearing path before release.",
+   "rationale": "Battery and generator sources may not deliver enough current to operate grid-proven devices. Interfaces: IF-SAFE-04. Threshold unreviewed. Evidence: power/D4.md.",
+   "sources": [
+    "ISSUE-15"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 15,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-01",
+    "HZ-04"
+   ],
+   "components": [
+    "CMP-PROTECTIVE-DEVICE"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "unproven modes",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "modes",
+    "conditions": "utility, bypass, generator, battery"
+   },
+   "method": "analysis",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-D5-001",
+   "rev": 1,
+   "title": "No unapproved export or islanding",
+   "statement": "The site shall not export or island without recorded approval.",
+   "rationale": "Unapproved operation can energize a line that utility staff believe is dead. Interfaces: IF-ELEC-01. Threshold unreviewed. Evidence: power/D5.md.",
+   "sources": [
+    "ISSUE-52"
+   ],
+   "source_class": "assumption",
+   "author": "session-3",
+   "owner_role": "electrical",
+   "issue": 52,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-06"
+   ],
+   "components": [
+    "CMP-POWER-ENTRY"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "unapproved events",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "events",
+    "conditions": "any operating state"
+   },
+   "method": "demonstration",
+   "specialist_reviews": [
+    "electrical protection engineering"
+   ]
+  },
+  {
+   "type": "verification",
+   "id": "VER-D1-001",
+   "rev": 1,
+   "title": "Admitted IT peak check",
+   "verifies": [
+    "REQ-D1-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "air-cooled GPU case, meter M7",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-D2-001",
+   "rev": 1,
+   "title": "Single path carries the whole IT load check",
+   "verifies": [
+    "REQ-D2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "topology C or D",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-D3-001",
+   "rev": 1,
+   "title": "Battery runtime at end of life check",
+   "verifies": [
+    "REQ-D3-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "80% state of health, one string out",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-D3-002",
+   "rev": 1,
+   "title": "Reserve for controls and protection check",
+   "verifies": [
+    "REQ-D3-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "generator unavailable",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-D4-001",
+   "rev": 1,
+   "title": "Proven fault clearing in every source mode check",
+   "verifies": [
+    "REQ-D4-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "none",
+   "configuration": "utility, bypass, generator, battery",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-D5-001",
+   "rev": 1,
+   "title": "No unapproved export or islanding check",
+   "verifies": [
+    "REQ-D5-001@1"
+   ],
+   "method": "demonstration",
+   "evidence_kind": "none",
+   "configuration": "any operating state",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  }
+ ]
+}

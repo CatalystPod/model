@@ -1,0 +1,212 @@
+{
+ "S01": {
+  "title": "Hapag-Lloyd 40' standard high cube page (issue ref W04)",
+  "url": "https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/40-standard-high-cube.html",
+  "status": "excerpt",
+  "note": "Excerpt gave five unlabelled values 12032/2340/2597/2352/2700 mm. Assigned as inside 12032x2352x2700 and door 2340x2597, since a door cannot exceed the interior."
+ },
+ "S02": {
+  "title": "Hapag-Lloyd container specification booklet (third-party copy)",
+  "url": "https://epub.sub.uni-hamburg.de/epub/volltexte/2018/78453/pdf/17038_Update_Container_Specification_engl_sRGB.pdf",
+  "status": "excerpt",
+  "note": "20' general purpose (standard height, not high cube) figures came from a SlideShare copy of the booklet. Column alignment unverified."
+ },
+ "S03": {
+  "title": "DHL, DSV, Shapiro and Textainer container tables",
+  "url": "https://www.dsv.com/en-ch/our-solutions/modes-of-transport/sea-freight/shipping-container-dimensions/high-cube-dry-container",
+  "status": "excerpt",
+  "note": "Tare 3880 to 4150 kg and maximum gross 30480 to 32500 kg. The CSC plate of the actual box governs."
+ },
+ "S04": {
+  "title": "Vertiv VR3100 submittal drawing DPN001231 Rev 4 (issue ref W46)",
+  "url": "https://www.vertivco.com/globalassets/products/facilities-enclosures-and-racks/racks-and-containment/vertiv-vr3100-submittal-drawing.pdf",
+  "status": "excerpt",
+  "note": "42U 600x1100 variant. Static 1361 kg, dynamic 1021 kg, 126.7 kg. Regional catalogue pages list a 1200 mm variant and disagree on dynamic load (2250 or 2500 lb). Lower value used."
+ },
+ "S05": {
+  "title": "NVIDIA DGX H100/H200 User Guide (issue ref W03)",
+  "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
+  "status": "document",
+  "note": "Read in full. Lists 10.2 kW maximum and 38,557 BTU/h (11.3 kW) heat output. The two conflict; S33 supports 10.2 kW."
+ },
+ "S06": {
+  "title": "NVIDIA DGX B200 User Guide",
+  "url": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+  "status": "document",
+  "note": "Read in full. Dimensions, mass, power, airflow and heat confirmed."
+ },
+ "S07": {
+  "title": "NVIDIA DGX GB200 User Guide, hardware",
+  "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+  "status": "document",
+  "note": "Read in full. About 120 kW per rack, eight 33 kW power shelves, N+N. No mass, dimensions or coolant flow given."
+ },
+ "S08": {
+  "title": "HPE NVIDIA GB200 NVL72 QuickSpecs",
+  "url": "https://www.hpe.com/us/en/collaterals/collateral.a50009249enw.html",
+  "status": "excerpt",
+  "note": "132 kW TDP, about 192 kW peak electrical design power. Two listings disagree on mass (3245 and 4161 lb) and depth. Heavier and deeper values used."
+ },
+ "S09": {
+  "title": "QCT advanced liquid cooling for GB200 NVL72",
+  "url": "https://blog.qct.io/wp-content/uploads/2025/04/QCT-Qoolrack-Stand-Alone_Advanced-Liquid-Cooling-for-NVIDIA-GB200-NVL72-Systems.pdf",
+  "status": "excerpt",
+  "note": "115 kW liquid, 17 kW air, 130 L/min, 45 C maximum liquid inlet. Rack vendor document, not NVIDIA approval."
+ },
+ "S10": {
+  "title": "Dell PowerEdge R760 product and InfoHub pages (issue ref W47)",
+  "url": "https://www.dell.com/en-in/work/shop/ipovw/poweredge-r760",
+  "status": "excerpt",
+  "note": "Depth 772.13 mm with bezel. Mass 27.5 kg from an InfoHub table with doubtful column alignment."
+ },
+ "S11": {
+  "title": "Dell InfoHub: PowerEdge R770 versus R760 (SPECpower_ssj2008 runs)",
+  "url": "https://www.dell.com/en-us/infohub/articles/more-compute-fewer-watts-the-poweredge-r770-vs-the-r760",
+  "status": "excerpt",
+  "note": "R760, 2x Xeon Gold 6430: 748 W at 100% target load, 581 W at 70%, 251 W active idle. Measured on that configuration only."
+ },
+ "S12": {
+  "title": "Dell PowerEdge R660 technical guide and InfoHub table",
+  "url": "https://www.delltechnologies.com/asset/en-us/products/servers/technical-support/poweredge-r660-technical-guide.pdf",
+  "status": "excerpt",
+  "note": "Mass 21.7 kg and 3753.4 BTU/h (1100 W class) from a table with doubtful alignment. No measured power retrieved."
+ },
+ "S13": {
+  "title": "Dell PowerVault ME484 / ME5 series",
+  "url": "https://www.dell.com/en-us/shop/povw/powervault-me5-series",
+  "status": "excerpt",
+  "note": "5U, 84 drives, 130 kg maximum, 2200 W / 7507 BTU/h, 974.7 mm deep."
+ },
+ "S14": {
+  "title": "NVIDIA SN5000 2U switch hardware manual",
+  "url": "https://networking-docs.nvidia.com/sn5000hw/specifications",
+  "status": "excerpt",
+  "note": "Typical 940 W with passive cables, 2080 W with 64 optical modules, 26.9 kg, 796 mm with fan levers. Maximum power not retrieved."
+ },
+ "S15": {
+  "title": "Dell Precision 7960 Rack",
+  "url": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7960-rack-spec-sheet.pdf",
+  "status": "excerpt",
+  "note": "2U, 29.64 kg maximum, PSU options to 2400 W. PSU rating is not consumption."
+ },
+ "S16": {
+  "title": "Vertiv XDU450 datasheet and product page (issue ref W08)",
+  "url": "https://www.vertiv.com/49cb75/globalassets/shared/vertiv-xdu450-cdu_datasheet_en-na.pdf",
+  "status": "excerpt",
+  "note": "453 kW at 4 C ATD, 450 L/min at 2 bar external, 500 L/min at 3.4 bar both pumps, 4.5 kW maximum input. Pump curve not retrieved."
+ },
+ "S17": {
+  "title": "Vertiv CoolLoop RDHx data sheet",
+  "url": "https://www.vertiv.com/499390/globalassets/shared/vertiv-coolloop-rdhx-data-sheet-mka4l0ukrdhx.pdf",
+  "status": "excerpt",
+  "note": "35 to 80 kW models rated at 12 C entering water. 550 to 2900 W fan input. Mass and depth not retrieved."
+ },
+ "S18": {
+  "title": "Eaton 93PM brochure and 60-250 kVA technical specification (issue ref W09)",
+  "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-60-250-kva-technical-specification-en.pdf",
+  "status": "excerpt",
+  "note": "Double conversion about 96.1 to 96.6%, input PF 0.99, input THDi below 3%. Fault-clearing values not retrieved."
+ },
+ "S19": {
+  "title": "Vertiv EnergyCore Li7 cabinet pages (issue ref W49)",
+  "url": "https://www.vertiv.com/en-emea/products-catalog/critical-power/uninterruptible-power-supplies-ups/vertiv-energycore-lithium-ion-battery-cabinet/",
+  "status": "excerpt",
+  "note": "20.4 to 34.6 kWh and 130.7 to 222.2 kW. Regional pages disagree on the power ceiling (183.6 kW). Discharge curves not retrieved."
+ },
+ "S20": {
+  "title": "Cummins 500 kVA class 50 Hz genset data sheets",
+  "url": "https://www.cummins.com/en-eu/generators/products/c500d5",
+  "status": "excerpt",
+  "note": "Full-load fuel 103 to 111 L/h across conflicting excerpts. Reactances and mass not retrieved."
+ },
+ "S21": {
+  "title": "OSHA 29 CFR 1910.303(g) Table S-1",
+  "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303",
+  "status": "excerpt",
+  "note": "151 to 600 V: 3 / 3.5 / 4 ft for conditions A / B / C, width at least 30 in. US reference case only."
+ },
+ "S22": {
+  "title": "Council Directive 96/53/EC, consolidated",
+  "url": "https://eur-lex.europa.eu/eli/dir/1996/53/2019-08-14",
+  "status": "excerpt",
+  "note": "2.55 m general width, 2.60 m conditioned bodies, 4.00 m height."
+ },
+ "S23": {
+  "title": "Lenovo ASHRAE class compliance page",
+  "url": "https://pubs.lenovo.com/dg5000/thermal_info",
+  "status": "excerpt",
+  "note": "A2: maximum ambient falls 1 C per 300 m above 900 m. Recommended range 18 to 27 C from secondary summaries. ASHRAE primary text not retrieved."
+ },
+ "S24": {
+  "title": "NREL EnergyPlus TMY3 weather files",
+  "url": "https://github.com/NREL/EnergyPlus/tree/develop/weather",
+  "status": "document",
+  "note": "Downloaded and hashed. See data/weather/MANIFEST.json."
+ },
+ "S25": {
+  "title": "ISO 1496-1 floor test, TT Club commentary",
+  "url": "https://www.ttclub.com/news-and-resources/news/article/tt-talk-too-much-concentration-may-be-an-emerging-risk/",
+  "status": "excerpt",
+  "note": "5460 kg test axle, with 7260 kg common industry practice. A test load, not a permitted static rack load."
+ },
+ "S26": {
+  "title": "DOE FEMP / NREL Best Practices Guide, July 2024 (issue ref W23)",
+  "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+  "status": "excerpt",
+  "note": "PUE and WUE definitions only."
+ },
+ "S27": {
+  "title": "Schneider Canalis KN (issue ref W83)",
+  "url": "https://www.se.com/ie/en/product-range/1752-canalis-kn/",
+  "status": "excerpt",
+  "note": "40 to 160 A. 63 A section derates to 50 A at 15 to 33% THDi and 40 A at 33 to 100%."
+ },
+ "S28": {
+  "title": "OCP Open Rack V3 material (issue ref W58)",
+  "url": "https://www.opencompute.org/documents/ocp-open-rack-v3-power-shelf-rev-1-0-1-pdf/",
+  "status": "excerpt",
+  "note": "21 in (538 mm) equipment width, 15 kW N+1 power shelf. Frame geometry not retrieved."
+ },
+ "PHY": {
+  "title": "Standard physical constants and textbook relations",
+  "url": "",
+  "status": "n/a",
+  "note": ""
+ },
+ "ASM": {
+  "title": "CatalystPod planning assumption, no external source",
+  "url": "",
+  "status": "assumption",
+  "note": "Must be replaced or ratified by a qualified reviewer."
+ },
+ "S31": {
+  "title": "Session 1 draft reconciliation of the historic capacity claim (#1)",
+  "url": "",
+  "status": "draft",
+  "note": "6.3 kW per 42U rack, 138.6 kW per 22 racks, 831.6 kW per six units. Relayed between sessions, unreviewed."
+ },
+ "S32": {
+  "title": "Dell PowerEdge R660 specification sheet",
+  "url": "https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r660-spec-sheet.pdf",
+  "status": "document",
+  "note": "Dimensions and PSU options (700 to 1800 W). No power consumption given."
+ },
+ "S33": {
+  "title": "NVIDIA DGX SuperPOD Data Center Design guide, DGX H100, planning chapter",
+  "url": "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html",
+  "status": "document",
+  "note": "Expected average and peak power both 10,200 W per DGX H100, 34,804 BTU/h, at least 157 CFM per kW. States that systems run at or near peak continuously on AI workloads."
+ },
+ "S34": {
+  "title": "NASA POWER climatology API v2.10.2, all-sky surface shortwave, 2001 to 2025",
+  "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "status": "document",
+  "note": "Points 41.98,-87.92 and 33.45,-111.98. Annual daily mean 3.8441 and 5.8015 kWh/m2, times 365."
+ },
+ "S35": {
+  "title": "Session 1 draft compact edge module (#6, #48)",
+  "url": "",
+  "status": "draft",
+  "note": "Three 8-GPU nodes, 32.4 kW IT, 35.7 kW heat, 40 kW limit. Relayed between sessions, unreviewed."
+ }
+}

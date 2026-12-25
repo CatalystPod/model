@@ -1,0 +1,254 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-E1-001",
+   "rev": 1,
+   "title": "Room cooling for the liquid-cooled case",
+   "statement": "The room cooling system shall reject the residual air load of the liquid-cooled case.",
+   "rationale": "Liquid cooling leaves a large residual load in the room air. Interfaces: IF-AIR-01. Threshold unreviewed. Evidence: cooling/E1.md.",
+   "sources": [
+    "ISSUE-16"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "thermal",
+   "issue": 16,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-AIR-COOLING"
+   ],
+   "environments": [
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "room heat capacity",
+    "operator": ">=",
+    "threshold": 32.2,
+    "unit": "kW",
+    "conditions": "design peak"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-E2-001",
+   "rev": 1,
+   "title": "Technology loop design flow",
+   "statement": "The technology loop shall deliver the design flow.",
+   "rationale": "Flow sets the coolant temperature rise across the rack. Interfaces: IF-FLUID-01. Threshold unreviewed. Evidence: cooling/E2.md.",
+   "sources": [
+    "ISSUE-30"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "thermal",
+   "issue": 30,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-CDU"
+   ],
+   "environments": [
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "flow per 115 kW rack",
+    "operator": ">=",
+    "threshold": 145.3,
+    "unit": "L/min",
+    "conditions": "12 K rise, 25% propylene glycol"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-E3-001",
+   "rev": 1,
+   "title": "Hottest rack inlet limit",
+   "statement": "The rack inlet temperature shall stay within the allowable limit.",
+   "rationale": "The OEM rates the server on inlet air. A room average hides hot spots. Interfaces: IF-AIR-01. Threshold unreviewed. Evidence: cooling/E3.md.",
+   "sources": [
+    "W03",
+    "ISSUE-17"
+   ],
+   "source_class": "published",
+   "author": "session-3",
+   "owner_role": "thermal",
+   "issue": 17,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25"
+   ],
+   "components": [
+    "CMP-AIR-COOLING",
+    "CMP-THERMAL-LIMITER"
+   ],
+   "environments": [
+    "ENV-EARTH-40"
+   ],
+   "acceptance": {
+    "metric": "hottest rack inlet",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "C",
+    "conditions": "DGX H200, less total sensor error"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-E3-002",
+   "rev": 1,
+   "title": "Cooling powered through transfer",
+   "statement": "Fans, pumps and thermal controls shall stay powered through source transfer.",
+   "rationale": "Without cooling the inlet limit is reached in about 5 to 15 s, before a planned 20 s generator transfer. Interfaces: IF-ELEC-02, IF-AIR-01. Threshold unreviewed. Evidence: cooling/E3.md.",
+   "sources": [
+    "ISSUE-17"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "thermal",
+   "issue": 17,
+   "status": "draft",
+   "safety": true,
+   "depends_on": [],
+   "hazards": [
+    "HZ-25"
+   ],
+   "components": [
+    "CMP-UPS",
+    "CMP-AIR-COOLING"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "interruption",
+    "operator": "<=",
+    "threshold": 0,
+    "unit": "s",
+    "conditions": "utility loss with generator start"
+   },
+   "method": "test"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-E4-001",
+   "rev": 1,
+   "title": "Full rejection with no heat offtake",
+   "statement": "The heat rejection system shall carry the full load with no heat offtake.",
+   "rationale": "A heat customer may stop at any time. Interfaces: IF-FLUID-02. Threshold unreviewed. Evidence: cooling/E4.md.",
+   "sources": [
+    "ISSUE-53"
+   ],
+   "source_class": "derived",
+   "author": "session-3",
+   "owner_role": "thermal",
+   "issue": 53,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-HEAT-REJECT"
+   ],
+   "environments": [
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "rejection at zero offtake",
+    "operator": ">=",
+    "threshold": 100,
+    "unit": "%",
+    "conditions": "design peak"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E1-001",
+   "rev": 1,
+   "title": "Room cooling for the liquid-cooled case check",
+   "verifies": [
+    "REQ-E1-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "design peak",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E2-001",
+   "rev": 1,
+   "title": "Technology loop design flow check",
+   "verifies": [
+    "REQ-E2-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "12 K rise, 25% propylene glycol",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E3-001",
+   "rev": 1,
+   "title": "Hottest rack inlet limit check",
+   "verifies": [
+    "REQ-E3-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "DGX H200, less total sensor error",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E3-002",
+   "rev": 1,
+   "title": "Cooling powered through transfer check",
+   "verifies": [
+    "REQ-E3-002@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "utility loss with generator start",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  },
+  {
+   "type": "verification",
+   "id": "VER-E4-001",
+   "rev": 1,
+   "title": "Full rejection with no heat offtake check",
+   "verifies": [
+    "REQ-E4-001@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "design peak",
+   "artifact": null,
+   "result": "planned",
+   "author": "session-3"
+  }
+ ]
+}

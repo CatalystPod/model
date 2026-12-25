@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" font-family="system-ui, sans-serif"><title>Liquid loop concept with isolation, detection and drip containment</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#52606d"/></marker></defs><rect width="1000" height="300" fill="#ffffff"/><rect x="30.0" y="90.0" width="140.0" height="70.0" fill="#dbe4ee" stroke="#52606d" stroke-width="1.2"/>
+<text x="100.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">Cold plates</text>
+<rect x="200.0" y="90.0" width="140.0" height="70.0" fill="#dbe4ee" stroke="#52606d" stroke-width="1.2"/>
+<text x="270.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">Rack manifold</text>
+<rect x="370.0" y="90.0" width="210.0" height="70.0" fill="#dbe4ee" stroke="#52606d" stroke-width="1.2"/>
+<text x="475.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">CDU: 2 pumps, exchanger, filter</text>
+<rect x="620.0" y="90.0" width="140.0" height="70.0" fill="#dbe4ee" stroke="#52606d" stroke-width="1.2"/>
+<text x="690.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">Facility loop</text>
+<rect x="800.0" y="90.0" width="140.0" height="70.0" fill="#dbe4ee" stroke="#52606d" stroke-width="1.2"/>
+<text x="870.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal">Dry cooler + trim</text>
+<line x1="170.0" y1="108.0" x2="200.0" y2="108.0" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="200.0" y1="142.0" x2="170.0" y2="142.0" stroke="#2874a6" stroke-width="2" marker-end="url(#a)"/>
+<line x1="340.0" y1="108.0" x2="370.0" y2="108.0" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="370.0" y1="142.0" x2="340.0" y2="142.0" stroke="#2874a6" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580.0" y1="108.0" x2="620.0" y2="108.0" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="620.0" y1="142.0" x2="580.0" y2="142.0" stroke="#2874a6" stroke-width="2" marker-end="url(#a)"/>
+<line x1="760.0" y1="108.0" x2="800.0" y2="108.0" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="800.0" y1="142.0" x2="760.0" y2="142.0" stroke="#2874a6" stroke-width="2" marker-end="url(#a)"/>
+<text x="185.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">V</text>
+<text x="355.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">V</text>
+<text x="600.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">V</text>
+<text x="780.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">V</text>
+<rect x="30.0" y="185.0" width="550.0" height="20.0" fill="#dff0f7" stroke="#2874a6" stroke-width="1.2"/>
+<text x="305.0" y="199.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">drip tray with leak detection (LD), drain to holding, never to IT</text>
+<text x="30.0" y="235.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal">V: isolation valve. Technology loop (left of CDU) is separate from facility loop. Supply stays above room dew point.</text>
+<text x="30.0" y="257.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal">Instruments: supply, return, flow, differential pressure, conductivity, leak rope, reservoir level. Connector and fluid choice held for OEM approval.</text>
+<text x="30.0" y="30.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">E2 concept loop</text></svg>

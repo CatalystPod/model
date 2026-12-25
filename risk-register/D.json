@@ -1,0 +1,55 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "not rated: needs a qualified owner",
+ "risks": [
+  {
+   "id": "RSK-D-001",
+   "title": "Overcurrent protection may not clear faults on battery or generator",
+   "cause_and_effect": "Fault persists, fire or shock",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Protection study in all modes",
+   "owner_role": "engineer of record",
+   "issue": 15,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-D-002",
+   "title": "Accelerator load steps are undocumented",
+   "cause_and_effect": "UPS or generator instability",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "OEM traces and test",
+   "owner_role": "power electronics engineer",
+   "issue": 12,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-D-003",
+   "title": "Battery discharge curve and power ceiling conflict",
+   "cause_and_effect": "Load dropped at outage",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Supplier confirmation",
+   "owner_role": "battery supplier",
+   "issue": 14,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  },
+  {
+   "id": "RSK-D-004",
+   "title": "Lithium-ion battery shares a volume with IT",
+   "cause_and_effect": "Gas and fire hazard",
+   "likelihood": "not rated",
+   "consequence": "not rated",
+   "treatment": "Separate vented compartment or no lithium-ion",
+   "owner_role": "fire engineer",
+   "issue": 14,
+   "status": "open",
+   "reentry_or_close": "Treatment complete and accepted by an independent reviewer"
+  }
+ ]
+}
