@@ -1,0 +1,92 @@
+{
+ "data_class": "synthetic",
+ "description": "Fields follow issue 24. Sequence 7 is a conflicting report from the removed serial.",
+ "observations": [
+  {
+   "asset": "cp:ser:u-rtd-1",
+   "signal": "supply_water_temperature",
+   "value": 24.9,
+   "unit": "Cel",
+   "event_time": "2027-02-28T12:00:00Z",
+   "ingest_time": "2027-02-28T12:00:00Z",
+   "quality": "good",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 1,
+   "calibration_revision": "cal-1"
+  },
+  {
+   "asset": "cp:ser:u-rtd-1",
+   "signal": "supply_water_temperature",
+   "value": 25.8,
+   "unit": "Cel",
+   "event_time": "2027-03-01T09:59:30Z",
+   "ingest_time": "2027-03-01T09:59:30Z",
+   "quality": "good",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 2,
+   "calibration_revision": "cal-1"
+  },
+  {
+   "asset": "cp:ser:u-rtd-2",
+   "signal": "supply_water_temperature",
+   "value": 25.0,
+   "unit": "Cel",
+   "event_time": "2027-03-01T10:12:30Z",
+   "ingest_time": "2027-03-01T10:12:30Z",
+   "quality": "good",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 3,
+   "calibration_revision": "cal-7"
+  },
+  {
+   "asset": "cp:ser:u-rtd-2",
+   "signal": "supply_water_temperature",
+   "value": 25.1,
+   "unit": "Cel",
+   "event_time": "2027-03-05T12:00:00Z",
+   "ingest_time": "2027-03-05T12:00:00Z",
+   "quality": "good",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 4,
+   "calibration_revision": "cal-7"
+  },
+  {
+   "asset": "cp:ser:u-rtd-2",
+   "signal": "supply_water_temperature",
+   "value": null,
+   "unit": "Cel",
+   "event_time": "2027-03-06T12:00:00Z",
+   "ingest_time": "2027-03-06T12:00:00Z",
+   "quality": "bad",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 5,
+   "calibration_revision": "cal-7",
+   "reason": "open_circuit"
+  },
+  {
+   "asset": "cp:ser:u-rtd-2",
+   "signal": "supply_water_temperature",
+   "value": 25.3,
+   "unit": "Cel",
+   "event_time": "2027-03-07T12:00:00Z",
+   "ingest_time": "2027-03-07T12:00:00Z",
+   "quality": "uncertain",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 6,
+   "calibration_revision": "cal-7",
+   "reason": "plausibility"
+  },
+  {
+   "asset": "cp:ser:u-rtd-1",
+   "signal": "supply_water_temperature",
+   "value": 25.0,
+   "unit": "Cel",
+   "event_time": "2027-03-08T12:00:00Z",
+   "ingest_time": "2027-03-08T12:00:00Z",
+   "quality": "good",
+   "source": "cp:str:s01.tt101.temp",
+   "sequence": 7,
+   "calibration_revision": "cal-1"
+  }
+ ]
+}

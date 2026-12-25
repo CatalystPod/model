@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:catalystpod:schema:graph:0.1.0",
+  "title": "CatalystPod product and installed-asset graph (append-only record log)",
+  "type": "object",
+  "required": ["schema_version", "data_class", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "data_class": {"enum": ["synthetic", "controlled"]},
+    "description": {"type": "string"},
+    "expect": {"type": "array", "items": {"type": "string"}, "description": "Invalid-overlay fixtures only: rule codes that must be reported."},
+    "base": {"type": "string", "description": "Invalid-overlay fixtures only: fixture the records are appended to."},
+    "records": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/node"}, {"$ref": "#/$defs/edge"}]}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^cp:(dsn|rev|ser|pos|sys|rel|cfg|str|evt|tst|sim):[A-Za-z0-9][A-Za-z0-9._/+-]{0,95}$"},
+    "extref": {"type": "string", "pattern": "^REQ-[A-Z0-9]+-[0-9]{3}@[0-9]+$", "description": "Requirement owned by the ledger (issue #3), pinned to a revision."},
+    "time": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "quantity": {
+      "type": "object", "required": ["value", "unit"], "additionalProperties": false,
+      "properties": {"value": {"type": "number"}, "unit": {"type": "string", "minLength": 1, "description": "UCUM code from twin/units.py"}, "uncertainty": {"type": "number", "minimum": 0}}
+    },
+    "kind": {"enum": ["facility", "container", "module", "rack", "device", "assembly", "pcb", "component", "connector", "cable", "sensor", "power_circuit", "cooling_loop", "software", "firmware", "configuration", "telemetry_stream", "build", "maintenance", "test", "simulation"]},
+    "node": {
+      "type": "object",
+      "required": ["record", "id", "version", "recorded_at", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "record": {"const": "node"},
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"type": "integer", "minimum": 1},
+        "recorded_at": {"$ref": "#/$defs/time"},
+        "kind": {"$ref": "#/$defs/kind"},
+        "label": {"type": "string"},
+        "component": {"type": "string", "pattern": "^CMP-[A-Z-]+$", "description": "Architecture component this position fulfils. Issued by the architecture work (issue #6)."},
+        "part_number": {"type": "string"},
+        "revision": {"type": "string"},
+        "status": {"enum": ["draft", "in_review", "released", "withdrawn"]},
+        "manufacturer": {"type": "string"},
+        "serial_number": {"type": "string"},
+        "digest": {"$ref": "#/$defs/sha256"},
+        "software_version": {"type": "string"},
+        "compatible_revisions": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "evidence_class": {"enum": ["estimated", "simulated", "observed"]},
+        "correlation": {"enum": ["uncorrelated", "correlated"]},
+        "occurred_at": {"$ref": "#/$defs/time"},
+        "outcome": {"enum": ["pass", "fail", "inconclusive"]},
+        "attestation": {
+          "type": "object", "required": ["clock_error_s", "sequence", "slot", "digest"], "additionalProperties": false,
+          "description": "On tst nodes. occurred_at is the device's own time; recorded_at is arrival, which may be weeks later.",
+          "properties": {"clock_error_s": {"type": "number", "minimum": 0}, "sequence": {"type": "integer", "minimum": 0}, "slot": {"type": "string"}, "digest": {"$ref": "#/$defs/sha256"}}
+        },
+        "signal": {"type": "string"},
+        "unit": {"type": "string"},
+        "properties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"id": {"pattern": "^cp:rev:"}}}, "then": {"required": ["part_number", "revision", "status"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:ser:"}}}, "then": {"required": ["manufacturer", "serial_number"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:rel:"}}}, "then": {"required": ["software_version", "digest", "compatible_revisions"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:cfg:"}}}, "then": {"required": ["digest"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:str:"}}}, "then": {"required": ["signal", "unit"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:evt:"}}}, "then": {"required": ["occurred_at"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:tst:"}}}, "then": {"required": ["occurred_at", "outcome", "evidence_class"]}},
+        {"if": {"properties": {"id": {"pattern": "^cp:sim:"}}}, "then": {"required": ["occurred_at", "evidence_class", "correlation"]}}
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "required": ["record", "id", "version", "recorded_at", "type", "from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "record": {"const": "edge"},
+        "id": {"type": "string", "pattern": "^e:[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"},
+        "version": {"type": "integer", "minimum": 1},
+        "recorded_at": {"$ref": "#/$defs/time"},
+        "type": {"enum": ["revision_of", "contains", "substitutes", "depends_on", "instance_of", "part_of", "specified_by", "installed_at", "assembled_into", "runs", "configured_by", "member_of", "connects", "measures", "observed_at", "performed_on", "satisfies", "verified_by", "models"]},
+        "from": {"anyOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/extref"}]},
+        "to": {"anyOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/extref"}]},
+        "valid_from": {"$ref": "#/$defs/time"},
+        "valid_to": {"$ref": "#/$defs/time"},
+        "quantity": {"$ref": "#/$defs/quantity"},
+        "slot": {"type": "string", "description": "Named slot inside a unit, e.g. bank A/B or find number."},
+        "identity_epoch": {"type": "integer", "minimum": 0, "description": "On assembled_into edges: the parent unit's identity epoch from the asset registry (issue #10 / B2) while this board is fitted."},
+        "approval": {"type": "string", "description": "Opaque reference to an approval record; never an approval by itself."},
+        "void": {"const": true, "description": "This version retracts the edge (it was recorded in error)."},
+        "interface": {"type": "string", "pattern": "^IF-[A-Z]+-[0-9]{2}$", "description": "On connects edges: architecture interface realised."},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

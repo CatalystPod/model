@@ -1,0 +1,17 @@
+{
+  "id": "S3", "revision": "0.2.0", "data_class": "synthetic",
+  "title": "Compact edge room air after loss of all cooling",
+  "note": "Heat, volume and masses come from the draft physical engineering work, unreviewed. Its 30 % coupled mass is an assumption. The conductance is swept up to the limit set by server airflow. Not a trip setting or a ride-through claim.",
+  "models": ["cp:rev:SYN-MOD-IT/A", "cp:rev:SYN-MOD-COOL/A"],
+  "inputs": {
+    "room_heat": {"value": 35.7, "unit": "kW", "uncertainty": 2},
+    "air_heat_capacity": {"value": 27.3, "unit": "kJ/K", "uncertainty": 2.7, "note": "23.2 m3 x 1.17 kg/m3 x 1.006 kJ/(kg.K)"},
+    "mass_heat_capacity": {"value": 137.7, "unit": "kJ/K", "uncertainty": 92, "note": "165 kJ/K total less air; half-width covers 10 to 50 % of equipment mass"},
+    "air_mass_conductance": {"value": 1.6, "unit": "kW/K", "uncertainty": 1.5, "note": "0.1 to 3.1. Metal cannot absorb more than the server airflow carries: 157 CFM/kW x 35.7 kW x air heat capacity = 3.1 kW/K"},
+    "initial_temperature": {"value": 24, "unit": "Cel"},
+    "limit_temperature": {"value": 30, "unit": "Cel"}
+  },
+  "horizon_s": 24, "macro_steps_s": [1, 0.5, 0.25, 0.125],
+  "conductance_sweep_kW_per_K": [0.5, 1, 2, 3.1],
+  "thresholds": {"fixed_on": "2026-12-25", "temperature_error_K": 0.05, "order_lagged": [0.9, 1.1], "order_iterated": [1.9, 2.1], "exchange_residual_relative": 1e-8, "independent_solver_K": 1e-3}
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "A dependency that does not say why.",
+  "expect": [
+    "REASON_MISSING"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "depends_on", "from": "cp:rev:SYN-CBL-RTD/A", "to": "cp:rev:SYN-RTD/A"}
+  ]
+}

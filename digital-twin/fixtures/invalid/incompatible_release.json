@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Board firmware assigned to the gateway.",
+  "expect": [
+    "INCOMPATIBLE_RELEASE"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "edge", "id": "e:run-gw-1", "version": 2, "recorded_at": "2027-05-01T00:00:00Z", "type": "runs", "from": "cp:ser:u-gw-1", "to": "cp:rel:gw-app/2.3.0", "valid_from": "2027-01-10T09:00:00Z", "slot": "active", "valid_to": "2027-05-01T00:00:00Z"},
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "runs", "from": "cp:ser:u-gw-1", "to": "cp:rel:agg-fw/1.0.0", "valid_from": "2027-05-01T00:00:00Z", "slot": "active"}
+  ]
+}

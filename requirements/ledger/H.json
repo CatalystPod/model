@@ -1,0 +1,1294 @@
+{
+ "schema_version": "1.0",
+ "records": [
+  {
+   "type": "requirement",
+   "id": "REQ-H1-001",
+   "rev": 1,
+   "title": "Reconstruct history",
+   "statement": "The design shall reconstruct the state before, during and after a sensor swap, firmware rollback and rack move.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Wrong past states",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-001",
+   "rev": 1,
+   "title": "Check of reconstruct history",
+   "verifies": [
+    "REQ-H1-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-002",
+   "rev": 1,
+   "title": "Reject bad records",
+   "statement": "The design shall reject overlapping installations, missing units, dangling evidence and eleven other faults.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Bad fixtures accepted or given another code",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-002",
+   "rev": 1,
+   "title": "Check of reject bad records",
+   "verifies": [
+    "REQ-H1-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-003",
+   "rev": 1,
+   "title": "Requirement to telemetry",
+   "statement": "The design shall join a pinned requirement to a stream and the serial fitted at that time.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Wrong or missing joins",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-003",
+   "rev": 1,
+   "title": "Check of requirement to telemetry",
+   "verifies": [
+    "REQ-H1-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-004",
+   "rev": 1,
+   "title": "Known-at queries",
+   "statement": "The design shall answer both what was true and what was known.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Late records visible before they were recorded",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-004",
+   "rev": 1,
+   "title": "Check of known-at queries",
+   "verifies": [
+    "REQ-H1-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-005",
+   "rev": 1,
+   "title": "One vocabulary",
+   "statement": "The design shall keep schema and code vocabularies equal.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Terms in schema or code only",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-005",
+   "rev": 1,
+   "title": "Check of one vocabulary",
+   "verifies": [
+    "REQ-H1-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-006",
+   "rev": 1,
+   "title": "Change impact",
+   "statement": "The design shall list the assemblies and dependent neighbours affected by a changed part.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-002@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Affected revisions missed in the fixture",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-006",
+   "rev": 1,
+   "title": "Check of change impact",
+   "verifies": [
+    "REQ-H1-006@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H1-007",
+   "rev": 1,
+   "title": "Attestation",
+   "statement": "The design shall compare a late attestation with the release on record, allowing for clock error.",
+   "rationale": "Past states must be reproducible for service, safety and incident review.",
+   "sources": [
+    "ISSUE-20"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Systems engineering lead",
+   "issue": 20,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Wrong comparison results",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H1-007",
+   "rev": 1,
+   "title": "Check of attestation",
+   "verifies": [
+    "REQ-H1-007@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H1.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H2-001",
+   "rev": 1,
+   "title": "Round trip",
+   "statement": "The design shall keep unit, orientation, hole position within 0.01 mm and revision through a round trip, or reject the file.",
+   "rationale": "Files that change silently between tools cause parts that do not fit.",
+   "sources": [
+    "ISSUE-35"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Mechanical design lead",
+   "issue": 35,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Hole position error accepted",
+    "operator": "<=",
+    "threshold": 0.01,
+    "unit": "mm",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H2-001",
+   "rev": 1,
+   "title": "Check of round trip",
+   "verifies": [
+    "REQ-H2-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H2-002",
+   "rev": 1,
+   "title": "Silent scaling",
+   "statement": "The design shall reject silent scaling.",
+   "rationale": "Files that change silently between tools cause parts that do not fit.",
+   "sources": [
+    "ISSUE-35"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Mechanical design lead",
+   "issue": 35,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H2-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Scaled files accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H2-002",
+   "rev": 1,
+   "title": "Check of silent scaling",
+   "verifies": [
+    "REQ-H2-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H2-003",
+   "rev": 1,
+   "title": "Redistribution review",
+   "statement": "The design shall reject a file without a redistribution review.",
+   "rationale": "Files that change silently between tools cause parts that do not fit.",
+   "sources": [
+    "ISSUE-35"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Mechanical design lead",
+   "issue": 35,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Files accepted without a review",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H2-003",
+   "rev": 1,
+   "title": "Check of redistribution review",
+   "verifies": [
+    "REQ-H2-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H2-004",
+   "rev": 1,
+   "title": "Board to panel",
+   "statement": "The design shall align board and panel holes after the frame conversion.",
+   "rationale": "Files that change silently between tools cause parts that do not fit.",
+   "sources": [
+    "ISSUE-35"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Mechanical design lead",
+   "issue": 35,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H2-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Hole mismatch after frame conversion",
+    "operator": "<=",
+    "threshold": 0.01,
+    "unit": "mm",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H2-004",
+   "rev": 1,
+   "title": "Check of board to panel",
+   "verifies": [
+    "REQ-H2-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H2.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-001",
+   "rev": 1,
+   "title": "Closed form",
+   "statement": "The design shall match closed-form answers in three coupled scenarios.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "S1 relative difference",
+    "operator": "<=",
+    "threshold": 1e-08,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-001",
+   "rev": 1,
+   "title": "Check of closed form",
+   "verifies": [
+    "REQ-H3-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-002",
+   "rev": 1,
+   "title": "Observed order",
+   "statement": "The design shall show the expected order when the step is halved.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "Order of the iterated exchange",
+    "operator": ">=",
+    "threshold": 1.9,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-002",
+   "rev": 1,
+   "title": "Check of observed order",
+   "verifies": [
+    "REQ-H3-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-003",
+   "rev": 1,
+   "title": "Energy residual",
+   "statement": "The design shall keep the energy residual below 10⁻⁸ when iterated.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "Relative residual when iterated",
+    "operator": "<=",
+    "threshold": 1e-08,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-003",
+   "rev": 1,
+   "title": "Check of energy residual",
+   "verifies": [
+    "REQ-H3-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-004",
+   "rev": 1,
+   "title": "Independent solver",
+   "statement": "The design shall agree with an independent solver within 10⁻³.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "S1 relative and S2 kelvin difference",
+    "operator": "<=",
+    "threshold": 0.001,
+    "unit": "1",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-004",
+   "rev": 1,
+   "title": "Check of independent solver",
+   "verifies": [
+    "REQ-H3-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-005",
+   "rev": 1,
+   "title": "Stop on bad input",
+   "statement": "The design shall stop on a wrong unit or an infeasible load.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "Bad inputs that still run",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-005",
+   "rev": 1,
+   "title": "Check of stop on bad input",
+   "verifies": [
+    "REQ-H3-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-006",
+   "rev": 1,
+   "title": "Label results",
+   "statement": "The design shall label every result simulated and uncorrelated.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "Results without simulated and uncorrelated labels",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-006",
+   "rev": 1,
+   "title": "Check of label results",
+   "verifies": [
+    "REQ-H3-006@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Compact edge module, 32.4 kW IT, scenarios S1, S2 and S3 0.2.0 (S3: 35.7 kW room heat), synthetic",
+   "artifact": "validation/H3.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H3-007",
+   "rev": 1,
+   "title": "Physical correlation",
+   "statement": "The design shall match a physical test.",
+   "rationale": "A coupling mistake must be visible before a model informs a decision.",
+   "sources": [
+    "ISSUE-36"
+   ],
+   "source_class": "assumption",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Simulation lead",
+   "issue": 36,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H3-001@1"
+   ],
+   "hazards": [],
+   "components": [],
+   "environments": [
+    "ENV-EARTH-EDGE"
+   ],
+   "acceptance": {
+    "metric": "Difference in time to limit",
+    "operator": "<=",
+    "threshold": 10,
+    "unit": "%",
+    "conditions": "Physical test, plan in the validation file"
+   },
+   "method": "test"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H3-007",
+   "rev": 1,
+   "title": "Check of physical correlation",
+   "verifies": [
+    "REQ-H3-007@1"
+   ],
+   "method": "test",
+   "evidence_kind": "none",
+   "configuration": "Not defined; no physical set-up exists",
+   "artifact": null,
+   "result": "planned",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-001",
+   "rev": 1,
+   "title": "Distinct states",
+   "statement": "The design shall show a missing stream, a replaced sensor and a stale model as different states.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Conditions sharing a state",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-001",
+   "rev": 1,
+   "title": "Check of distinct states",
+   "verifies": [
+    "REQ-H4-001@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-002",
+   "rev": 1,
+   "title": "No unsupported number",
+   "statement": "The design shall show no number without support.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H4-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Numbers shown without support",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-002",
+   "rev": 1,
+   "title": "Check of no unsupported number",
+   "verifies": [
+    "REQ-H4-002@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-003",
+   "rev": 1,
+   "title": "Replay identity",
+   "statement": "The design shall keep historical identity in a replay.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Replays that change past identity",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-003",
+   "rev": 1,
+   "title": "Check of replay identity",
+   "verifies": [
+    "REQ-H4-003@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-004",
+   "rev": 1,
+   "title": "No write route",
+   "statement": "The design shall have no route for a write.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Writes accepted",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-004",
+   "rev": 1,
+   "title": "Check of no write route",
+   "verifies": [
+    "REQ-H4-004@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-005",
+   "rev": 1,
+   "title": "No early data",
+   "statement": "The design shall hide late data until it arrived.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Late data shown before arrival",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-005",
+   "rev": 1,
+   "title": "Check of no early data",
+   "verifies": [
+    "REQ-H4-005@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-006",
+   "rev": 1,
+   "title": "Static view",
+   "statement": "The design shall draw a view with no script, form or button.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Scripts, forms or buttons",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-006",
+   "rev": 1,
+   "title": "Check of static view",
+   "verifies": [
+    "REQ-H4-006@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-007",
+   "rev": 1,
+   "title": "Platform data",
+   "statement": "The design shall convert a platform observation, or refuse it with a reason.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H1-001@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Records misplaced or refused without a reason",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-007",
+   "rev": 1,
+   "title": "Check of platform data",
+   "verifies": [
+    "REQ-H4-007@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  },
+  {
+   "type": "requirement",
+   "id": "REQ-H4-008",
+   "rev": 1,
+   "title": "Board swap",
+   "statement": "The design shall flag a reading whose board identity differs from the record at the time it was taken.",
+   "rationale": "Operators act on what the screen shows.",
+   "sources": [
+    "ISSUE-37"
+   ],
+   "source_class": "derived",
+   "author": "Claude Code session 4 (AI agent)",
+   "owner_role": "Operations lead",
+   "issue": 37,
+   "status": "draft",
+   "safety": false,
+   "depends_on": [
+    "REQ-H4-007@1"
+   ],
+   "hazards": [],
+   "components": [
+    "CMP-SITE-PLATFORM"
+   ],
+   "environments": [
+    "ENV-EARTH-EDGE",
+    "ENV-EARTH-20",
+    "ENV-EARTH-40",
+    "ENV-EARTH-PB"
+   ],
+   "acceptance": {
+    "metric": "Board swaps not flagged",
+    "operator": "==",
+    "threshold": 0,
+    "unit": "{count}",
+    "conditions": "Synthetic fixtures at the commit under review"
+   },
+   "method": "analysis"
+  },
+  {
+   "type": "verification",
+   "id": "VER-H4-008",
+   "rev": 1,
+   "title": "Check of board swap",
+   "verifies": [
+    "REQ-H4-008@1"
+   ],
+   "method": "analysis",
+   "evidence_kind": "model",
+   "configuration": "Logic only, no module or IT load modelled; synthetic fixtures",
+   "artifact": "validation/H4.md",
+   "result": "pass",
+   "author": "Claude Code session 4 (AI agent)"
+  }
+ ]
+}

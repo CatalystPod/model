@@ -1,0 +1,79 @@
+{
+ "schema_version": "1.0",
+ "rev": 1,
+ "scale": "low, medium or high for likelihood and consequence; the author's judgement, not measured",
+ "risks": [
+  {
+   "id": "RSK-F-001",
+   "title": "Cooling stays off after a power cut",
+   "cause_and_effect": "Pumps wait for a person or a condition; with nobody on site, heat builds.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Conditional restart proposed; functional safety engineer to decide",
+   "owner_role": "Functional-safety owner",
+   "issue": 47,
+   "status": "open",
+   "reentry_or_close": "Close when issues 5, 14 and 17 agree a restart rule"
+  },
+  {
+   "id": "RSK-F-002",
+   "title": "Bootloader has no documented key revocation",
+   "cause_and_effect": "A stolen release key stays usable on devices in the field.",
+   "likelihood": "low",
+   "consequence": "high",
+   "treatment": "Prototype revocation with hardware keys",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "open",
+   "reentry_or_close": "Close when a prototype refuses a revoked key"
+  },
+  {
+   "id": "RSK-F-003",
+   "title": "Gateway ambient and isolation limits",
+   "cause_and_effect": "The example is listed to 50 °C with no isolated serial port; it may fail or pass a ground fault.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Get ambient data; add an isolated transceiver",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "open",
+   "reentry_or_close": "Close when a selected part meets the measured ambient"
+  },
+  {
+   "id": "RSK-F-004",
+   "title": "OPC UA support unclear",
+   "cause_and_effect": "Documents for the example controller conflict; without it, quality and time are lost.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Ask the vendor by order number",
+   "owner_role": "Electronics lead",
+   "issue": 18,
+   "status": "open",
+   "reentry_or_close": "Close on written vendor confirmation"
+  },
+  {
+   "id": "RSK-F-005",
+   "title": "Runtime support may end early",
+   "cause_and_effect": "Published Zephyr 3.7 support dates conflict; a product could outlive its fixes.",
+   "likelihood": "medium",
+   "consequence": "medium",
+   "treatment": "Start on the newest long-term release",
+   "owner_role": "Embedded security lead",
+   "issue": 32,
+   "status": "open",
+   "reentry_or_close": "Close when a runtime is chosen with a written end date"
+  },
+  {
+   "id": "RSK-F-006",
+   "title": "EU vulnerability reporting",
+   "cause_and_effect": "If products are sold in the EU, reporting duties may already apply.",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Name a legal owner and process",
+   "owner_role": "Conformity owner",
+   "issue": 18,
+   "status": "open",
+   "reentry_or_close": "Close when issue 7 records the legal position"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "schema_version": "0.1.0",
+ "status": "draft; candidates are examples from public listings, not selections",
+ "items": [
+  {
+   "id": "F1-01",
+   "name": "Facility power meter",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Schneider PowerLogic PM5560 (listed: active energy class 0.2S, Modbus TCP and RTU)",
+    "Gap: second-source meter not yet screened"
+   ],
+   "input_envelope": "3-phase voltage and CT secondary current; ratings pending #13",
+   "output_envelope": "Energy, power, voltage, current registers over Modbus TCP",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Panel cut-out",
+   "software_dependency": "Register map pinned by meter firmware",
+   "failure_mode": "Stops reporting: quality becomes bad and the energy balance is marked incomplete",
+   "protective_function": "none",
+   "approvals": [
+    "Meter standard IEC 62053-22 class certificate",
+    "Panel assembly evidence per IEC 61439"
+   ],
+   "test_evidence": "None held. Needs CT ratio and phase-order commissioning test",
+   "trust_owner": "Site controls engineer",
+   "service_path": "Replace meter; CT shorting links required first"
+  },
+  {
+   "id": "F1-02",
+   "name": "Rack PDU with metering",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Gap: select after rack voltage and connector choice in #13"
+   ],
+   "input_envelope": "Feed A or B at the voltage chosen in #13",
+   "output_envelope": "Switched or unswitched outlets plus per-outlet or per-phase metering",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Zero-U rack mount",
+   "software_dependency": "SNMP or Redfish; remote switching disabled by default",
+   "failure_mode": "Loss of one PDU removes one feed",
+   "protective_function": "Branch overcurrent protection by listed breaker inside the product",
+   "approvals": [
+    "Product safety listing for the destination market (#7)"
+   ],
+   "test_evidence": "None held. Needs one-feed-loss test",
+   "trust_owner": "Site operations",
+   "service_path": "Hot-swap controller module preferred"
+  },
+  {
+   "id": "F1-03",
+   "name": "AC/DC conversion and rack DC bus",
+   "route": "buy",
+   "candidate_or_gap": [
+    "OCP Open Rack V3 power shelf class (published as 15 kW, N+1, 48 V output)",
+    "Gap: higher-density shelf depends on #12"
+   ],
+   "input_envelope": "AC feed per #13",
+   "output_envelope": "48 V nominal rack bus",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Rack shelf and busbar",
+   "software_dependency": "Shelf controller telemetry",
+   "failure_mode": "Module failure tolerated within N+1; shelf failure drops that bus",
+   "protective_function": "Output overcurrent and overvoltage by the vendor's hardware",
+   "approvals": [
+    "Product safety listing",
+    "OCP specification conformance statement"
+   ],
+   "test_evidence": "None held. Needs load-step and one-feed-loss test",
+   "trust_owner": "Power engineering",
+   "service_path": "Replace module from the front"
+  },
+  {
+   "id": "F1-04",
+   "name": "Battery system and BMS",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Gap: vendor choice depends on chemistry and autonomy in #14"
+   ],
+   "input_envelope": "DC bus or UPS DC link",
+   "output_envelope": "State of charge, alarms, permissive contact",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Vendor cabinet only",
+   "software_dependency": "Read-only status interface",
+   "failure_mode": "BMS opens its contactor; backup is unavailable",
+   "protective_function": "Cell voltage, current and temperature cut-off, vendor-qualified as one battery system",
+   "approvals": [
+    "IEC 62619 or UL 1973 evidence for the complete system",
+    "Fire review (#5, #14)"
+   ],
+   "test_evidence": "None held. Vendor reports requested through #14",
+   "trust_owner": "Battery vendor; site safety owner",
+   "service_path": "Vendor-certified service only"
+  },
+  {
+   "id": "F1-05",
+   "name": "Energy management system",
+   "route": "integrate",
+   "candidate_or_gap": [
+    "Industrial PC plus site software (Session 2)",
+    "Gap: function list from #52"
+   ],
+   "input_envelope": "Meter, UPS, battery and generator status",
+   "output_envelope": "Schedules and recommendations to a person",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "DIN rail or rack",
+   "software_dependency": "Site platform release",
+   "failure_mode": "Local controllers continue on their own settings",
+   "protective_function": "none",
+   "approvals": [
+    "OT security review (#8)"
+   ],
+   "test_evidence": "None held. Needs loss-of-EMS test",
+   "trust_owner": "Site controls engineer",
+   "service_path": "Restore from offline backup"
+  },
+  {
+   "id": "F1-06",
+   "name": "Cooling controller",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Siemens SIMATIC S7-1200 G2 class PLC; fail-safe CPU variants exist",
+    "Gap: OPC UA support depends on order number and firmware and must be confirmed"
+   ],
+   "input_envelope": "24 V DC; 4-20 mA, RTD and digital inputs from cooling skid",
+   "output_envelope": "Pump, valve and fan commands; alarm contacts",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "DIN rail in control panel",
+   "software_dependency": "PLC program under change control; states in F5",
+   "failure_mode": "CPU stop: watchdog relay removes the run permissive",
+   "protective_function": "None in the standard CPU. Any trip uses a separately qualified device",
+   "approvals": [
+    "IEC 61131-2 product conformity",
+    "Panel evidence per IEC 60204-1 or IEC 61439 as applicable (#7)"
+   ],
+   "test_evidence": "None held. State table checked in simulation only",
+   "trust_owner": "Site controls engineer",
+   "service_path": "Swap CPU, load released program from memory card"
+  },
+  {
+   "id": "F1-07",
+   "name": "Embedded gateway",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Siemens SIMATIC IOT2050 class (listed: one RS-232/422/485 port, 0 to 50 Cel)",
+    "Gap: no isolated serial or CAN listed on the base unit; wider temperature option not verified"
+   ],
+   "input_envelope": "24 V DC; Ethernet, isolated RS-485",
+   "output_envelope": "OPC UA or HTTPS observations to the site platform",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28. A 50 Cel limit may exclude unconditioned positions",
+   "mounting": "DIN rail",
+   "software_dependency": "Linux image from F3 process",
+   "failure_mode": "Stops forwarding: readings go stale; no control effect",
+   "protective_function": "none",
+   "approvals": [
+    "EMC and safety declaration",
+    "Vulnerability handling terms"
+   ],
+   "test_evidence": "None held. Needs isolation and temperature evidence",
+   "trust_owner": "Platform engineering",
+   "service_path": "Replace unit; enrol new identity (#10)"
+  },
+  {
+   "id": "F1-08",
+   "name": "Rack environment sensing",
+   "route": "buy",
+   "candidate_or_gap": [
+    "APC NetBotz Rack Monitor 750 (listed: up to 78 wired and 47 wireless sensors)",
+    "Gap: protocols and operating temperature not confirmed in sources opened"
+   ],
+   "input_envelope": "Vendor sensor pods",
+   "output_envelope": "Temperature, humidity, leak, door status over the network",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "1U rack",
+   "software_dependency": "Vendor firmware",
+   "failure_mode": "Loses readings only",
+   "protective_function": "none",
+   "approvals": [
+    "Product safety listing"
+   ],
+   "test_evidence": "None held. Needs accuracy check against a reference",
+   "trust_owner": "Site operations",
+   "service_path": "Replace pod or appliance"
+  },
+  {
+   "id": "F1-09",
+   "name": "Sensor aggregation board",
+   "route": "outsourced_custom",
+   "candidate_or_gap": [
+    "Gap: no board is approved. Candidate only if the F2 heat-balance limit cannot be met with bought parts"
+   ],
+   "input_envelope": "24 V DC; up to 8 matched RTDs, 2 isolated 4-20 mA",
+   "output_envelope": "Isolated RS-485 Modbus RTU",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "DIN rail carrier",
+   "software_dependency": "Zephyr image from F3 process",
+   "failure_mode": "Bad quality on its channels; no control effect",
+   "protective_function": "none",
+   "approvals": [
+    "EMC",
+    "Isolation test",
+    "Radio not fitted"
+   ],
+   "test_evidence": "None held. F4 defines the evidence",
+   "trust_owner": "Electronics engineering",
+   "service_path": "Swap board; calibration travels with the serial",
+   "justification": {
+    "metric": "Loop heat measurement error at 5 K rise",
+    "threshold": "2 percent relative, 95 percent confidence (proposed, needs #24)",
+    "measurement_method": "Compare bought matched-pair transmitters and the prototype against a calibrated electrical heater load",
+    "bought_part_result": "NOT MEASURED. Until it is, the decision is hold"
+   }
+  },
+  {
+   "id": "F1-10",
+   "name": "Management controller (BMC and rack manager)",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Server-vendor BMC with Redfish",
+    "Gap: open firmware option depends on server choice"
+   ],
+   "input_envelope": "Server standby power",
+   "output_envelope": "Redfish inventory, sensors, power actions",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "On the server board",
+   "software_dependency": "Vendor BMC firmware",
+   "failure_mode": "Host keeps running; remote management lost",
+   "protective_function": "none",
+   "approvals": [
+    "Vendor firmware support period"
+   ],
+   "test_evidence": "None held. Needs firmware recovery test per F3",
+   "trust_owner": "Platform engineering",
+   "service_path": "Replace with server board"
+  },
+  {
+   "id": "F1-11",
+   "name": "Backplane and modular connectors",
+   "route": "buy",
+   "candidate_or_gap": [
+    "OCP Open Rack V3 busbar connector family",
+    "M12 field connectors",
+    "Gap: blind-mate fluid and data combination not screened"
+   ],
+   "input_envelope": "48 V bus, Ethernet, field signals",
+   "output_envelope": "Same",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Rack and module boundary; mating tolerance from #29",
+   "software_dependency": "none (passive)",
+   "failure_mode": "High contact resistance heats the joint; detect by thermal inspection",
+   "protective_function": "none",
+   "approvals": [
+    "Connector rating at the installed current and temperature"
+   ],
+   "test_evidence": "None held. Needs mating-cycle and temperature-rise evidence",
+   "trust_owner": "Mechanical and power engineering",
+   "service_path": "Replace whip or connector; contacts keyed to stop wrong mating"
+  },
+  {
+   "id": "F1-12",
+   "name": "Independent trips (over-temperature, leak, emergency stop)",
+   "route": "buy",
+   "candidate_or_gap": [
+    "Gap: device selection belongs to #5 with a qualified safety engineer"
+   ],
+   "input_envelope": "Own sensor and own supply",
+   "output_envelope": "Hard-wired removal of permissive or energy",
+   "environment": "Gap: enclosure ambient, condensation and vibration ranges come from #17 and #28",
+   "mounting": "Separate from the controller",
+   "software_dependency": "none",
+   "failure_mode": "Fails toward the state chosen in #5",
+   "protective_function": "Assigned by #5",
+   "approvals": [
+    "Functional safety assessment if a target is assigned (IEC 61508 family)"
+   ],
+   "test_evidence": "None held. Proof-test plan required",
+   "trust_owner": "Independent safety owner",
+   "service_path": "Vendor part, same type and settings, proof test after replacement"
+  }
+ ]
+}

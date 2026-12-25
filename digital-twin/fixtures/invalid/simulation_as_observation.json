@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Simulation relabelled as observed.",
+  "expect": [
+    "EVIDENCE_CLASS"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:sim:x", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "kind": "simulation", "occurred_at": "2027-05-01T00:00:00Z", "evidence_class": "observed", "correlation": "uncorrelated"},
+    {"record": "edge", "id": "e:x1", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "type": "models", "from": "cp:sim:x", "to": "cp:rev:SYN-MOD-COOL/A"}
+  ]
+}

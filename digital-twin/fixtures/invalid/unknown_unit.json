@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "data_class": "synthetic",
+  "description": "Unit outside the closed UCUM subset.",
+  "expect": [
+    "UNIT_UNKNOWN"
+  ],
+  "base": "../site01.json",
+  "records": [
+    {"record": "node", "id": "cp:rev:SYN-RACK/C", "version": 1, "recorded_at": "2027-05-01T00:00:00Z", "kind": "rack", "part_number": "SYN-RACK", "revision": "C", "status": "draft", "properties": {"max_static_load": {"value": 1200, "unit": "kilos"}}}
+  ]
+}

@@ -1,0 +1,558 @@
+{
+ "evidence_class": "software measurement of synthetic parts",
+ "tools": {
+  "cadquery-ocp": "8.0.1.1.0",
+  "kicad-cli": "7.0.11",
+  "openscad": "OpenSCAD version 2021.01"
+ },
+ "tolerance_mm": 0.01,
+ "board_to_panel_mm": {
+  "KiCad file frame": 0,
+  "raw STEP frame, no conversion": 7.0
+ },
+ "cases": [
+  {
+   "case": "panel, STEP mm",
+   "expected": [],
+   "reported": [],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      45.0,
+      25.0,
+      3.2
+     ],
+     [
+      52.0,
+      95.0,
+      3.2
+     ],
+     [
+      135.0,
+      25.0,
+      3.2
+     ],
+     [
+      135.0,
+      95.0,
+      3.2
+     ],
+     [
+      170.0,
+      60.0,
+      12.5
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-PANEL/A 1",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, STEP written in inch",
+   "expected": [
+    "UNIT_CHANGED"
+   ],
+   "reported": [
+    "UNIT_CHANGED"
+   ],
+   "as_expected": true,
+   "note": "Geometry is right because the reader converts, but the declared unit changed.",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      45.0,
+      25.0,
+      3.2
+     ],
+     [
+      52.0,
+      95.0,
+      3.2
+     ],
+     [
+      135.0,
+      25.0,
+      3.2
+     ],
+     [
+      135.0,
+      95.0,
+      3.2
+     ],
+     [
+      170.0,
+      60.0,
+      12.5
+     ]
+    ],
+    "length_unit": "[in_i]",
+    "product_name": "cp:rev:SYN-PANEL/A 2",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, inch numbers labelled mm",
+   "expected": [
+    "SILENT_SCALING",
+    "VOLUME_CHANGED"
+   ],
+   "reported": [
+    "SILENT_SCALING",
+    "VOLUME_CHANGED"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     7.874,
+     4.7244,
+     0.1181
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 4.365,
+    "holes": [
+     [
+      1.7717,
+      0.9843,
+      0.126
+     ],
+     [
+      2.0472,
+      3.7402,
+      0.126
+     ],
+     [
+      5.315,
+      0.9843,
+      0.126
+     ],
+     [
+      5.315,
+      3.7402,
+      0.126
+     ],
+     [
+      6.6929,
+      2.3622,
+      0.4921
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-PANEL/A 3",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, mirrored",
+   "expected": [
+    "ORIENTATION_CHANGED"
+   ],
+   "reported": [
+    "ORIENTATION_CHANGED"
+   ],
+   "as_expected": true,
+   "note": "Bounding box and volume are unchanged; only the hole pattern reveals it.",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      30.0,
+      60.0,
+      12.5
+     ],
+     [
+      65.0,
+      25.0,
+      3.2
+     ],
+     [
+      65.0,
+      95.0,
+      3.2
+     ],
+     [
+      148.0,
+      95.0,
+      3.2
+     ],
+     [
+      155.0,
+      25.0,
+      3.2
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-PANEL/A 4",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, one hole moved 0.3 mm",
+   "expected": [
+    "HOLE_MISALIGNED"
+   ],
+   "reported": [
+    "HOLE_MISALIGNED"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      45.3,
+      25.0,
+      3.2
+     ],
+     [
+      52.0,
+      95.0,
+      3.2
+     ],
+     [
+      135.0,
+      25.0,
+      3.2
+     ],
+     [
+      135.0,
+      95.0,
+      3.2
+     ],
+     [
+      170.0,
+      60.0,
+      12.5
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-PANEL/A 5",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, revision not written",
+   "expected": [
+    "REVISION_LOST"
+   ],
+   "reported": [
+    "REVISION_LOST"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      45.0,
+      25.0,
+      3.2
+     ],
+     [
+      52.0,
+      95.0,
+      3.2
+     ],
+     [
+      135.0,
+      25.0,
+      3.2
+     ],
+     [
+      135.0,
+      95.0,
+      3.2
+     ],
+     [
+      170.0,
+      60.0,
+      12.5
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "Open CASCADE STEP 6",
+    "revision_id": null,
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, no redistribution review",
+   "expected": [
+    "REDISTRIBUTION_NOT_REVIEWED"
+   ],
+   "reported": [
+    "REDISTRIBUTION_NOT_REVIEWED"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 71535.335,
+    "holes": [
+     [
+      45.0,
+      25.0,
+      3.2
+     ],
+     [
+      52.0,
+      95.0,
+      3.2
+     ],
+     [
+      135.0,
+      25.0,
+      3.2
+     ],
+     [
+      135.0,
+      95.0,
+      3.2
+     ],
+     [
+      170.0,
+      60.0,
+      12.5
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-PANEL/A 1",
+    "revision_id": "cp:rev:SYN-PANEL/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "connector, STEP mm",
+   "expected": [],
+   "reported": [],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     20.0,
+     20.0,
+     14.0
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 1453.451,
+    "holes": [
+     [
+      10.0,
+      10.0,
+      8.0
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "cp:rev:SYN-CONN-M12/A 7",
+    "revision_id": "cp:rev:SYN-CONN-M12/A",
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "board, KiCad STEP against KiCad-frame datums",
+   "expected": [
+    "ORIENTATION_CHANGED",
+    "REVISION_LOST"
+   ],
+   "reported": [
+    "ORIENTATION_CHANGED",
+    "REVISION_LOST"
+   ],
+   "as_expected": true,
+   "note": "KiCad's y axis points down and STEP's points up; title-block revision is not carried into PRODUCT.",
+   "measured": {
+    "bbox_mm": [
+     100.0,
+     80.0,
+     1.6
+    ],
+    "origin_mm": [
+     0.0,
+     -80.0,
+     0.0
+    ],
+    "volume_mm3": 12748.528,
+    "holes": [
+     [
+      5.0,
+      75.0,
+      3.2
+     ],
+     [
+      12.0,
+      5.0,
+      3.2
+     ],
+     [
+      95.0,
+      5.0,
+      3.2
+     ],
+     [
+      95.0,
+      75.0,
+      3.2
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "board 1",
+    "revision_id": null,
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "board, KiCad STEP against converted datums",
+   "expected": [
+    "REVISION_LOST"
+   ],
+   "reported": [
+    "REVISION_LOST"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     100.0,
+     80.0,
+     1.6
+    ],
+    "origin_mm": [
+     0.0,
+     -80.0,
+     0.0
+    ],
+    "volume_mm3": 12748.528,
+    "holes": [
+     [
+      5.0,
+      75.0,
+      3.2
+     ],
+     [
+      12.0,
+      5.0,
+      3.2
+     ],
+     [
+      95.0,
+      5.0,
+      3.2
+     ],
+     [
+      95.0,
+      75.0,
+      3.2
+     ]
+    ],
+    "length_unit": "mm",
+    "product_name": "board 1",
+    "revision_id": null,
+    "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }"
+   }
+  },
+  {
+   "case": "panel, OpenSCAD STL",
+   "expected": [
+    "HOLES_NOT_ANALYTIC",
+    "REVISION_LOST",
+    "UNIT_LOST"
+   ],
+   "reported": [
+    "HOLES_NOT_ANALYTIC",
+    "REVISION_LOST",
+    "UNIT_LOST"
+   ],
+   "as_expected": true,
+   "note": "",
+   "measured": {
+    "bbox_mm": [
+     200.0,
+     120.0,
+     3.0
+    ],
+    "volume_mm3": 71535.528,
+    "holes": [],
+    "length_unit": null,
+    "revision_id": null,
+    "triangles": 2592
+   }
+  }
+ ]
+}
