@@ -19,7 +19,7 @@ Revision 0.1, 2026-12-25. **Proposal.** Issues [#9](https://github.com/CatalystP
 2. **Evidence kind is mandatory:** `estimate`, `model`, `test` or `field`. A model never becomes a test by being copied.
 3. **Time carries its error.** Store source time, receive time and clock quality. Never overwrite source time.
 4. **Gaps are recorded, not filled.** An interpolated value is marked as such.
-5. **Replays are harmless.** Asset ID, stream and sequence number identify a record.
+5. **Replays are harmless.** Asset ID, stream, epoch and sequence number identify a record. The epoch changes when a counter restarts.
 6. **Expired commands are rejected on the asset**, not only at the sender. Queued commands are discarded at link loss (terrestrial, subsea) or at the lost-link limit (orbital, L5).
 7. **Safety events outrank payload data** after a gap.
 
@@ -30,6 +30,7 @@ Revision 0.1, 2026-12-25. **Proposal.** Issues [#9](https://github.com/CatalystP
   "domain": "subsea",
   "asset_id": "example-pod-01",
   "stream": "coolant_temperature",
+  "epoch": 3,
   "seq": 48213,
   "source_time": "2026-12-25T09:00:00Z",
   "clock_quality": {"synchronised": false, "error_s": 2.5},
@@ -41,6 +42,20 @@ Revision 0.1, 2026-12-25. **Proposal.** Issues [#9](https://github.com/CatalystP
 ```
 
 The names are illustrative until the owning issues release theirs.
+
+## Differences from the draft terrestrial contracts
+
+Session 2's drafts for #9 and #24 are unreviewed and were described to this work, not read.
+
+| Subject | Terrestrial draft | Subsea and orbital need | State |
+|---|---|---|---|
+| Control from afar | No command envelope. The fleet sends desired state, and a local reconciler decides | Same for workload changes. A signed command is still needed for restart, permitted re-closing and safe-mode exit | Open. Keep it a separate contract |
+| Untrusted clock | Desired state is **held** | A signed command is **rejected**. It could otherwise run late | Differs on purpose. Review |
+| Clock quality | In the site snapshot, not on each message | On each record, since records arrive hours to weeks late | Proposed to #9 as a minor version |
+| Store size | 14-day outbox, 30-day receiver | See below | Needs its own sizing |
+| Local certificate life | Undecided | Must outlast the longest planned outage plus recovery wait | Open. A lapse must not disable local protection |
+
+**Outage to size for.** Subsea: 45 days is the longest outage K1 prices, but cable repair can take months, so 90 days is a flagged placeholder until a site repair plan exists. Orbital: two missed passes, with 100 GB a day of payload data and 1 GB a day of health data. The lost-link limit is TBD by the operator. Event rates are not known.
 
 ## Open questions
 
