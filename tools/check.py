@@ -24,14 +24,17 @@ def tracked():
 def findings():
     out, files = [], tracked()
     context = ledger.load_context(ROOT)
-    records = []
+    records, malformed = [], False
     for path in sorted((ROOT / "requirements/ledger").glob("*.json")):
         doc = ledger.load_json(path)
         found = ledger.schema_findings(doc, ROOT)
-        out += found
+        out += [(sev, code, f"{path.name} {subject}", message) for sev, code, subject, message in found]
         if any(f[0] == "error" for f in found):
-            return out
-        records += doc["records"]
+            malformed = True
+        else:
+            records += doc["records"]
+    if malformed:
+        out.append(("warning", "L000", "-", "links to records in malformed ledgers will also be reported as missing"))
     out += ledger.check_records(records, context)
     out += ledger.check_architecture(ledger.load_json(ROOT / "architecture/components.json"),
                                      ledger.load_json(ROOT / "architecture/interfaces.json"))
