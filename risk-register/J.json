@@ -74,6 +74,18 @@
    "issue": 48,
    "status": "open",
    "reentry_or_close": "Storage design decided in #46"
+  },
+  {
+   "id": "RSK-J-007",
+   "title": "Backed-up cooling supply fails while IT keeps running",
+   "cause_and_effect": "One supply feeding cooling and controls is a single point of failure: heat continues, cooling stops, inlet reaches 30 degC in about 5 s",
+   "likelihood": "medium",
+   "consequence": "high",
+   "treatment": "Separate supplies for cooling and controls; limiter that de-energizes to trip and shares nothing",
+   "owner_role": "functional safety",
+   "issue": 48,
+   "status": "open",
+   "reentry_or_close": "Reviewed fault tree and passed AT-28"
   }
  ]
 }

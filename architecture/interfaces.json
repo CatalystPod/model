@@ -233,8 +233,8 @@
    ],
    "owner_role": "licensed electrical engineer",
    "issue": 14,
-   "failure_response": "Loss of flow or airflow trips the heat load (SA-07)",
-   "compatibility": "Battery-backed through generator start and transfer; load in kW and ride-through time are open",
+   "failure_response": "Losing this supply removes the IT load (SA-07), even while the utility still feeds it; the limiter de-energizes to trip and does not depend on this supply to act",
+   "compatibility": "Battery-backed through generator start and transfer, and separate from the supply to controls unless a safety review accepts sharing; load in kW and ride-through time are open",
    "environments": [
     "ENV-EARTH-EDGE",
     "ENV-EARTH-20",
