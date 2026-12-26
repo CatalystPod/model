@@ -27,10 +27,10 @@ Start with [`architecture/index.md`](architecture/index.md) for the baseline and
 
 ## Check everything
 
-Python 3.11+ is enough; `jsonschema` adds structural validation.
+Python 3.11+ is enough; `jsonschema` checks record structure and the firmware tests need `cryptography`.
 
 ```bash
-pip install jsonschema
+pip install jsonschema -r firmware/requirements.txt
 ```
 
 ```bash
