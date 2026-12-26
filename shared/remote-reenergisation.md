@@ -41,3 +41,5 @@ All must be true, or the unit stays off:
 - Proof-test interval for sensors that nobody can reach.
 - Failure rates. None are stated because no source was found.
 - Stored energy: batteries stay energised after isolation, so an isolated unit is never "safe to touch".
+
+Related hazards: HZS-03 and HZS-06 in [subsea hazards](../subsea/hazards.csv), HZO-01 and HZO-03 in [orbital hazards](../space/hazards.csv). None has a severity yet.

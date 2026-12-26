@@ -1,0 +1,7 @@
+id,hazard,people_exposed,energy_or_cause,severity,specialist_needed,blocks,related,status
+HZO-01,Destructive latch-up in a powered part,Ground test and integration crews only. None expected in orbit,"Local overheating, loss of the bus",not assessed,Radiation effects; ground test safety,"Any powered test with radiation, and flight",REQ-L4-001; LR-06,"draft, not reviewed"
+HZO-02,"Battery failure during integration, transport, launch or orbit","Integration, transport and launch crews","Stored charge, heat and gas",not assessed,Battery specialist; launch provider safety,Battery delivery to any site,LI-14,"draft, not reviewed"
+HZO-03,Unexpected power-up or deployment before separation,Integration and launch crews,"Payload power, springs, radio transmitters",not assessed,Launch provider and range safety,Integration with a launcher,LI-04,"draft, not reviewed"
+HZO-04,Debris or surviving parts reach the ground after re-entry,The public,"Failed disposal, parts that survive heating",not assessed,Debris and re-entry analysis,Launch approval,LR-11,"draft, not reviewed"
+HZO-05,Break-up in orbit after passivation fails,Crewed spacecraft and other operators,Battery or tank burst,not assessed,Debris authority; host,Launch approval,LR-11,"draft, not reviewed"
+HZO-06,Laser exposure from an optical downlink,"Aircraft crews, observers, station staff",Optical beam,not assessed,Laser safety,Any optical link,LR-01,"draft, not reviewed"

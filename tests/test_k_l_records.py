@@ -41,11 +41,21 @@ class Records(unittest.TestCase):
     def test_requirements(self):
         for e in AREAS:
             reqs = json.loads((ROOT/"requirements/ledger"/(e + ".json")).read_text())["records"]
+            reqs = [r for r in reqs if r["type"] == "requirement"]
             self.assertEqual(len({r["id"] for r in reqs}), len(reqs))
             for r in reqs:
                 self.assertRegex(r["id"], r"^REQ-%s\d-\d{3}$" % e)
                 self.assertIn(" shall ", r["statement"])
                 self.assertEqual(r["status"], "held" if r["acceptance"]["threshold"] is None else "draft")
+
+    def test_hazards_stay_unassessed(self):
+        for area, prefix in (("subsea", "HZS"), ("space", "HZO")):
+            rows = list(csv.DictReader((ROOT/area/"hazards.csv").read_text().splitlines()))
+            self.assertEqual([r["id"] for r in rows], ["%s-%02d" % (prefix, i + 1) for i in range(len(rows))])
+            for r in rows:
+                self.assertNotIn(None, r)
+                self.assertTrue(all(r.values()), r["id"])
+                self.assertEqual((r["severity"], r["status"]), ("not assessed", "draft, not reviewed"))
 
     def test_obligations_claim_no_signature(self):
         for area in AREAS.values():
